@@ -54,7 +54,7 @@ const STEPS = [
     title: "Num estudo, a suplementação elevou a creatina do quadríceps",
     narration: "Num estudo, a creatina total do quadríceps, medida em 17 pessoas saudáveis, aumentou com a suplementação, mais em quem tinha pouca no início. Em três participantes, a captação muscular foi quantificada; cerca de 20% ou mais da creatina captada foi medida como fosfocreatina. Não houve mudança aparente no ATP muscular. Um posicionamento da ISSN indica que o aumento da creatina muscular pode ajudar a explicar a melhora observada no desempenho em exercícios intensos.",
     variant: "creatina",
-    focus: ["supl", "creat", "pcr"], accents: { pcr: "orange" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 1.0 },
+    focus: ["supl", "creat", "pcr"], accents: { pcr: "orange" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 0.85 },
     sim: { intensity: 90, rest: 20 },
     callouts: [{ target: "pcr_top", label: "Mais PCr no modelo", place: "top" }],
     tryOut: null,
