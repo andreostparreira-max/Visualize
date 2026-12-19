@@ -20,7 +20,7 @@ O roteador (`src/studio/router.mjs`) reconhece só palavras-chave em inglês. Um
 
 | Tema | Motor |
 |---|---|
-| Vias metabólicas, sistemas energéticos, balanços (energia, nitrogênio, hídrico), regulação hormonal, retroalimentação, cinética de absorção, curvas glicêmicas | **C** (`flowPipe`, `stageNode`, `track`) |
+| Vias metabólicas, sistemas energéticos, balanços (energia, nitrogênio, hídrico), regulação hormonal, retroalimentação, cinética de absorção, curvas glicêmicas | **C** (`flowPipe`, `stageNode`, `track`; para curvas e cinética no tempo, `plot`: `stage.plot(id, spec)` desenha um gráfico de linha no tempo, aceita curva de referência tracejada com `style: "ghost"` e cria as âncoras `<serie>_peak` e `<serie>_end`) |
 | Estrutura com forma real: corte de coração, néfron, vilosidade intestinal, sarcômero, alvéolo | **A**, com o cabeçalho `VERIFIED_ARCHITECTURE` medido em livro-texto |
 
 Na dúvida, C: em fisiologia, a pergunta costuma ser sobre fluxo e regulação, não sobre forma.
@@ -69,9 +69,15 @@ Os `.sources/` já estão no `.gitignore` do projeto. Trechos de livro com direi
 14. O snapshot em `.sources/` é a fonte copiada sem cortes (o resumo inteiro do PubMed, o parágrafo inteiro do livro), não uma seleção de frases. O `passages` é um trecho contínuo dele. Juntar duas frases distantes num trecho só esconde o contexto entre elas (ex.: Harris 1992, em que a fração "~20% como PCr" vem de 3 dos 17 indivíduos) e o revisor bloqueia. Se a frase do aluno precisa de duas partes da fonte, faça dois claims.
 15. Engine C: no tema escuro, um `stageNode` com `state: "muted"` vira um bloco cinza opaco com texto ilegível (o nó fica com 36% de opacidade sobre o fundo escuro). Use `muted` só para o que está de fato fora de cena. Para um cenário selecionado, como "Sem suplemento" no placebo, use `idle`.
 16. Além da ressalva, mantenha a precisão da fonte. Trocar "cerca de 20% ou mais" por "parte" não é erro, mas o revisor marca "qualified", e o selo só aceita "supported" num claim `sourced`. Use o número da fonte, com a mesma ressalva e o mesmo alcance, como em "Onde a captação foi acompanhada, cerca de 20% ou mais…". Escopo é o primeiro motivo de reprovação nas lições de fisiologia: a creatina-atp precisou de 4 rodadas, e o revisor só apontou o título da página ("aumenta a ressíntese") na 2ª. Antes do primeiro brief, confira frase por frase: estudo único ou consenso? população? ressalva? precisão?
+17. As fotos do `check-studio` não são determinísticas: as partículas animadas dos `flowPipe` mudam de uma execução para outra (até ~45 mil pixels na creatina-atp). Para provar que uma mudança no motor não alterou uma lição, compare as máscaras de diferença (só as regiões das partículas podem mudar), não a contagem de pixels.
+18. Escala escondida no controle: um controle de 0 a 3 cujos níveis valiam 0, 5, 10 e 30 g dava passos desiguais (proteína 100 → 95 → 90 → 70) e contradizia o "efeito linear" citado; o revisor de conceito bloqueou. Deixe os níveis do controle igualmente espaçados, ou rotulados.
+19. Nó `active` fora do `focus` do passo fica com borda de destaque mas esmaecido (subtítulo ~1,7:1). Todo nó desenhado `active` num passo entra no `focus` dele.
+20. O `check-studio` exige que as variantes difiram já no passo 0. Se o passo 0 trava um estado neutro (ex.: quantidade 0), acrescente uma telemetria verdadeira que mude por variante (ex.: "Aba: + gordura").
+21. Uma série que some (quantidade 0) leva junto a âncora `curva_peak`. Se uma chamada aponta para ela, remapeie para a série de referência nesse estado.
+22. Re-selar não é formalidade: revisores novos podem bloquear o que antes era nit (na creatina-atp, "Revisões indicam" com uma única fonte citada).
 
 ## Revisão
 
 Siga o passo 4 do `SKILL.md` com dois verificadores independentes, no modelo mais forte disponível. Entregue ao verificador conceitual os caminhos dos `.sources/` e dos originais (PDF ou DOI) para que ele confira as fontes por conta própria. Uma lição sem revisão independente aprovada fica marcada como rascunho.
 
-Lição de referência: [`examples/studio/creatina-atp`](../examples/studio/creatina-atp).
+Lições de referência: [`examples/studio/creatina-atp`](../examples/studio/creatina-atp) e [`examples/studio/glicemia-refeicao-mista`](../examples/studio/glicemia-refeicao-mista).
