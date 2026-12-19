@@ -1,0 +1,280 @@
+{
+  "reviewer": "independent",
+  "round": 2,
+  "htmlSha256": "771a79f65502fff3d7b29bb85e22f2b88650bfdf3d1686a870e1fc06fcd0f4fe",
+  "modelSha256": "93ff6940d06011799fcfab9a52d7bc77139c61adc1f862443857dea3280545e8",
+  "shotSha256s": {
+    "step0-light.png": "6fef51ebc414e7e62871823206f57635ef03b0882d08f11bd10f37682d8a1b20",
+    "step0-dark.png": "260d85c17595bbeac020a194f56e75814d499fa5e7e051c702c79a0830364193",
+    "mid-focus.png": "4ce30bc3ab353c61273cbf6735ecfd40c051a9598ab1fd90b8521c123d6009c5",
+    "final-step.png": "d980286cd2349933d8176dc3565bbb307e9931bf7ac33f762f0261ae11505639"
+  },
+  "sceneId": "glicemia-refeicao-mista",
+  "conceptual": {
+    "meaning": {
+      "emptying-rate/guyton-regulacao": {
+        "relation": "supports",
+        "scope": "Guyton & Hall 14a ed., cap. 64, opening paragraph of 'Regulação do esvaziamento gástrico' (PDF p. 3519, confirmed with pdftotext; section heading ends p. 3518). Subject: rate of gastric emptying; signals from stomach and duodenum; duodenal signals 'muito mais potentes', emptying 'a uma taxa não maior do que aquela em que o quimo pode ser digerido e absorvido no intestino delgado'. No units, no population (general physiology).",
+        "context": "The following subsections detail gastric factors (volume, gastrin) that promote emptying and duodenal nervous/hormonal factors that inhibit it; the opening paragraph is the summary rule the section then elaborates.",
+        "challenge": "'pode ser digerido e absorvido' is a capacity ceiling, not 'the rate at which the intestine digests'; the step title 'esvazia no máximo no ritmo em que o intestino digere e absorve' keeps the ceiling ('no máximo'), so the meaning survives. Liquids (e.g. a glucose drink) leave faster than solids, but the rule is still stated as a ceiling, so no contradiction."
+      },
+      "fat-design/collier1983": {
+        "relation": "supports",
+        "scope": "Collier & O'Dea 1983 abstract, sentence 1 (PubMed 6342357, text identical to snapshot): 50 g butter co-ingested with 50 g carbohydrate (potato) or 50 g protein (low-fat veal), eight 'normal subjects'; outcomes glucose, insulin, GIP responses.",
+        "context": "Single small crossover-type study with solid meals; abstract does not describe age/sex/BMI further.",
+        "challenge": "'normal subjects' could mean non-diabetic or merely healthy; the lesson translates literally ('indivíduos normais') and adds no condition, so scope is preserved. Gram amounts kept out of learner copy (good under the no-dose rule)."
+      },
+      "fat-glucose/collier1983": {
+        "relation": "supports",
+        "scope": "Abstract sentence 3: 'The addition of fat to a carbohydrate meal also reduced the postprandial glucose response.' Carbohydrate meal = potato; eight normal subjects.",
+        "context": "The sentence is followed by a hedged mechanism and by the insulin finding; the final sentence frames the glucose improvement as 'apparent' and warns of possible long-term insulin-sensitivity changes.",
+        "challenge": "Lesson title says 'a gordura junto da batata reduziu a resposta da glicose' under 'Num estudo' — exact scope. The abstract's closing caveat ('apparent improvement', long-term effects) is not in learner copy; acceptable because the lesson makes no benefit or dietary claim."
+      },
+      "fat-hypothesis/collier1983": {
+        "relation": "supports",
+        "scope": "Abstract sentence 4: 'This could have been due to several factors including a delayed glucose absorption, secondary to a fat-induced inhibition of gastric emptying.' Possible explanation, not measured.",
+        "context": "Gastric emptying was not measured in the study (outcomes are glucose, insulin, GIP).",
+        "challenge": "Could be over-read as a demonstrated mechanism; narration keeps 'Os autores dizem que isso pode ter sido devido a vários fatores, entre eles…' — hedge and plurality of factors preserved."
+      },
+      "fat-insulin/collier1983": {
+        "relation": "supports",
+        "scope": "Abstract sentence 5: despite lower blood glucose 'in the presence of fat' the insulin response was not reduced, 'suggesting' potentiation of insulin secretion.",
+        "context": "The lower glucose referenced is the carbohydrate+fat meal of sentence 3; 'suggesting' is the authors' inference.",
+        "challenge": "'in the presence of fat' could also include the protein+fat meal; the lesson restricts it to 'Nessa refeição' (carb+fat), a narrowing rather than an extension, so no overreach. Narration compresses 'a resposta da insulina' to 'a insulina' and drops 'apesar da glicemia mais baixa' (see nits)."
+      },
+      "gastric/guyton": {
+        "relation": "supports",
+        "scope": "Guyton cap. 64, subsection 'O feedback hormonal do duodeno inibe o esvaziamento gástrico | Papel das gorduras e do hormônio colecistoquinina' (PDF p. 3522–3523, confirmed): stimulus for inhibitory hormones is 'principalmente a entrada de gorduras no duodeno, embora outros tipos de alimentos possam aumentar os hormônios em um grau menor'.",
+        "context": "Same paragraph: CCK appears most potent; secretin and GIP are other possible inhibitors; GIP's main physiological effect is probably insulin secretion. The preceding paragraph (p. 3522) adds that protein digestion products also trigger inhibitory enterogastric nervous reflexes.",
+        "challenge": "General textbook mechanism, not measured in Collier; the lesson flags it with 'Pelo livro-texto'. The preceding paragraph's protein reflex means protein can also slow emptying — the model gives protein zero peak delay (illustrative, see nits), but no learner sentence denies a protein effect on emptying."
+      },
+      "mix-design/moghaddam2006": {
+        "relation": "supports",
+        "scope": "Moghaddam 2006 abstract (PubMed 16988118; correction J Nutr 2006;136(12):3084): nondiabetic humans, 10 with FPI ≤40 pmol/L ([corrected]) and 10 with FPI >40 pmol/L; 50 g glucose in 250 mL water plus 0/5/10/30 g fat and/or 0/5/10/30 g protein, full factorial.",
+        "context": "Liquid glucose load; 18 occasions after overnight fasts; dietary intake by 3-d record.",
+        "challenge": "Narration 'dois grupos de 10 pessoas sem diabetes, separados pela insulina de jejum' does not state the FPI cut-off, so the erratum on the threshold cannot alter it. 'com gordura, proteína ou as duas' omits the 0/0 control and the dose levels; acceptable simplification, no added condition."
+      },
+      "protein-more/moghaddam2006": {
+        "relation": "supports",
+        "scope": "Results sentence: 'Gram per gram, protein reduced glucose responses approximately 2 times more than fat (P < 0.001)' with non-significant fat×protein interaction (P = 0.051).",
+        "context": "Conclusion of the same abstract says ~3-times; the lesson states both explicitly in step 4.",
+        "challenge": "The 2× vs 3× discrepancy is a real internal inconsistency of the abstract; the lesson discloses both, so no hidden uncertainty. Effect varied with waist circumference, fiber intake (protein) and FPI (fat) — disclosed in limits, not narrated."
+      },
+      "mix-independent/moghaddam2006": {
+        "relation": "supports",
+        "scope": "Conclusion: 'across the range of 0-30 g, protein and fat reduced glycemic responses independently from each other in a linear, dose-dependent fashion, with protein having approximately 3-times the effect of fat.'",
+        "context": "Results report interaction P = 0.051 (borderline) and inter-individual modifiers; the authors immediately caveat solid meals and open mechanisms.",
+        "challenge": "Independence rests on a borderline non-significant interaction; learner copy attributes it as 'Os autores concluem' and keeps 'na faixa testada', so the scope is the authors' own. The borderline P is only in evidence basis (nit)."
+      },
+      "solid-caveat/moghaddam2006": {
+        "relation": "supports",
+        "scope": "'These conclusions may not apply to solid meals.' Authors' own hedge.",
+        "context": "Follows the conclusion and modifier sentence.",
+        "challenge": "Relevant because step 1 uses a solid meal (Collier, potato); the lesson keeps 'podem não valer', preserving the hedge."
+      },
+      "mechanism-open/moghaddam2006": {
+        "relation": "supports",
+        "scope": "'Further studies are needed to determine the mechanisms for these effects.'",
+        "context": "Final sentence; the study measured no mechanism.",
+        "challenge": "The model draws protein as peak-lowering without delay and the scene does not activate any organ node for protein — consistent with not assigning a mechanism."
+      },
+      "fiber-design/jenkins1978": {
+        "relation": "supports",
+        "scope": "Jenkins 1978 abstract (PubMed 647304): groups of four to six volunteers, 50-g GTT with and without guar, pectin, gum tragacanth, methylcellulose, wheat bran or cholestyramine, equivalent to 12 g fibre.",
+        "context": "Stated aim is diabetic treatment, but subjects are only 'volunteers'; final sentence draws a therapeutic inference.",
+        "challenge": "Cholestyramine is a drug (fibre analogue); 'fibras ou análogos de fibra' covers it. The therapeutic aim/conclusion is correctly omitted (no conduct in learner copy). Health status of volunteers unknown — lesson adds none."
+      },
+      "fiber-each/jenkins1978": {
+        "relation": "supports",
+        "scope": "'The addition of each substance significantly reduced blood glucose concentration at one or more points during the GTT'.",
+        "context": "Same sentence adds 'generally reduced serum insulin' (not used).",
+        "challenge": "'at one or more points' is a weak, pointwise finding; the lesson keeps 'em um ou mais pontos do teste', not upgrading it to a whole-curve effect."
+      },
+      "fiber-flat/jenkins1978": {
+        "relation": "supports",
+        "scope": "'The greatest flattening of the glucose response was seen with guar, but this effect was abolished when hydrolysed non-viscous guar was used.'",
+        "context": "Contrast establishes viscosity as the relevant property; next sentence gives the correlation.",
+        "challenge": "'abolished' → 'desapareceu' is faithful. Small groups (4–6), descriptive comparison."
+      },
+      "fiber-viscosity/jenkins1978": {
+        "relation": "supports",
+        "scope": "'The reduction in the mean peak rise in blood glucose concentration for each substance correlated positively with its viscosity (r = 0.926; P < 0.01)'; also delay in mouth-to-caecum transit correlated (r = 0.885).",
+        "context": "Between-substance correlation across six agents at one fibre-equivalent amount, not dose-response.",
+        "challenge": "The model scales the fibre effect by 'quantidade', which Jenkins did not test; narration says 'No modelo, a quantidade somada é só ilustrativa' and limits state the effect was related to viscosity, not quantity — disclosed."
+      }
+    },
+    "claimChecks": {
+      "emptying-rate": {
+        "verdict": "supported",
+        "reason": "Step 0 narration is a near-verbatim Portuguese rendering of the opening paragraph, attributed 'Pelo livro-texto'; title keeps the ceiling ('no máximo').",
+        "citations": {
+          "guyton-regulacao": "Guyton & Hall 14a ed., cap. 64, 'Regulação do esvaziamento gástrico', 1st paragraph, PDF p. 3519 — establishes duodenal dominance and the emptying-rate ceiling."
+        }
+      },
+      "curve-model": {
+        "verdict": "qualified",
+        "reason": "Illustrative gamma-variate A·(t/tp)·e^(1−t/tp), A0=100 u.a., tp0=35 min, linear level scaling; labelled 'Modelo ilustrativo' on the plot, 'u.a.' on axis and telemetry, and disclosed in limits. Coefficients (fat 0.12/0.10, protein 0.30/0, fibre 0.35/0.5) are assumptions; only protein>fat direction is sourced (model ratio 2.5, between the abstract's ~2× and ~3×). Cross-study size of fibre vs protein is illustrative (disclosed in limits only). Curve at 120 min is still ~30 u.a. (100·(120/35)·e^(1−3.43) ≈ 30.2), so 'sobe e depois volta' means 'is coming back', not 'returns to baseline'.",
+        "citations": {}
+      },
+      "fat-design": {
+        "verdict": "supported",
+        "reason": "Matches abstract sentence 1 (verified on PubMed and snapshot); 'oito indivíduos normais' literal; no grams in learner copy.",
+        "citations": {
+          "collier1983": "Am J Clin Nutr 1983;37(6):941-4, abstract sentence 1 — design: 50 g butter with potato or veal, 8 normal subjects."
+        }
+      },
+      "fat-glucose": {
+        "verdict": "supported",
+        "reason": "Title and narration ('manteiga somada à batata reduziu a resposta da glicose', 'Num estudo com oito indivíduos normais') match sentence 3 in scope.",
+        "citations": {
+          "collier1983": "Abstract sentence 3 — fat added to carbohydrate meal reduced postprandial glucose response."
+        }
+      },
+      "fat-hypothesis": {
+        "verdict": "supported",
+        "reason": "Hedge ('pode ter sido devido a vários fatores, entre eles') preserved; presented as authors' explanation.",
+        "citations": {
+          "collier1983": "Abstract sentence 4 — possible delayed absorption secondary to fat-induced inhibition of gastric emptying (not measured)."
+        }
+      },
+      "fat-insulin": {
+        "verdict": "supported",
+        "reason": "'Nessa refeição, a insulina não foi reduzida, o que sugere potencialização da sua secreção' keeps 'sugere'; restricted to the carb+fat meal (narrower than or equal to source). Lesson does not draw insulin, so no model contradiction.",
+        "citations": {
+          "collier1983": "Abstract sentence 5 — insulin response not reduced despite lower glucose; suggests potentiation."
+        }
+      },
+      "gastric": {
+        "verdict": "supported",
+        "reason": "'principalmente pela gordura no duodeno e, em menor grau, por outros alimentos' matches the textbook; callout 'Gordura inibe o esvaziamento' is a fair compression of the same paragraph (fat → duodenal hormones → inhibition of pyloric pump).",
+        "citations": {
+          "guyton": "Guyton & Hall 14a ed., cap. 64, subsection on hormonal feedback/CCK, PDF p. 3522–3523 — fat is the main stimulus for emptying-inhibiting hormones; other foods to a lesser degree."
+        }
+      },
+      "mix-design": {
+        "verdict": "supported",
+        "reason": "Narration step 2 matches design: two groups of 10 nondiabetic people split by fasting insulin; glucose in water with fat, protein or both. Erratum concerns the FPI threshold, which is not stated in learner copy.",
+        "citations": {
+          "moghaddam2006": "J Nutr 2006;136(10):2506-11, abstract methods sentences — design (correction J Nutr 2006;136(12):3084 noted by PubMed)."
+        }
+      },
+      "protein-more": {
+        "verdict": "supported",
+        "reason": "Step 4 narration states ~2× from the results and ~3× from the conclusion, both attributed correctly; model ratio 2.5 lies between and is called illustrative.",
+        "citations": {
+          "moghaddam2006": "Abstract results sentence — gram per gram, protein ~2× fat (P<0.001)."
+        }
+      },
+      "mix-independent": {
+        "verdict": "supported",
+        "reason": "Attributed ('Os autores concluem'), range limitation kept ('na faixa testada'), linear and dose-dependent, ~3×. Borderline interaction P=0.051 and individual modifiers are in evidence basis/limits, not narration (nit).",
+        "citations": {
+          "moghaddam2006": "Abstract conclusion sentence — independent, linear, dose-dependent reductions across 0–30 g, protein ~3× fat."
+        }
+      },
+      "solid-caveat": {
+        "verdict": "supported",
+        "reason": "'As conclusões podem não valer para refeições sólidas' — hedge kept verbatim in step 2.",
+        "citations": {
+          "moghaddam2006": "Abstract penultimate sentence — conclusions may not apply to solid meals."
+        }
+      },
+      "mechanism-open": {
+        "verdict": "supported",
+        "reason": "'os mecanismos desses efeitos ainda precisam ser determinados' matches; the scene assigns no organ mechanism to protein.",
+        "citations": {
+          "moghaddam2006": "Abstract final sentence — mechanisms to be determined."
+        }
+      },
+      "fiber-design": {
+        "verdict": "supported",
+        "reason": "'grupos de quatro a seis voluntários fizeram o teste de tolerância à glicose com e sem fibras ou análogos de fibra' matches; therapeutic framing omitted.",
+        "citations": {
+          "jenkins1978": "Br Med J 1978;1(6124):1392-4, abstract sentence 1 — design, 4–6 volunteers per group, 50-g GTT, six agents ≈12 g fibre."
+        }
+      },
+      "fiber-each": {
+        "verdict": "supported",
+        "reason": "Pointwise significance ('em um ou mais pontos do teste') preserved.",
+        "citations": {
+          "jenkins1978": "Abstract sentence 2 — each substance significantly lowered glucose at ≥1 GTT time point."
+        }
+      },
+      "fiber-flat": {
+        "verdict": "supported",
+        "reason": "Title ('a goma guar foi a que mais achatou a curva da glicose', with 'Num estudo') and narration match sentence 3 including the hydrolysed-guar contrast.",
+        "citations": {
+          "jenkins1978": "Abstract sentence 3 — greatest flattening with guar, abolished with hydrolysed non-viscous guar."
+        }
+      },
+      "fiber-viscosity": {
+        "verdict": "supported",
+        "reason": "Correlation across substances stated as such ('com cada substância… com a viscosidade dela'); not turned into a dose relation; model quantity flagged as illustrative.",
+        "citations": {
+          "jenkins1978": "Abstract sentence 4 — reduction in mean peak rise correlated with viscosity (r=0.926, P<0.01)."
+        }
+      },
+      "preset": {
+        "verdict": "supported",
+        "reason": "Claim about model output. Hand calc: proteina, level 1 → w=1/3, A=100·(1−0.30/3)=90, tp=35 → peak 90 u.a.; base peak 100. final-step.png telemetry shows PICO 90 u.a., PICO AOS 35 min, ÁREA 90%, ABA + proteína — matches narration.",
+        "citations": {}
+      },
+      "challenge": {
+        "verdict": "supported",
+        "reason": "Hand calc: proteina level 3 → A=70 ≤ 75 (accepted); level 2 → 80; gordura 3 → 88; fibra 3 → 65 but wrong tab. checkSrc (variant==='proteina' && level===3 && peak<=75) matches prompt and success; the only passing state is proteina/3 (peak 70), so the '75 ou menos' bound is consistent and reachable.",
+        "citations": {}
+      }
+    },
+    "stepChecks": [
+      "Step 0 (Visão geral): title/narration sourced to Guyton p. 3519 with 'Pelo livro-texto'; sim level 0 → only dashed 'Glicose sozinha' drawn (scene hides solid curve at level 0), telemetry PICO 100 u.a., 35 min, 100% — matches step0-light.png. Telemetry also shows 'ABA + gordura' at level 0 (nit). 'sobe e depois volta' while curve is ~30 u.a. at 120 min (nit). No omissions.",
+      "Step 1 (Gordura): preset gordura level 3 → peak 88 u.a., peakMin round(38.5)=39 min, area ≈92%; narration has no numbers, so no mismatch. Collier design/result/hypothesis/insulin and Guyton hormone paragraph each hedged and attributed; callout 'Gordura inibe o esvaziamento' on Estômago node, which is the only node made active for fat — consistent with Guyton. No doses in learner copy.",
+      "Step 2 (Proteína): preset proteina level 3 → peak 70, 35 min, area 70%; mid-focus.png shows exactly PICO 70 u.a., 35 min, 70%, focus Glicose node + plot, callout 'Pico da curva' at the peak. Narration carries design, conclusion with range, solid-meal caveat and open mechanism. Model showing protein lowering the peak does not contradict any finding.",
+      "Step 3 (Fibra): preset fibra level 3 → peak 65, tp 52.5 → 53 min, area ≈76% (γ(2,2.286)·65·e·52.5 / γ(2,3.429)·100·e·35). Narration covers design, pointwise significance, guar/hydrolysed guar and viscosity correlation; 'No modelo, a quantidade somada é só ilustrativa' discloses unsourced quantity scaling. Intestino node highlighted (implicit locus; Jenkins only reports mouth-to-caecum transit correlation — nit). Fibre>protein peak drop is cross-study illustrative, disclosed only in limits (nit).",
+      "Step 4 (Teste): preset proteina level 1 → 90 u.a. stated in narration and shown in final-step.png; ~2× (results) and ~3× (conclusion) both cited. Prompt/success/checkSrc agree (proteina, level 3, peak ≤75 → 70). Title 'No modelo, pouca proteína baixa o pico só um pouco' scoped to the model. Coherent 0→4 progression: rule → fat → protein → fibre → test."
+    ],
+    "caseChecks": {
+      "ok": "proteina, level 3: w=1, A=100·(1−0.30)=70, tp=35·(1+0)=35 → peak 70, peakMin 35; variant/level/peak≤75 all true → accepted. Matches evidence (peak 70, accepted).",
+      "proteina-2": "proteina, level 2: w=2/3, A=100·(1−0.20)=80 → peak 80 > 75 and level≠3 → rejected. Matches.",
+      "gordura-3": "gordura, level 3: A=100·(1−0.12)=88, tp=35·1.10=38.5 → peakMin 39; variant≠proteina and 88>75 → rejected. Matches (peak 88).",
+      "fibra-3": "fibra, level 3: A=100·(1−0.35)=65, tp=35·1.5=52.5 → peakMin 53; peak 65 ≤75 but variant≠proteina → rejected. Matches (peak 65).",
+      "preset-proteina": "proteina, level 1: A=100·(1−0.10)=90 (float 90.00000000000001 rounds to 90), tp 35 → peak 90; level≠3 → not accepted. Matches narration and final-step.png.",
+      "preset-gordura": "gordura, level 1: A=100·(1−0.04)=96, tp=35·(1+0.10/3)=36.17 → 36 min; peak 96 → not accepted. Matches (peak 96)."
+    },
+    "status": "pass",
+    "summary": "All 15 sourced claims match the PubMed abstracts and the Guyton PDF pages verbatim in scope, with hedges kept and no doses or conduct in learner copy. The six reference cases recompute exactly, the screenshots match the telemetry, and the illustrative model does not visibly contradict any cited finding. Only polish nits remain.",
+    "blockers": [],
+    "nits": [
+      "Step 0 narration 'a glicemia sobe e depois volta': the modelled curve is still ~30 u.a. at 120 min, so 'começa a voltar' or 'sobe e depois desce' would match the plot more exactly.",
+      "Step 0 telemetry shows 'ABA + gordura' while the node reads 'Glicose sozinha' at quantity 0; this can confuse learners about which meal is shown.",
+      "Step 1 narration 'Nessa refeição, a insulina não foi reduzida' drops 'apesar da glicemia mais baixa' and 'resposta da': 'a resposta da insulina não foi reduzida, apesar da glicemia mais baixa' makes the potentiation inference legible.",
+      "Model gives protein zero peak delay (dTp 0) and never activates the Estômago node for protein, yet Guyton (p. 3522) says protein digestion products also trigger inhibitory enterogastric reflexes and other foods raise inhibitory hormones to a lesser degree. Not asserted in learner copy, but a small protein delay or a narrated note would avoid implying none.",
+      "Step 3 highlights the Intestino node for fibre: Jenkins's abstract localises no mechanism, apart from a mouth-to-caecum transit correlation. Consider not singling out a node, or say the highlight is illustrative.",
+      "The fibre-vs-protein effect size (0.35 vs 0.30) is a cross-study illustration disclosed only in the Evidências limits; one learner-facing clause in step 3 would surface it.",
+      "The borderline fat×protein interaction (P = 0.051) and the between-person modifiers (waist circumference, fibre intake, fasting insulin) appear only in evidence basis/limits, not in narration. Acceptable because the conclusion is attributed to the authors."
+    ],
+    "verifiedFacts": [
+      "PubMed 6342357 (doi 10.1093/ajcn/37.6.941) abstract retrieved via PubMed connector is identical to .sources/collier1983.txt; all four quoted passages present verbatim.",
+      "PubMed 16988118 (doi 10.1093/jn/136.10.2506) abstract identical to .sources/moghaddam2006.txt, including '[corrected]' at the FPI criterion; PubMed lists a correction notice J Nutr 2006 Dec;136(12):3084.",
+      "PubMed 647304 (doi 10.1136/bmj.1.6124.1392) abstract identical to .sources/jenkins1978.txt; quoted passages verbatim.",
+      "Guyton & Hall 14a ed. PDF p. 3519 (pdftotext) opens with the 'A taxa de esvaziamento gástrico é regulada…' paragraph quoted for emptying-rate; heading 'REGULAÇÃO DO ESVAZIAMENTO GÁSTRICO' ends p. 3518.",
+      "Guyton PDF p. 3522–3523 contain the hormonal-feedback/CCK paragraph quoted for 'gastric' verbatim; the preceding paragraph notes protein digestion products also cause inhibitory enterogastric reflexes.",
+      "model.mjs sha256 93ff6940…5e8 and dist HTML sha256 771a79f6…4fe match the values in the prompt and in shots/.studio-check.json.",
+      "Model formulas (hand-derived): A = 100·(1 − dA·level/3), tp = 35·(1 + dTp·level/3), level clamped to integers 0..3, non-finite input → 0; with dA ≤ 0.35 and dTp ≥ 0, peak stays in 65..100 and tp in 35..52.5, so there is no NaN/Infinity and the peak falls monotonically with level for every variant.",
+      "Screenshots: step0-light shows 100 u.a./35 min/100%; mid-focus (step 3, proteina 3) shows 70 u.a./35 min/70%; final-step (step 5, proteina 1) shows 90 u.a./35 min/90% plus the challenge prompt text identical to tryOut.prompt.",
+      "Learner copy contains no gram amounts, doses, dietary recommendations or diagnosis; Jenkins's therapeutic conclusion and Collier's long-term insulin-sensitivity speculation are omitted."
+    ]
+  },
+  "visual": {
+    "status": "pass",
+    "summary": "The medium is right: an Engine C conceptual instrument, with a four-tile pipeline (Glicose → Estômago → Intestino → Sangue) above a time-course chart. No labels, leader lines or callouts overlap; each step has at most 1 callout ('Pico da curva', with a clean leader from the peak dot). Nothing is clipped behind the caption card, the bottom dock or the challenge card. In mid-focus.png the dashed reference curve 'Glicose sozinha' and the blue curve stay readable together, and the end-of-line label sits inside the frame. Light and dark modes both read well. The matte-ivory tiles on obsidian in dark mode are the intended token and are not counted as a defect. Only small layout and contrast issues were found.",
+    "blockers": [],
+    "nits": [
+      "step0-light/dark: the stat pill at top right wraps onto 2 lines. The orphan second line starts with a separator ('· ABA + gordura') and sits under a mostly empty first line. The taller pill also pushes the Evidências/Escuro/Som row down (y≈137 in step 0 vs y≈114 in the later steps), so the header jumps between steps.",
+      "All shots: the Evidências button has a heavy black outline (white in dark mode) that looks like a keyboard-focus ring left in the capture. It pulls more attention than the primary controls.",
+      "mid-focus: the caption card's top-right corner sits right next to the x-axis unit label 'min' (≈20 px gap). It does not overlap, but the spacing is tight.",
+      "mid-focus/final-step: the blue curve shows visible polyline facets near the origin (0 to 15 min). Denser sampling or smoothing would make the rise look more fluid.",
+      "step0-dark: the slider track, the 'CC' pill and the dashed grey reference curve have low contrast against the obsidian background. They are readable but faint.",
+      "Header subtitle is cut with an ellipsis ('...fibra viscosa ·...'). If this is intentional it is fine, but the full subtitle never appears in any shot."
+    ]
+  }
+}
