@@ -60,6 +60,7 @@ export const ENGINES = Object.freeze({
       "arcLink",
       "stageNode",
       "flowPipe",
+      "plot",
     ]),
   }),
 });
