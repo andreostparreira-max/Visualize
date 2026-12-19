@@ -1,0 +1,72 @@
+# Fisiologia, metabolismo e corpo humano (pt-BR)
+
+Leia este manual antes de criar uma lição sobre fisiologia, bioquímica, metabolismo, nutrição, exercício ou anatomia, e sempre que o pedido vier em português. Ele não troca o pipeline do `SKILL.md`: acrescenta as regras de domínio. As lições servem para aula, liga acadêmica e explicação a pacientes, e um número numa animação é lido como dado real. Por isso, a maior parte destas regras trata de deixar claro o que é medido, o que é ilustrativo e o que a lição não diz.
+
+## Escopo e limite de segurança
+
+A lição explica **mecanismos**: como algo funciona e o que muda quando uma variável muda. Ela não traz:
+
+- doses, posologia, quantidades de suplemento ou de nutriente para alguém usar;
+- condutas clínicas, prescrições ou metas individuais;
+- diagnóstico, nem a interpretação de exames de uma pessoa.
+
+Motivo: quem vê uma animação didática tende a tomar o número em destaque como recomendação, e o painel de evidências não acompanha prints e recortes. Quando o protocolo de um estudo importa para entender o resultado (ex.: Harris 1992, 5 g quatro a seis vezes ao dia), ele aparece **só** no trecho citado e no `basis` do claim, dito como desenho do estudo. Título, narração, callouts, rótulos do diagrama e desafios ficam sem dose. Pedido de dose ou conduta: explique o limite ao usuário e ofereça a lição do mecanismo.
+
+Inclua em `limits` uma linha como: "Material educativo sobre o mecanismo; não é recomendação de suplementação, dose ou conduta."
+
+## Motor e modo: passe sempre `--engine` e `--mode`
+
+O roteador (`src/studio/router.mjs`) reconhece só palavras-chave em inglês. Um pedido em português cai no Engine C com confiança baixa e no modo interactive, mesmo quando a pessoa pede uma aula guiada. Decida você e passe os dois flags no `new-studio.mjs`.
+
+| Tema | Motor |
+|---|---|
+| Vias metabólicas, sistemas energéticos, balanços (energia, nitrogênio, hídrico), regulação hormonal, retroalimentação, cinética de absorção, curvas glicêmicas | **C** (`flowPipe`, `stageNode`, `track`) |
+| Estrutura com forma real: corte de coração, néfron, vilosidade intestinal, sarcômero, alvéolo | **A**, com o cabeçalho `VERIFIED_ARCHITECTURE` medido em livro-texto |
+
+Na dúvida, C: em fisiologia, a pergunta costuma ser sobre fluxo e regulação, não sobre forma.
+
+| O pedido diz | Modo |
+|---|---|
+| "aula", "explique passo a passo", "me guie", "narração", "para apresentar" | `studio` |
+| "simule", "e se", "compare", "quero mexer", "brincar com" | `interactive` |
+
+## Idioma
+
+Escreva em pt-BR tudo o que o aluno lê ou ouve: título, `about`, abas, narração, callouts, rótulos de variantes e controles, telemetria, desafio, `limits` e o `text`/`basis` dos claims. Use os termos do livro-texto brasileiro ("creatina quinase" ou "creatina-cinase", "fosfocreatina"). Os trechos em `passages` ficam no idioma da fonte. Os botões fixos do player ("Now you try", "Evidence", "Play") seguem em inglês até o i18n do projeto original.
+
+## Fontes, em ordem de preferência
+
+1. **Diretrizes e posicionamentos** de sociedades (SBD, SBC, ABNE, ISSN, ACSM): para efeitos de intervenção.
+2. **Livros-texto de referência** (Guyton & Hall, Lehninger, Wallach…): para mecanismos, valores fisiológicos e anatomia.
+3. **Artigos primários e revisões** no PubMed (use o conector PubMed quando houver): para resultados específicos. Prefira o resumo oficial como snapshot.
+
+Se o usuário tiver uma base local de skills de livros (ex.: `guyton-fisiologia-medica`, `lehninger-bioquimica-6ed` num projeto de saúde), use-a para **achar** capítulo e página. Não cite o texto da skill: ele é uma síntese, não a fonte. Abra o PDF original, extraia o parágrafo (`pdftotext -f <p> -l <p>`) e salve esse texto em `.sources/<id>.txt`. Fonte local usa `revision` (edição e ano) no lugar de `url`. Ao extrair, tire marcas d'água de compra (e-mail, CPF, número de transação): elas nunca entram em snapshot, claim ou lição.
+
+Os `.sources/` já estão no `.gitignore` do projeto. Trechos de livro com direitos autorais ficam só na máquina local; no repositório entram apenas as citações curtas em `passages`.
+
+## O que é medido e o que é ilustrativo
+
+- Todo número do modelo que não vem de uma medida citada (estoques, taxas, constantes, limiares) é `illustrative` ou `estimated`, com `basis` explicando a escolha. A narração do passo de teste diz "no modelo" ou "no modelo ilustrativo".
+- Número citado leva a condição populacional da fonte (adultos saudáveis, atletas treinados, DRC em diálise, n do estudo). Não arredonde e não generalize além da amostra.
+- `limits` lista, no mínimo: as vias ou os sistemas que o modelo ignora (ex.: glicólise e oxidação num modelo de fosfocreatina); a variação individual (respondedores e não respondedores, estado basal, sexo, idade, treino); a escala de tempo que o modelo representa.
+- Se as fontes divergem, use `disputed` com as duas posições, e não escolha uma em silêncio.
+
+## Armadilhas do pipeline já vistas
+
+1. `evidence.domain` só aceita benchmark packs registrados em `domains/index.mjs`. Fora disso o build falha com "Unknown benchmark domain". Não use esse campo.
+2. Em `cases[]`, `accepted` diz se o **desafio** aceita aquele estado, e não se o claim é verdadeiro. Casos de claims `preset` costumam ter `accepted: false`.
+3. Claim `simulated` com `when: "preset"` precisa de casos de referência para a variante dele e de um vizinho errado.
+4. Claim `sourced` falha se um número do `text` não aparece no trecho citado. Use o trecho inteiro que contém o número, ou tire o número do texto.
+5. Ordem das evidências: `--hash .sources/<id>.txt` → build com `draft: true` → `--outline dist/<slug>.html` → preencher `coverage` → remover `draft`.
+6. Engine C: o rótulo de `flowPipe` é cortado em tubos curtos e um sublabel longo estoura o nó. Use textos curtos e confira os PNGs em `shots/`.
+7. Rótulos do diagrama (`value`, `sublabel`) também são texto para o aluno: nada de dose ali.
+8. Engine C: `stageNode` recebe `x`/`y` como **canto superior esquerdo**, não como centro. Um `flowPipe` com ids de nó sai da **base** da origem e entra pelo **topo** do destino, o que serve para fluxos verticais. Em vias desenhadas da esquerda para a direita, passe coordenadas de borda (`from: [xDireita, yCentro]`, `to: [xEsquerda, yCentro]`); senão os conectores saem com "rabos" por baixo das caixas.
+9. Chamada presa a um nó (`target: "pcr"`) aponta para o centro, onde está o texto, e a linha corta o valor. Use `pcr_top` ou `pcr_bottom`. Não repita numa chamada o que o `sublabel` já mostra. O `check-studio` também testa 360×640: uma chamada `bottom` perto da legenda reprova no celular.
+10. O enunciado do desafio (`prompt`), o `checkSrc`, o `successText` e o claim `when: "success"` dizem exatamente as mesmas condições (um aluno que cumpre o enunciado ao pé da letra tem de ver o sucesso; atenção a valores que arredondam para o limiar), inclusive os controles que o aluno pode mexer além do pedido (ex.: intensidade). Inclua um caso vizinho errado para cada condição.
+11. Se a chamada de um passo fala da variante com intervenção ("Reserva maior de PCr"), trave o passo nessa variante (`variant: "creatina"`); senão ela aponta para o valor do placebo.
+
+## Revisão
+
+Siga o passo 4 do `SKILL.md` com dois verificadores independentes, no modelo mais forte disponível. Entregue ao verificador conceitual os caminhos dos `.sources/` e dos originais (PDF ou DOI) para que ele confira as fontes por conta própria. Uma lição sem revisão independente aprovada fica marcada como rascunho.
+
+Lição de referência: [`examples/studio/creatina-atp`](../examples/studio/creatina-atp).

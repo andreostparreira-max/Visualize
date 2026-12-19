@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+// Standalone HTML Studio builder for "creatina-atp" (2D Tactile Conceptual Studio).
+//
+//   node build.mjs [--out <page.html>] [--mode interactive|studio]
+//
+import { createRequire } from "node:module";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { studioPage } from "../../../src/studio/director.mjs";
+import { buildMode } from "../../../scripts/lib/presentation.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const manifest = new URL("../../../package.json", import.meta.url);
+const REPO_ROOT = dirname(fileURLToPath(manifest));
+const { buildSync } = createRequire(manifest)("esbuild");
+
+const outArg = process.argv.indexOf("--out");
+const out = outArg > 0 ? resolve(process.argv[outArg + 1]) : join(REPO_ROOT, "dist", "creatina-atp.html");
+
+// Automatically embed offline Kokoro narration when voice.json exists beside build.mjs
+const voicePath = join(HERE, "voice.json");
+const evidence = JSON.parse(readFileSync(join(HERE, "evidence.json"), "utf8"));
+const VOICE = !process.argv.includes("--no-voice") && existsSync(voicePath) ? JSON.parse(readFileSync(voicePath, "utf8")) : null;
+
+const modelSrc = readFileSync(join(HERE, "model.mjs"), "utf8");
+
+const bundleRes = buildSync({
+  entryPoints: [join(HERE, "scene.mjs")],
+  bundle: true,
+  write: false,
+  format: "iife",
+  platform: "browser",
+  target: ["es2022"],
+  minify: true,
+  nodePaths: [join(REPO_ROOT, "node_modules")],
+});
+const engineBundle = bundleRes.outputFiles[0].text;
+
+const ALL_PARTS = ["supl","creat","pcr","ck","adp","atp","musc","f1","ress","f2","f3","uso","f4","serie"];
+
+const STEPS = [
+  {
+    step: 0, tab: "Visão geral",
+    title: "A fosfocreatina repõe o ATP rapidamente",
+    narration: "Numa demanda súbita de energia, a fosfocreatina doa seu fosfato ao ADP pela creatina quinase e repõe o ATP mais depressa que as vias catabólicas.",
+    focus: null, reveal: ALL_PARTS, camera: { preset: "hero", zoom: 1.0 },
+    sim: { intensity: 90, rest: 20 },
+    callouts: [],
+    tryOut: null,
+  },
+  {
+    step: 1, tab: "Suplementação",
+    title: "A suplementação aumenta a creatina e a PCr no músculo",
+    narration: "A suplementação elevou a creatina total do quadríceps, e parte dela ficou como fosfocreatina. O conteúdo de ATP em repouso não mudou: o ganho está na reserva que regenera o ATP.",
+    variant: "creatina",
+    focus: ["supl", "creat", "pcr"], accents: { pcr: "orange" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 1.06 },
+    sim: { intensity: 90, rest: 20 },
+    callouts: [{ target: "pcr_top", label: "Reserva maior de PCr", place: "top" }],
+    tryOut: null,
+  },
+  {
+    step: 2, tab: "Teste",
+    title: "Compare sprints repetidos com e sem creatina",
+    narration: "No descanso, o ATP das vias catabólicas refaz a PCr pela reação inversa da creatina quinase. No modelo ilustrativo, sem creatina e com 20 segundos de descanso, a PCr cobre 66% dos sprints. Troque para Com creatina e aumente o descanso.",
+    variant: "placebo",
+    focus: null, reveal: ALL_PARTS, camera: { preset: "compare", zoom: 0.9 },
+    sim: { intensity: 90, rest: 20 },
+    callouts: [{ target: "musc_top", label: "Parte do sprint coberta pela PCr", place: "top" }],
+    tryOut: {
+      prompt: "Mantenha 90% de intensidade, selecione Com creatina e aumente o descanso para 45 s ou mais: a PCr deve cobrir pelo menos 95% dos sprints.",
+      checkSrc: "(sim) => sim.variant === 'creatina' && sim.intensity === 90 && sim.rest >= 45 && sim.pcrCoveragePct >= 95",
+      successText: "A 90% de intensidade, com mais PCr e 45 s ou mais de descanso, a reserva cobre pelo menos 95% dos sprints no modelo.",
+    },
+  },
+];
+
+const html = studioPage({
+  title: (evidence.draft === true ? "Draft · " : "") + "Como a creatina aumenta a ressíntese de ATP",
+  about: "Sistema ATP-fosfocreatina · modelo ilustrativo",
+  hint: "",
+  sceneId: "creatina-atp",
+  engine: "C",
+  mode: buildMode(process.argv, "interactive"),
+  themeDefault: "light",
+  variants: [
+    { name: "placebo", label: "Sem creatina", defaults: { intensity: 90, rest: 20 } },
+    { name: "creatina", label: "Com creatina", defaults: { intensity: 90, rest: 20 } },
+  ],
+  controls: [
+    { id: "rest", label: "Descanso", min: 10, max: 180, step: 5, unit: " s" },
+    { id: "intensity", label: "Intensidade", min: 30, max: 100, step: 1, unit: "%" },
+  ],
+  telemetry: [
+    { id: "pcrCoveragePct", label: "Coberto pela PCr", formatSrc: "(s) => `${s.pcrCoveragePct}%`" },
+    { id: "pcrBeforeLast", label: "PCr antes do 3º sprint", formatSrc: "(s) => `${s.pcrBeforeLast} u.a.`" },
+    { id: "regime", label: "Estado", formatSrc: "(s) => String(s.regime)" },
+  ],
+  evidence: evidence.draft === true ? null : evidence,
+  steps: STEPS,
+  voice: VOICE,
+  modelSrc,
+  engineBundle,
+});
+
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, html);
+console.log(`Built ${out} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);

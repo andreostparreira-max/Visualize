@@ -3,6 +3,7 @@
 Use `node scripts/new-studio.mjs <slug> --topic "<prompt>"` from the repository root. New projects go here by default. Existing examples retain their v4 paths.
 
 - [concert-grand-piano](../concert-grand-piano/)
+- [creatina-atp](creatina-atp/) — sistema ATP-fosfocreatina (pt-BR; referência de [fisiologia](../../references/fisiologia.md))
 - [helion-polaris](../helion-polaris/)
 - [lru-studio](../lru-studio/)
 - [mechazilla-catch](../mechazilla-catch/)

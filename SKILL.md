@@ -1,6 +1,6 @@
 ---
 name: visualize
-description: Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow and math. Examples include cutaways, simulations and step-by-step explanations. Respect requests for plain text, Mermaid, raw SVG or another specific format. Skip simple fact lookups, image generation and UI styling.
+description: Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow and math. Examples include cutaways, simulations and step-by-step explanations. Respect requests for plain text, Mermaid, raw SVG or another specific format. Also use it for physiology, biochemistry, metabolism, nutrition, exercise and human-body lessons, including requests in Portuguese such as "explique como funciona", "aula interativa sobre", "simule o que acontece se", "mostre a via metabólica" or "como o corpo usa". Skip simple fact lookups, image generation and UI styling.
 license: MIT
 metadata:
   version: "4.0.0"
@@ -84,6 +84,7 @@ node <skill>/scripts/publish.mjs <slug> --wing <wing> --shelf <shelf> --title "�
 3. **Cinema-Minimal Chrome & Hard Budgets:** ≥85% unobstructed canvas, ≤2 callouts/step (≤1 outer-margin callout in Engine C), single-source-of-truth `simModel`, verified `tryOut` challenges, and Evidence one click away.
 
 ## Reference Manuals (Read Only What You Need)
+- [references/fisiologia.md](references/fisiologia.md) — **Read first** for physiology, metabolism, nutrition or human-body lessons and for any request in Portuguese: safety limit (no doses, conduct or diagnosis), explicit `--engine`/`--mode`, source order and illustrative-value rules.
 - [references/studio-engines.md](references/studio-engines.md) — Type-exact primitive cheat-sheets (26 Engine A + 5 Engine C).
 - [references/studio-director.md](references/studio-director.md) — `studioPage()` schema, storyboard, telemetry, `tryOut`, `window.__studio`.
 - [references/evidence.md](references/evidence.md) — Evidence V2 schema, source pinning, reference cases.
