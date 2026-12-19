@@ -53,7 +53,7 @@ const STEPS = [
   {
     step: 1, tab: "Gordura",
     title: "Num estudo, a gordura junto da batata reduziu a resposta da glicose",
-    narration: "Num estudo com oito pessoas saudáveis, a gordura (manteiga) somada a uma refeição de carboidrato (batata) reduziu a resposta da glicose depois da refeição. Os autores dizem que isso pode ter se devido a vários fatores, entre eles uma absorção mais lenta da glicose, secundária à inibição do esvaziamento gástrico pela gordura. Apesar da glicemia mais baixa, a resposta da insulina não foi reduzida, o que sugere uma potencialização da secreção de insulina. Pelo livro-texto, a entrada de gordura no duodeno é o principal estímulo para a liberação de hormônios que inibem o esvaziamento do estômago.",
+    narration: "Num estudo com oito indivíduos normais, manteiga somada à batata reduziu a resposta da glicose. Os autores dizem que isso pode ter sido devido a vários fatores, entre eles uma absorção mais lenta da glicose, secundária à inibição do esvaziamento gástrico pela gordura. Nessa refeição, a insulina não foi reduzida, o que sugere potencialização da sua secreção. Pelo livro-texto, os hormônios que inibem o esvaziamento são liberados principalmente pela gordura no duodeno e, em menor grau, por outros alimentos.",
     variant: "gordura",
     focus: ["estomago", "grafico"], accents: { estomago: "gold" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 1.06 },
     sim: { level: 3 },
@@ -63,7 +63,7 @@ const STEPS = [
   {
     step: 2, tab: "Proteína",
     title: "Num estudo, a proteína somada à glicose reduziu a resposta da glicemia",
-    narration: "Num estudo com dois grupos de 10 pessoas sem diabetes, separados pela insulina de jejum, os participantes tomaram glicose dissolvida em água com gordura, proteína ou as duas, em quantidades diferentes. Grama por grama, a proteína reduziu a resposta da glicose cerca de 2 vezes mais que a gordura. Os autores concluem que, na faixa de quantidades testada, proteína e gordura reduziram a resposta de forma independente uma da outra, linear e dependente da quantidade, com a proteína tendo cerca de 3 vezes o efeito da gordura. Essas conclusões podem não valer para refeições sólidas, e os mecanismos desses efeitos ainda precisam ser determinados.",
+    narration: "Num estudo com dois grupos de 10 pessoas sem diabetes, separados pela insulina de jejum, elas tomaram glicose dissolvida em água com gordura, proteína ou as duas. Os autores concluem que, na faixa testada, proteína e gordura reduziram a resposta de forma independente entre si, linear e dependente da quantidade, com a proteína tendo cerca de 3 vezes o efeito da gordura. As conclusões podem não valer para refeições sólidas, e os mecanismos desses efeitos ainda precisam ser determinados.",
     variant: "proteina",
     focus: ["grafico"], reveal: ALL_PARTS, camera: { preset: "focus", zoom: 1.06 },
     sim: { level: 3 },
@@ -83,7 +83,7 @@ const STEPS = [
   {
     step: 4, tab: "Teste",
     title: "No modelo, pouca proteína quase não muda o pico",
-    narration: "Neste passo, a aba + proteína começa com quantidade baixa: no modelo ilustrativo, o pico fica em 95 u.a., quase igual aos 100 u.a. da glicose sozinha.",
+    narration: "No estudo de proteína e gordura, grama por grama, a proteína reduziu a resposta da glicose cerca de 2 vezes mais que a gordura. Neste passo, a aba + proteína começa com quantidade baixa: no modelo ilustrativo, o pico fica em 95 u.a., quase igual aos 100 u.a. da glicose sozinha.",
     variant: "proteina",
     focus: null, reveal: ALL_PARTS, camera: { preset: "compare", zoom: 0.85 },
     sim: { level: 1 },

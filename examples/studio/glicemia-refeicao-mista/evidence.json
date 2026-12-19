@@ -47,7 +47,8 @@
     "As curvas, os picos e os tempos do modelo são valores ilustrativos em unidades arbitrárias (u.a.), contados a partir do jejum e escolhidos para mostrar a relação; não são medidas nem valores de exame.",
     "O modelo ignora a secreção de insulina e de incretinas (como o GIP), a produção de glicose pelo fígado e a captação pelos tecidos: só reduz, atrasa e achata a curva da glicose sozinha.",
     "A quantidade somada (0 a 3) é uma escala ilustrativa, sem gramas; no estudo das fibras, o efeito foi relacionado à viscosidade de cada substância, não à quantidade.",
-    "A resposta varia entre pessoas: no estudo com proteína e gordura, o tamanho do efeito variou com a circunferência da cintura, a insulina de jejum e a ingestão de fibra.",
+    "A resposta varia entre pessoas: no estudo com proteína e gordura, o efeito da proteína se relacionou à circunferência da cintura e à ingestão de fibra, e o efeito da gordura, à insulina de jejum.",
+    "O tamanho relativo do efeito entre as abas é ilustrativo e não compara os estudos: só a direção proteína > gordura vem de uma fonte (Moghaddam 2006); o estudo das fibras teve outro desenho, outras pessoas e outras quantidades.",
     "O estudo com proteína e gordura usou glicose dissolvida em água, e os autores dizem que as conclusões podem não valer para refeições sólidas; o estudo das fibras usou o teste de tolerância à glicose.",
     "As curvas cobrem as primeiras 2 horas depois da ingestão; a lição não trata de diabetes.",
     "Material educativo sobre o mecanismo; não é recomendação alimentar, de dose ou conduta."
@@ -79,7 +80,7 @@
         4
       ],
       "text": "No modelo ilustrativo, a glicemia sobe e depois volta, em unidades arbitrárias a partir do jejum; a curva tracejada é a glicose sozinha, e a quantidade somada é uma escala ilustrativa.",
-      "basis": "simModel: curva gama-variada A·(t/tp)·e^(1−t/tp), com pico de 100 u.a. aos 35 min para a glicose sozinha. Cada aba reduz o pico (e a gordura e a fibra o atrasam) em proporção linear à quantidade, com coeficientes escolhidos para ilustrar a ordem dos efeitos; a escala 0–3 segue internamente o desenho de Moghaddam (0, 5, 10 e 30 g), mas não é mostrada em gramas. A razão ilustrativa proteína/gordura, 2,5, fica entre os ~2× e ~3× do resumo. O diagrama Refeição → Estômago → Intestino → Sangue é uma simplificação do caminho."
+      "basis": "simModel: curva gama-variada A·(t/tp)·e^(1−t/tp), com pico de 100 u.a. aos 35 min para a glicose sozinha. Cada aba reduz o pico (a gordura e a fibra também o atrasam) em proporção linear à quantidade, com coeficientes ilustrativos; a escala 0–3 segue internamente as proporções da faixa testada por Moghaddam, sem gramas na lição. Só a direção proteína > gordura vem de uma fonte (Moghaddam 2006: ~2× no resultado e ~3× na conclusão; o modelo usa a razão 2,5). O tamanho do efeito da fibra diante da proteína e da gordura é ilustrativo: vem de outro estudo, com outro desenho, outras pessoas e outras quantidades. O diagrama Refeição → Estômago → Intestino → Sangue é uma simplificação do caminho."
     },
     {
       "id": "fat-design",
@@ -90,8 +91,8 @@
       "sources": [
         "collier1983"
       ],
-      "text": "Num estudo com oito pessoas saudáveis, os autores somaram gordura (manteiga) a uma refeição de carboidrato (batata) ou de proteína.",
-      "basis": "Primeira frase do resumo: desenho do estudo. \"normal subjects\" foi traduzido como pessoas saudáveis. É um único estudo, com refeição sólida; as quantidades aparecem só no trecho citado, como desenho do estudo, não como recomendação.",
+      "text": "Num estudo com oito indivíduos normais, os autores somaram gordura (manteiga) a uma refeição de carboidrato (batata) ou de proteína.",
+      "basis": "Primeira frase do resumo: desenho do estudo. \"normal subjects\" foi traduzido literalmente como indivíduos normais; o resumo não descreve mais a amostra. É um único estudo, com refeição sólida; as quantidades aparecem só no trecho citado, como desenho do estudo, não como recomendação.",
       "passages": {
         "collier1983": "In the present study we examined the effect of coingestion of 50 g fat (butter) on the postprandial glucose, insulin, and gastric inhibitory polypeptide responses to 50 g carbohydrate (potato) or 50 g protein (low fat veal) in eight normal subjects."
       }
@@ -106,7 +107,7 @@
         "collier1983"
       ],
       "text": "Somar gordura à refeição de carboidrato reduziu a resposta da glicose depois da refeição.",
-      "basis": "Terceira frase do resumo, no mesmo estudo com oito pessoas saudáveis.",
+      "basis": "Terceira frase do resumo, no mesmo estudo com oito indivíduos normais.",
       "passages": {
         "collier1983": "The addition of fat to a carbohydrate meal also reduced the postprandial glucose response."
       }
@@ -120,7 +121,7 @@
       "sources": [
         "collier1983"
       ],
-      "text": "Os autores dizem que isso pode ter se devido a vários fatores, entre eles uma absorção mais lenta da glicose, secundária à inibição do esvaziamento gástrico pela gordura.",
+      "text": "Os autores dizem que isso pode ter sido devido a vários fatores, entre eles uma absorção mais lenta da glicose, secundária à inibição do esvaziamento gástrico pela gordura.",
       "basis": "Frase seguinte à da resposta da glicose. É uma explicação possível dos autores (\"could have been due to\"), não um mecanismo medido no estudo.",
       "passages": {
         "collier1983": "This could have been due to several factors including a delayed glucose absorption, secondary to a fat-induced inhibition of gastric emptying."
@@ -135,8 +136,8 @@
       "sources": [
         "collier1983"
       ],
-      "text": "Apesar da glicemia mais baixa com gordura, a resposta da insulina não foi reduzida, o que sugere uma potencialização da secreção de insulina.",
-      "basis": "Quinta frase do resumo; a potencialização é uma sugestão dos autores (\"suggesting\"). A lição não desenha a curva de insulina.",
+      "text": "Na refeição de carboidrato com gordura, apesar da glicemia mais baixa, a resposta da insulina não foi reduzida, o que sugere uma potencialização da secreção de insulina.",
+      "basis": "Quinta frase do resumo; a glicemia mais baixa \"in the presence of fat\" é a da frase anterior, sobre a refeição de carboidrato com gordura. A potencialização é uma sugestão dos autores (\"suggesting\"). A lição não desenha a curva de insulina.",
       "passages": {
         "collier1983": "However, despite the lower blood glucose levels in the presence of fat the insulin response was not reduced, suggesting a potentiation of insulin secretion in the presence of fat."
       }
@@ -150,8 +151,8 @@
       "sources": [
         "guyton"
       ],
-      "text": "Pelo livro-texto, a entrada de gordura no duodeno é o principal estímulo para a liberação de hormônios que inibem o esvaziamento do estômago.",
-      "basis": "Livro-texto de fisiologia: mecanismo geral, não medido no estudo de Collier. O mesmo parágrafo diz que outros alimentos aumentam esses hormônios em grau menor e que a CCK parece ser o mais potente deles.",
+      "text": "Pelo livro-texto, os hormônios que inibem o esvaziamento do estômago são liberados principalmente pela gordura que entra no duodeno e, em menor grau, por outros alimentos.",
+      "basis": "Livro-texto de fisiologia: mecanismo geral, não medido no estudo de Collier. O mesmo parágrafo diz que a CCK parece ser o mais potente desses hormônios.",
       "passages": {
         "guyton": "Os hormônios liberados da parte superior do intestino também inibem o esvaziamento do estômago. O estímulo para a liberação desses hormônios inibitórios é principalmente a entrada de gorduras no duodeno, embora outros tipos de alimentos possam aumentar os hormônios em um grau menor."
       }
@@ -175,13 +176,13 @@
       "id": "protein-more",
       "kind": "sourced",
       "steps": [
-        2
+        4
       ],
       "sources": [
         "moghaddam2006"
       ],
-      "text": "Grama por grama, a proteína reduziu a resposta da glicose cerca de 2 vezes mais que a gordura.",
-      "basis": "Resultado principal do resumo, nas mesmas pessoas sem diabetes que tomaram glicose dissolvida em água. Errata: J Nutr. 2006;136(12):3084.",
+      "text": "No estudo de proteína e gordura, grama por grama, a proteína reduziu a resposta da glicose cerca de 2 vezes mais que a gordura.",
+      "basis": "Resultado principal do resumo, nas mesmas pessoas sem diabetes que tomaram glicose dissolvida em água (estudo apresentado no passo 2). Errata: J Nutr. 2006;136(12):3084.",
       "passages": {
         "moghaddam2006": "Gram per gram, protein reduced glucose responses approximately 2 times more than fat (P < 0.001)"
       }
@@ -196,7 +197,7 @@
         "moghaddam2006"
       ],
       "text": "Os autores concluem que, na faixa de quantidades testada, proteína e gordura reduziram a resposta de forma independente uma da outra, linear e dependente da quantidade, com a proteína tendo cerca de 3 vezes o efeito da gordura.",
-      "basis": "Conclusão dos autores no resumo; a faixa testada vai de 0 a 30 g de cada nutriente. O resultado traz ~2× e a conclusão ~3×; a lição cita os dois. Errata registrada no PubMed: J Nutr. 2006;136(12):3084.",
+      "basis": "Conclusão dos autores no resumo, na faixa de quantidades testada no estudo. O resultado traz ~2× e a conclusão ~3×; a lição cita os dois. A interação gordura × proteína não foi significativa, mas ficou no limite (P = 0,051), o que a conclusão de efeitos independentes não menciona. Errata registrada no PubMed: J Nutr. 2006;136(12):3084.",
       "passages": {
         "moghaddam2006": "We conclude that, across the range of 0-30 g, protein and fat reduced glycemic responses independently from each other in a linear, dose-dependent fashion, with protein having approximately 3-times the effect of fat."
       }
@@ -363,11 +364,10 @@
     {
       "title": [
         "mix-design",
-        "protein-more"
+        "mix-independent"
       ],
       "narration": [
         "mix-design",
-        "protein-more",
         "mix-independent",
         "solid-caveat",
         "mechanism-open"
@@ -396,6 +396,7 @@
         "preset"
       ],
       "narration": [
+        "protein-more",
         "preset"
       ],
       "callout.0": [
