@@ -1,9 +1,516 @@
 {
   "version": 2,
-  "draft": true,
-  "sources": [],
-  "limits": [],
-  "claims": [],
-  "coverage": [],
-  "cases": []
+  "sources": [
+    {
+      "id": "guyton-regulacao",
+      "title": "Hall & Hall · Guyton & Hall: Tratado de Fisiologia Médica, 14ª ed. (GEN/Guanabara Koogan, 2021)",
+      "location": "Capítulo 64, seção \"Regulação do esvaziamento gástrico\", parágrafo de abertura (p. 3519 do PDF da edição digital, sem numeração impressa)",
+      "revision": "14ª edição em português, 2021",
+      "sha256": "523bb235b94bdfb426fa6be463ffcb124c3ed2a10f1940e8ef16c46227a41310"
+    },
+    {
+      "id": "guyton",
+      "title": "Hall & Hall · Guyton & Hall: Tratado de Fisiologia Médica, 14ª ed. (GEN/Guanabara Koogan, 2021)",
+      "location": "Capítulo 64, subseção \"O feedback hormonal do duodeno inibe o esvaziamento gástrico | Papel das gorduras e do hormônio colecistoquinina\" (p. 3522–3523 do PDF da edição digital, sem numeração impressa)",
+      "revision": "14ª edição em português, 2021",
+      "sha256": "ede66e89d27b9244cecab30321da905587f8e8ca8e9c3a9a92f218f249931e2a"
+    },
+    {
+      "id": "collier1983",
+      "title": "Collier & O'Dea 1983 · Am J Clin Nutr 37(6):941-4",
+      "url": "https://doi.org/10.1093/ajcn/37.6.941",
+      "location": "Resumo (PubMed 6342357)",
+      "accessed": "2026-12-19",
+      "sha256": "140c273b6d531fc46d76f706874750026eef6f1e7dc63673ef252a23dc843fae",
+      "recheckBy": "2027-12-19"
+    },
+    {
+      "id": "moghaddam2006",
+      "title": "Moghaddam, Vogt & Wolever 2006 · J Nutr 136(10):2506-11 (errata: J Nutr 2006;136(12):3084)",
+      "url": "https://doi.org/10.1093/jn/136.10.2506",
+      "location": "Resumo (PubMed 16988118)",
+      "accessed": "2026-12-19",
+      "sha256": "89fdc008a6ce3737694d88854e6a7cebc1fbb87e24e2c53ea571138893b1cabc",
+      "recheckBy": "2027-12-19"
+    },
+    {
+      "id": "jenkins1978",
+      "title": "Jenkins et al. 1978 · Br Med J 1(6124):1392-4",
+      "url": "https://doi.org/10.1136/bmj.1.6124.1392",
+      "location": "Resumo (PubMed 647304)",
+      "accessed": "2026-12-19",
+      "sha256": "f7e0905143a2f27fcef28fbdc95cbff8c68633a7561721fe171de2103acd21ab",
+      "recheckBy": "2027-12-19"
+    }
+  ],
+  "limits": [
+    "As curvas, os picos e os tempos do modelo são valores ilustrativos em unidades arbitrárias (u.a.), contados a partir do jejum e escolhidos para mostrar a relação; não são medidas nem valores de exame.",
+    "O modelo ignora a secreção de insulina e de incretinas (como o GIP), a produção de glicose pelo fígado e a captação pelos tecidos: só reduz, atrasa e achata a curva da glicose sozinha.",
+    "A quantidade somada (0 a 3) é uma escala ilustrativa, sem gramas; no estudo das fibras, o efeito foi relacionado à viscosidade de cada substância, não à quantidade.",
+    "A resposta varia entre pessoas: no estudo com proteína e gordura, o tamanho do efeito variou com a circunferência da cintura, a insulina de jejum e a ingestão de fibra.",
+    "O estudo com proteína e gordura usou glicose dissolvida em água, e os autores dizem que as conclusões podem não valer para refeições sólidas; o estudo das fibras usou o teste de tolerância à glicose.",
+    "As curvas cobrem as primeiras 2 horas depois da ingestão; a lição não trata de diabetes.",
+    "Material educativo sobre o mecanismo; não é recomendação alimentar, de dose ou conduta."
+  ],
+  "claims": [
+    {
+      "id": "emptying-rate",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "sources": [
+        "guyton-regulacao"
+      ],
+      "text": "Os sinais do duodeno, muito mais potentes que os do estômago, controlam o esvaziamento gástrico: o quimo sai do estômago num ritmo não maior que aquele em que pode ser digerido e absorvido no intestino delgado.",
+      "basis": "Livro-texto de fisiologia, parágrafo que abre a seção sobre a regulação do esvaziamento gástrico.",
+      "passages": {
+        "guyton-regulacao": "No entanto, o duodeno fornece sinais muito mais potentes, controlando o esvaziamento do quimo no duodeno a uma taxa não maior do que aquela em que o quimo pode ser digerido e absorvido no intestino delgado."
+      }
+    },
+    {
+      "id": "curve-model",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "No modelo ilustrativo, a glicemia sobe e depois volta, em unidades arbitrárias a partir do jejum; a curva tracejada é a glicose sozinha, e a quantidade somada é uma escala ilustrativa.",
+      "basis": "simModel: curva gama-variada A·(t/tp)·e^(1−t/tp), com pico de 100 u.a. aos 35 min para a glicose sozinha. Cada aba reduz o pico (e a gordura e a fibra o atrasam) em proporção linear à quantidade, com coeficientes escolhidos para ilustrar a ordem dos efeitos; a escala 0–3 segue internamente o desenho de Moghaddam (0, 5, 10 e 30 g), mas não é mostrada em gramas. A razão ilustrativa proteína/gordura, 2,5, fica entre os ~2× e ~3× do resumo. O diagrama Refeição → Estômago → Intestino → Sangue é uma simplificação do caminho."
+    },
+    {
+      "id": "fat-design",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "sources": [
+        "collier1983"
+      ],
+      "text": "Num estudo com oito pessoas saudáveis, os autores somaram gordura (manteiga) a uma refeição de carboidrato (batata) ou de proteína.",
+      "basis": "Primeira frase do resumo: desenho do estudo. \"normal subjects\" foi traduzido como pessoas saudáveis. É um único estudo, com refeição sólida; as quantidades aparecem só no trecho citado, como desenho do estudo, não como recomendação.",
+      "passages": {
+        "collier1983": "In the present study we examined the effect of coingestion of 50 g fat (butter) on the postprandial glucose, insulin, and gastric inhibitory polypeptide responses to 50 g carbohydrate (potato) or 50 g protein (low fat veal) in eight normal subjects."
+      }
+    },
+    {
+      "id": "fat-glucose",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "sources": [
+        "collier1983"
+      ],
+      "text": "Somar gordura à refeição de carboidrato reduziu a resposta da glicose depois da refeição.",
+      "basis": "Terceira frase do resumo, no mesmo estudo com oito pessoas saudáveis.",
+      "passages": {
+        "collier1983": "The addition of fat to a carbohydrate meal also reduced the postprandial glucose response."
+      }
+    },
+    {
+      "id": "fat-hypothesis",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "sources": [
+        "collier1983"
+      ],
+      "text": "Os autores dizem que isso pode ter se devido a vários fatores, entre eles uma absorção mais lenta da glicose, secundária à inibição do esvaziamento gástrico pela gordura.",
+      "basis": "Frase seguinte à da resposta da glicose. É uma explicação possível dos autores (\"could have been due to\"), não um mecanismo medido no estudo.",
+      "passages": {
+        "collier1983": "This could have been due to several factors including a delayed glucose absorption, secondary to a fat-induced inhibition of gastric emptying."
+      }
+    },
+    {
+      "id": "fat-insulin",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "sources": [
+        "collier1983"
+      ],
+      "text": "Apesar da glicemia mais baixa com gordura, a resposta da insulina não foi reduzida, o que sugere uma potencialização da secreção de insulina.",
+      "basis": "Quinta frase do resumo; a potencialização é uma sugestão dos autores (\"suggesting\"). A lição não desenha a curva de insulina.",
+      "passages": {
+        "collier1983": "However, despite the lower blood glucose levels in the presence of fat the insulin response was not reduced, suggesting a potentiation of insulin secretion in the presence of fat."
+      }
+    },
+    {
+      "id": "gastric",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "sources": [
+        "guyton"
+      ],
+      "text": "Pelo livro-texto, a entrada de gordura no duodeno é o principal estímulo para a liberação de hormônios que inibem o esvaziamento do estômago.",
+      "basis": "Livro-texto de fisiologia: mecanismo geral, não medido no estudo de Collier. O mesmo parágrafo diz que outros alimentos aumentam esses hormônios em grau menor e que a CCK parece ser o mais potente deles.",
+      "passages": {
+        "guyton": "Os hormônios liberados da parte superior do intestino também inibem o esvaziamento do estômago. O estímulo para a liberação desses hormônios inibitórios é principalmente a entrada de gorduras no duodeno, embora outros tipos de alimentos possam aumentar os hormônios em um grau menor."
+      }
+    },
+    {
+      "id": "mix-design",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "sources": [
+        "moghaddam2006"
+      ],
+      "text": "No estudo, dois grupos de 10 pessoas sem diabetes, separados pela insulina de jejum, tomaram glicose dissolvida em água com gordura, proteína ou as duas, em quantidades diferentes.",
+      "basis": "Desenho do estudo no resumo; é um único estudo, com bebida de glicose e não com refeição sólida. As quantidades aparecem só no trecho citado, como desenho do estudo. O PubMed registra uma errata publicada (J Nutr. 2006;136(12):3084); o resumo indexado traz a marca [corrected] no critério de insulina de jejum.",
+      "passages": {
+        "moghaddam2006": "Nondiabetic humans, 10 with FPI < [corrected] or =40 pmol/L and 10 with FPI >40 pmol/L, were studied on 18 occasions after 10 14-h overnight fasts. Subjects consumed 50 g glucose dissolved in 250 mL water plus 0, 5, 10, or 30 g fat and/or 0, 5, 10, or 30 g protein."
+      }
+    },
+    {
+      "id": "protein-more",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "sources": [
+        "moghaddam2006"
+      ],
+      "text": "Grama por grama, a proteína reduziu a resposta da glicose cerca de 2 vezes mais que a gordura.",
+      "basis": "Resultado principal do resumo, nas mesmas pessoas sem diabetes que tomaram glicose dissolvida em água. Errata: J Nutr. 2006;136(12):3084.",
+      "passages": {
+        "moghaddam2006": "Gram per gram, protein reduced glucose responses approximately 2 times more than fat (P < 0.001)"
+      }
+    },
+    {
+      "id": "mix-independent",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "sources": [
+        "moghaddam2006"
+      ],
+      "text": "Os autores concluem que, na faixa de quantidades testada, proteína e gordura reduziram a resposta de forma independente uma da outra, linear e dependente da quantidade, com a proteína tendo cerca de 3 vezes o efeito da gordura.",
+      "basis": "Conclusão dos autores no resumo; a faixa testada vai de 0 a 30 g de cada nutriente. O resultado traz ~2× e a conclusão ~3×; a lição cita os dois. Errata registrada no PubMed: J Nutr. 2006;136(12):3084.",
+      "passages": {
+        "moghaddam2006": "We conclude that, across the range of 0-30 g, protein and fat reduced glycemic responses independently from each other in a linear, dose-dependent fashion, with protein having approximately 3-times the effect of fat."
+      }
+    },
+    {
+      "id": "solid-caveat",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "sources": [
+        "moghaddam2006"
+      ],
+      "text": "Essas conclusões podem não valer para refeições sólidas.",
+      "basis": "Ressalva dos próprios autores, logo após a conclusão (errata do artigo: J Nutr. 2006;136(12):3084).",
+      "passages": {
+        "moghaddam2006": "These conclusions may not apply to solid meals."
+      }
+    },
+    {
+      "id": "mechanism-open",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "sources": [
+        "moghaddam2006"
+      ],
+      "text": "Os mecanismos desses efeitos ainda precisam ser determinados.",
+      "basis": "Última frase do resumo: o estudo não define o mecanismo do efeito da proteína nem da gordura, e a lição não atribui um (errata do artigo publicada em J Nutr. 2006;136(12):3084).",
+      "passages": {
+        "moghaddam2006": "Further studies are needed to determine the mechanisms for these effects."
+      }
+    },
+    {
+      "id": "fiber-design",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "sources": [
+        "jenkins1978"
+      ],
+      "text": "Num estudo, grupos de quatro a seis voluntários fizeram o teste de tolerância à glicose com e sem fibras ou análogos de fibra.",
+      "basis": "Desenho do estudo no resumo: guar, pectina, goma tragacanto, metilcelulose, farelo de trigo ou colestiramina. O resumo diz só \"volunteers\", sem descrever o estado de saúde; a quantidade aparece só no trecho citado.",
+      "passages": {
+        "jenkins1978": "groups of four to six volunteers underwent 50-g glucose tolerance tests (GTT) with and without the addition of either guar, pectin, gum tragacanth, methylcellulose, wheat bran, or cholestyramine equivalent to 12 g fibre."
+      }
+    },
+    {
+      "id": "fiber-each",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "sources": [
+        "jenkins1978"
+      ],
+      "text": "Cada substância reduziu de forma significativa a glicemia em um ou mais pontos do teste.",
+      "basis": "Segunda frase do resumo, nos mesmos grupos de quatro a seis voluntários.",
+      "passages": {
+        "jenkins1978": "The addition of each substance significantly reduced blood glucose concentration at one or more points during the GTT"
+      }
+    },
+    {
+      "id": "fiber-flat",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "sources": [
+        "jenkins1978"
+      ],
+      "text": "O maior achatamento da resposta da glicose foi com a goma guar, e esse efeito desapareceu com guar hidrolisada, não viscosa.",
+      "basis": "Terceira frase do resumo; o contraste com a guar não viscosa liga o efeito à viscosidade.",
+      "passages": {
+        "jenkins1978": "The greatest flattening of the glucose response was seen with guar, but this effect was abolished when hydrolysed non-viscous guar was used."
+      }
+    },
+    {
+      "id": "fiber-viscosity",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "sources": [
+        "jenkins1978"
+      ],
+      "text": "A redução da elevação média do pico da glicemia com cada substância se correlacionou positivamente com a viscosidade dela.",
+      "basis": "Correlação entre as substâncias testadas (r e P no trecho), não uma relação de dose.",
+      "passages": {
+        "jenkins1978": "The reduction in the mean peak rise in blood glucose concentration for each substance correlated positively with its viscosity (r = 0.926; P less than 0.01)"
+      }
+    },
+    {
+      "id": "preset",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "preset",
+      "variant": "proteina",
+      "text": "No preset + proteína com quantidade baixa (1), o pico fica em 95 u.a. no modelo ilustrativo, quase igual aos 100 u.a. da glicose sozinha.",
+      "basis": "simModel: quantidade 1 = 5/30 do efeito máximo da proteína (30%), 100 × (1 − 0,30 × 5/30) = 95 u.a.; glicose sozinha = 100 u.a.",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 95
+        }
+      ]
+    },
+    {
+      "id": "challenge",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "when": "success",
+      "text": "Na aba + proteína, com a quantidade somada no máximo (3), o pico fica em 75 u.a. ou menos no modelo ilustrativo.",
+      "basis": "simModel: proteína 3 → 100 × (1 − 0,30) = 70 u.a.; proteína 2 → 90 u.a.; gordura 3 → 88 u.a.; fibra 3 → 65 u.a., mas fora da aba pedida.",
+      "checks": [
+        {
+          "field": "variant",
+          "eq": "proteina"
+        },
+        {
+          "field": "level",
+          "eq": 3
+        },
+        {
+          "field": "peak",
+          "max": 75
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "emptying-rate"
+      ],
+      "narration": [
+        "emptying-rate",
+        "curve-model"
+      ]
+    },
+    {
+      "title": [
+        "fat-design",
+        "fat-glucose"
+      ],
+      "narration": [
+        "fat-design",
+        "fat-glucose",
+        "fat-hypothesis",
+        "fat-insulin",
+        "gastric"
+      ],
+      "callout.0": [
+        "gastric",
+        "fat-hypothesis"
+      ]
+    },
+    {
+      "title": [
+        "mix-design",
+        "protein-more"
+      ],
+      "narration": [
+        "mix-design",
+        "protein-more",
+        "mix-independent",
+        "solid-caveat",
+        "mechanism-open"
+      ],
+      "callout.0": [
+        "curve-model"
+      ]
+    },
+    {
+      "title": [
+        "fiber-flat"
+      ],
+      "narration": [
+        "fiber-design",
+        "fiber-each",
+        "fiber-flat",
+        "fiber-viscosity",
+        "curve-model"
+      ],
+      "callout.0": [
+        "curve-model"
+      ]
+    },
+    {
+      "title": [
+        "preset"
+      ],
+      "narration": [
+        "preset"
+      ],
+      "callout.0": [
+        "curve-model"
+      ],
+      "prompt": [
+        "challenge"
+      ],
+      "success": [
+        "challenge"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "ok",
+      "claim": "challenge",
+      "step": 4,
+      "variant": "proteina",
+      "params": {
+        "level": 3
+      },
+      "accepted": true,
+      "basis": "Cálculo à mão: 100 × (1 − 0,30 × 30/30) = 70 u.a. ≤ 75",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 70
+        }
+      ]
+    },
+    {
+      "id": "proteina-2",
+      "claim": "challenge",
+      "step": 4,
+      "variant": "proteina",
+      "params": {
+        "level": 2
+      },
+      "accepted": false,
+      "basis": "Cálculo à mão: 100 × (1 − 0,30 × 10/30) = 90 u.a. > 75, e a quantidade não está no máximo",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 90
+        }
+      ]
+    },
+    {
+      "id": "gordura-3",
+      "claim": "challenge",
+      "step": 4,
+      "variant": "gordura",
+      "params": {
+        "level": 3
+      },
+      "accepted": false,
+      "basis": "Cálculo à mão: 100 × (1 − 0,12 × 30/30) = 88 u.a. > 75 na aba + gordura",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 88
+        }
+      ]
+    },
+    {
+      "id": "fibra-3",
+      "claim": "challenge",
+      "step": 4,
+      "variant": "fibra",
+      "params": {
+        "level": 3
+      },
+      "accepted": false,
+      "basis": "Cálculo à mão: 100 × (1 − 0,35 × 30/30) = 65 u.a. ≤ 75, mas na aba errada (+ fibra viscosa)",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 65
+        }
+      ]
+    },
+    {
+      "id": "preset-proteina",
+      "claim": "preset",
+      "step": 4,
+      "variant": "proteina",
+      "params": {
+        "level": 1
+      },
+      "accepted": false,
+      "basis": "Cálculo à mão: 100 × (1 − 0,30 × 5/30) = 95 u.a.",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 95
+        }
+      ]
+    },
+    {
+      "id": "preset-gordura",
+      "claim": "preset",
+      "step": 4,
+      "variant": "gordura",
+      "params": {
+        "level": 1
+      },
+      "accepted": false,
+      "basis": "Vizinho: mesma quantidade baixa na aba + gordura, 100 × (1 − 0,12 × 5/30) = 98 u.a.",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 98
+        }
+      ]
+    }
+  ]
 }
