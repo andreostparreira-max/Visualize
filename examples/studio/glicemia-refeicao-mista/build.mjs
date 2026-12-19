@@ -82,8 +82,8 @@ const STEPS = [
   },
   {
     step: 4, tab: "Teste",
-    title: "No modelo, compare o pico com proteína e com gordura",
-    narration: "No modelo ilustrativo, a proteína em quantidade baixa quase não muda o pico. Na mesma quantidade, a gordura reduz o pico menos que a proteína, como no estudo com glicose em água.",
+    title: "No modelo, pouca proteína quase não muda o pico",
+    narration: "No modelo ilustrativo, com a proteína em quantidade baixa, o pico fica quase igual ao da glicose sozinha.",
     variant: "proteina",
     focus: null, reveal: ALL_PARTS, camera: { preset: "compare", zoom: 0.85 },
     sim: { level: 1 },

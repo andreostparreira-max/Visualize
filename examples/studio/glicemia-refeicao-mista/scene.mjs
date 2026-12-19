@@ -22,6 +22,8 @@ export function mount(canvas, ctx = {}) {
     initialCamera: "hero",
   });
 
+  let hasCurve = false;
+
   return {
     engineKind: "C",
     getRegisteredIds() {
@@ -49,13 +51,17 @@ export function mount(canvas, ctx = {}) {
       stage.resize();
     },
     getCalloutPos(targetId) {
-      return stage.projectAnchor(targetId);
+      // At quantity 0 the solid curve is not drawn (it would equal glucose alone):
+      // its anchors fall back to the reference curve so callouts keep a target.
+      const id = !hasCurve && String(targetId).startsWith("curva_") ? targetId.replace("curva_", "glicose_") : targetId;
+      return stage.projectAnchor(id);
     },
     update(dt, sim = {}) {
       const safeDt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.1)) : 0.016;
       const variant = sim.variant in ACCENT ? sim.variant : "gordura";
       const acc = ACCENT[variant];
       const added = Number(sim.level) > 0;
+      hasCurve = added;
       // stageNode x/y are top-left corners; pipes use edge points (row centre y=105).
       stage.stageNode("refeicao", { x: 100, y: 70, w: 170, h: 70, value: "Glicose", sublabel: added ? ADDED[variant] : "sozinha", state: added ? "active" : "idle", accent: acc });
       stage.stageNode("estomago", { x: 320, y: 70, w: 160, h: 70, value: "Estômago", sublabel: "esvaziamento", state: added && variant === "gordura" ? "active" : "idle", accent: acc });
