@@ -29,11 +29,19 @@ describe("glicemia-refeicao-mista model", () => {
   });
   it("gordura e fibra atrasam o pico; proteína não", () => {
     assert.equal(simModel({ level: 3 }, "proteina").peakMin, 35);
-    assert.equal(simModel({ level: 3 }, "gordura").peakMin, 44);
+    assert.equal(simModel({ level: 3 }, "gordura").peakMin, 39);
     assert.equal(simModel({ level: 3 }, "fibra").peakMin, 53);
   });
+  it("níveis igualmente espaçados: efeito linear na quantidade", () => {
+    assert.deepEqual([0, 1, 2, 3].map((l) => simModel({ level: l }, "proteina").peak), [100, 90, 80, 70]);
+    assert.deepEqual([0, 1, 2, 3].map((l) => simModel({ level: l }, "gordura").peak), [100, 96, 92, 88]);
+  });
+  it("gordura no nível 3 reduz a área", () => {
+    assert.equal(simModel({ level: 3 }, "gordura").areaPct, 92);
+  });
   it("preset do teste e desafio com vizinhos", () => {
-    assert.equal(simModel({ level: 1 }, "proteina").peak, 95);
+    assert.equal(simModel({ level: 1 }, "proteina").peak, 90);
+    assert.equal(simModel({ level: 2 }, "proteina").peak, 80);
     const ch = (s) => s.variant === "proteina" && s.level === 3 && s.peak <= 75;
     assert.equal(ch(simModel({ level: 3 }, "proteina")), true);
     assert.equal(ch(simModel({ level: 2 }, "proteina")), false);
@@ -41,7 +49,8 @@ describe("glicemia-refeicao-mista model", () => {
     assert.equal(ch(simModel({ level: 3 }, "fibra")), false);
   });
   it("regime e área seguem o pico", () => {
-    assert.equal(simModel({ level: 1 }, "proteina").regime, "Pico quase igual");
+    assert.equal(simModel({ level: 1 }, "gordura").regime, "Pico quase igual");
+    assert.equal(simModel({ level: 1 }, "proteina").regime, "Pico menor");
     assert.equal(simModel({ level: 3 }, "gordura").regime, "Pico menor");
     assert.equal(simModel({ level: 3 }, "fibra").regime, "Pico bem menor");
     assert.ok(simModel({ level: 3 }, "fibra").areaPct < 100);
