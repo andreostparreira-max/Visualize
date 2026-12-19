@@ -83,6 +83,7 @@ const html = studioPage({
   engine: "C",
   mode: buildMode(process.argv, "interactive"),
   themeDefault: "light",
+  lang: "pt-BR",
   variants: [
     { name: "placebo", label: "Sem creatina", defaults: { intensity: 90, rest: 20 } },
     { name: "creatina", label: "Com creatina", defaults: { intensity: 90, rest: 20 } },
