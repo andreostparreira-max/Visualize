@@ -1,9 +1,13 @@
 // Modelo ilustrativo da glicemia após glicose sozinha vs. glicose + gordura, proteína ou fibra viscosa.
 // Valores em unidades arbitrárias (u.a.), escolhidos para ilustrar a relação; não são medidas. Não é um modelo fisiológico validado.
 
+// Coeficientes: suposições ilustrativas (não medidas). dA = redução fracionária do pico; dTp = atraso fracionário do pico (ambos com o nível máximo).
 export const VARIANTS = {
+  // gordura: reduz pouco e atrasa — esvaziamento gástrico mais lento (Guyton). 0,12 e 0,25: suposição ilustrativa.
   gordura: { label: "+ gordura", dA: 0.12, dTp: 0.25 },
+  // proteína: reduz o pico, sem atraso. 0,30 = razão ilustrativa 2,5 em relação à gordura (a fonte diz ~2× e ~3×, sem número no texto); dTp 0: suposição ilustrativa.
   proteina: { label: "+ proteína", dA: 0.30, dTp: 0 },
+  // fibra viscosa: achata e atrasa o pico. 0,35 e 0,5: suposição ilustrativa.
   fibra: { label: "+ fibra viscosa", dA: 0.35, dTp: 0.5 },
 };
 export const BASE_VARIANT = "gordura";
