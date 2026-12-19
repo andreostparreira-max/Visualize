@@ -43,7 +43,7 @@ const STEPS = [
   {
     step: 0, tab: "Visão geral",
     title: "A fosfocreatina repõe o ATP rapidamente",
-    narration: "Numa demanda súbita de energia, a fosfocreatina doa seu fosfato ao ADP pela creatina quinase e repõe o ATP mais depressa que as vias catabólicas.",
+    narration: "Quando uma demanda súbita de energia esgota o ATP, a fosfocreatina doa seu fosfato ao ADP pela creatina quinase e repõe o ATP a uma velocidade consideravelmente maior que a síntese pelas vias catabólicas.",
     focus: null, reveal: ALL_PARTS, camera: { preset: "hero", zoom: 1.0 },
     sim: { intensity: 90, rest: 20 },
     callouts: [],
@@ -52,7 +52,7 @@ const STEPS = [
   {
     step: 1, tab: "Suplementação",
     title: "Num estudo, a suplementação elevou a creatina do quadríceps",
-    narration: "Num estudo, a creatina total do quadríceps, medida em 17 pessoas saudáveis, aumentou com a suplementação, mais em quem tinha pouca no início. Em três participantes, a captação muscular foi quantificada; cerca de 20% ou mais da creatina captada foi medida como fosfocreatina. Não houve mudança aparente no ATP muscular. Um posicionamento da ISSN indica que o aumento da creatina muscular pode ajudar a explicar a melhora observada no desempenho em exercícios intensos.",
+    narration: "Num estudo, a creatina total do quadríceps, medida em 17 pessoas saudáveis, aumentou significativamente com o protocolo de suplementação do estudo, mais em quem tinha pouca no início. Em três participantes, a captação muscular foi quantificada; cerca de 20% ou mais da creatina captada foi medida como fosfocreatina. Não houve mudança aparente no ATP muscular. Um posicionamento da ISSN indica que o aumento da creatina muscular pode ajudar a explicar a melhora observada no desempenho em exercícios intensos.",
     variant: "creatina",
     focus: ["supl", "creat", "pcr"], accents: { pcr: "orange" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 0.85 },
     sim: { intensity: 90, rest: 20 },
@@ -62,15 +62,15 @@ const STEPS = [
   {
     step: 2, tab: "Teste",
     title: "Compare sprints repetidos com e sem creatina",
-    narration: "No descanso, o ATP das vias catabólicas refaz a PCr pela reação inversa da creatina quinase. No modelo ilustrativo, sem creatina e com 20 segundos de descanso, a PCr cobre 66% dos sprints. Troque para Com creatina e aumente o descanso.",
+    narration: "No descanso, o ATP das vias catabólicas refaz a PCr pela reação inversa da creatina quinase. No modelo ilustrativo, sem creatina e com 20 segundos de descanso, a PCr cobre 66% do tempo de sprint. Troque para Com creatina e aumente o descanso.",
     variant: "placebo",
     focus: null, reveal: ALL_PARTS, camera: { preset: "compare", zoom: 0.9 },
     sim: { intensity: 90, rest: 20 },
     callouts: [{ target: "musc_top", label: "Parte do sprint coberta pela PCr", place: "top" }],
     tryOut: {
-      prompt: "Mantenha 90% de intensidade, selecione Com creatina e aumente o descanso para 45 s ou mais: a PCr deve cobrir pelo menos 95% dos sprints.",
+      prompt: "Mantenha 90% de intensidade, selecione Com creatina e aumente o descanso para 45 s ou mais: a PCr deve cobrir pelo menos 95% do tempo de sprint.",
       checkSrc: "(sim) => sim.variant === 'creatina' && sim.intensity === 90 && sim.rest >= 45 && sim.pcrCoveragePct >= 95",
-      successText: "A 90% de intensidade, com mais PCr e 45 s ou mais de descanso, a reserva cobre pelo menos 95% dos sprints no modelo.",
+      successText: "Com creatina selecionado, 90% de intensidade e 45 s ou mais de descanso: a PCr cobre pelo menos 95% do tempo de sprint no modelo.",
     },
   },
 ];

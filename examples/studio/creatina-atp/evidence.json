@@ -43,7 +43,7 @@
       "sources": [
         "lehninger6"
       ],
-      "text": "Numa demanda súbita de energia, a creatina quinase transfere o fosfato da PCr para o ADP e repõe o ATP mais depressa que as vias catabólicas.",
+      "text": "Quando uma demanda súbita de energia esgota o ATP, a creatina quinase transfere o fosfato da PCr para o ADP e repõe o ATP a uma velocidade consideravelmente maior que a síntese pelas vias catabólicas.",
       "basis": "Livro-texto de bioquímica, seção sobre transferência de grupos fosforil.",
       "passages": {
         "lehninger6": "Quando uma súbita demanda por energia esgota o ATP, o reservatório de PCr é utilizado para a reposição de ATP a uma velocidade consideravelmente maior do que a síntese de ATP pelas vias catabólicas."
@@ -58,7 +58,7 @@
       "sources": [
         "harris1992"
       ],
-      "text": "Num estudo, a creatina total do quadríceps, medida em 17 indivíduos saudáveis, aumentou com a suplementação de creatina.",
+      "text": "Num estudo, a creatina total do quadríceps, medida em 17 indivíduos saudáveis, aumentou significativamente com o protocolo de suplementação do estudo.",
       "basis": "Item 3 do resumo; 'normal subjects' vem do título do artigo. É um único estudo; o resumo diz que a creatina muscular foi medida em 17 indivíduos, sem dar o N total. O protocolo aparece no trecho citado e descreve o desenho do estudo, não uma recomendação de dose.",
       "passages": {
         "harris1992": "Supplementation with 5g of creatine monohydrate, four or six times a day for 2 or more days resulted in a significant increase in the total creatine content of the quadriceps femoris muscle measured in 17 subjects."
@@ -147,8 +147,8 @@
       ],
       "when": "preset",
       "variant": "placebo",
-      "text": "No preset Sem creatina, com 20 s de descanso, a PCr cobre 66% dos sprints no modelo.",
-      "basis": "simModel: 3 sprints de 10 s a 90% de intensidade, PCr inicial 75.",
+      "text": "No preset Sem creatina, com 20 s de descanso, a PCr cobre 66% do tempo de sprint no modelo.",
+      "basis": "simModel: 3 sprints de 10 s a 90% de intensidade, PCr inicial 75; a cobertura é a fração dos 30 s de sprint coberta pela PCr.",
       "checks": [
         {
           "field": "pcrCoveragePct",
@@ -163,7 +163,7 @@
         2
       ],
       "when": "success",
-      "text": "A 90% de intensidade, com creatina e 45 s ou mais de descanso, a PCr cobre pelo menos 95% dos sprints no modelo.",
+      "text": "Com creatina selecionado, 90% de intensidade e 45 s ou mais de descanso, a PCr cobre pelo menos 95% do tempo de sprint no modelo.",
       "basis": "Com PCr inicial 90, 90% de intensidade e 45 s de descanso, a cobertura é 98% e cresce com o descanso; sem creatina, 86%; com 40 s, 95% mas fora da condição de descanso; a 100% de intensidade com 45 s, 91%.",
       "checks": [
         {
