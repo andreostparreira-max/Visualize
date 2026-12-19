@@ -30,7 +30,7 @@
   "limits": [
     "Os estoques de PCr, a taxa de uso e a constante de ressíntese do modelo são valores ilustrativos escolhidos para mostrar a relação, não medidas.",
     "O modelo ignora glicólise e metabolismo oxidativo, que também fornecem ATP durante e entre os sprints.",
-    "A resposta à suplementação varia entre pessoas; quem já tem creatina muscular alta ganha menos.",
+    "A resposta à suplementação varia entre pessoas; num estudo, o aumento foi maior em quem tinha creatina muscular inicial baixa.",
     "Material educativo sobre o mecanismo; não é recomendação de suplementação, dose ou conduta."
   ],
   "claims": [
@@ -58,8 +58,8 @@
       "sources": [
         "harris1992"
       ],
-      "text": "Num estudo com 17 indivíduos saudáveis, a suplementação com creatina aumentou a creatina total do quadríceps.",
-      "basis": "Item 3 do resumo; 'normal subjects' vem do título do artigo. É um único estudo. O protocolo aparece no trecho citado e descreve o desenho do estudo, não uma recomendação de dose.",
+      "text": "Num estudo, a creatina total do quadríceps, medida em 17 indivíduos saudáveis, aumentou com a suplementação de creatina.",
+      "basis": "Item 3 do resumo; 'normal subjects' vem do título do artigo. É um único estudo; o resumo diz que a creatina muscular foi medida em 17 indivíduos, sem dar o N total. O protocolo aparece no trecho citado e descreve o desenho do estudo, não uma recomendação de dose.",
       "passages": {
         "harris1992": "Supplementation with 5g of creatine monohydrate, four or six times a day for 2 or more days resulted in a significant increase in the total creatine content of the quadriceps femoris muscle measured in 17 subjects."
       }
@@ -88,10 +88,10 @@
       "sources": [
         "harris1992"
       ],
-      "text": "Onde a captação foi acompanhada, cerca de 20% ou mais da creatina captada pelo músculo foi medida como fosfocreatina.",
-      "basis": "Item 4 do resumo, que descreve a captação nos primeiros dias em três indivíduos; o resumo não diz se a fração medida como fosfocreatina vale para os 17. O protocolo aparece no trecho citado como desenho do estudo, não como recomendação de dose.",
+      "text": "Em três participantes, a captação de creatina pelo músculo foi quantificada; cerca de 20% ou mais da creatina captada foi medida como fosfocreatina.",
+      "basis": "Item 4 do resumo: a captação foi expressa como fração da dose em três indivíduos, e a frase seguinte sobre a fosfocreatina segue essas frases sem dizer se vale só para eles ou para os 17; a cópia do aluno mantém a mesma ordem e a mesma ambiguidade. O protocolo aparece no trecho citado como desenho do estudo, não como recomendação de dose.",
       "passages": {
-        "harris1992": "in three subjects receiving 6 x 5g of creatine monohydrate/day. In these subjects renal excretion was 40, 61 and 68% of the creatine dose over the first 3 days. Approximately 20% or more of the creatine taken up was measured as phosphocreatine."
+        "harris1992": "accounting for 32% of the dose administered in three subjects receiving 6 x 5g of creatine monohydrate/day. In these subjects renal excretion was 40, 61 and 68% of the creatine dose over the first 3 days. Approximately 20% or more of the creatine taken up was measured as phosphocreatine."
       }
     },
     {
@@ -118,8 +118,8 @@
       "sources": [
         "issn2017"
       ],
-      "text": "O aumento da creatina intramuscular pode ajudar a explicar a melhora observada no desempenho em exercícios de alta intensidade.",
-      "basis": "Posicionamento da ISSN, revisão.",
+      "text": "Um posicionamento da ISSN indica que o aumento da creatina intramuscular pode ajudar a explicar a melhora observada no desempenho em exercícios de alta intensidade.",
+      "basis": "Um único documento: o posicionamento da ISSN (revisão), resumo. A ressalva 'may help explain' é da própria ISSN.",
       "passages": {
         "issn2017": "increases intramuscular creatine concentrations which may help explain the observed improvements in high intensity exercise performance"
       }
