@@ -51,12 +51,12 @@ const STEPS = [
   },
   {
     step: 1, tab: "Suplementação",
-    title: "A suplementação aumenta a creatina e a PCr no músculo",
-    narration: "A suplementação elevou a creatina total do quadríceps, e parte dela ficou como fosfocreatina. O conteúdo de ATP em repouso não mudou: o ganho está na reserva que regenera o ATP.",
+    title: "Num estudo, a suplementação elevou a creatina do músculo",
+    narration: "Num estudo com 17 pessoas saudáveis, a suplementação elevou a creatina total do quadríceps, mais em quem tinha pouca no início. Onde a captação foi acompanhada, cerca de 20% ou mais dela foi medida como fosfocreatina. Não houve mudança aparente no ATP muscular. Revisões indicam que o aumento da creatina muscular pode ajudar a explicar a melhora observada no desempenho em exercícios intensos.",
     variant: "creatina",
-    focus: ["supl", "creat", "pcr"], accents: { pcr: "orange" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 1.06 },
+    focus: ["supl", "creat", "pcr"], accents: { pcr: "orange" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 1.0 },
     sim: { intensity: 90, rest: 20 },
-    callouts: [{ target: "pcr_top", label: "Reserva maior de PCr", place: "top" }],
+    callouts: [{ target: "pcr_top", label: "Mais PCr no modelo", place: "top" }],
     tryOut: null,
   },
   {
@@ -76,7 +76,7 @@ const STEPS = [
 ];
 
 const html = studioPage({
-  title: (evidence.draft === true ? "Draft · " : "") + "Como a creatina aumenta a ressíntese de ATP",
+  title: (evidence.draft === true ? "Draft · " : "") + "Creatina, fosfocreatina e reposição de ATP",
   about: "Sistema ATP-fosfocreatina · modelo ilustrativo",
   hint: "",
   sceneId: "creatina-atp",

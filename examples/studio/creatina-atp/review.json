@@ -1,0 +1,163 @@
+{
+  "reviewer": "independent",
+  "round": 4,
+  "htmlSha256": "bea093eebbed689b1f62aac71d1fb818ce5269214741b992d06b104fd0214b57",
+  "modelSha256": "ecb4b36db349fd85cb8b22f7ba19497dbc88c1e652b2583c5854edd2472d19d0",
+  "shotSha256s": {
+    "step0-light.png": "8cc4d7366c9f9d3c866f875308b70b69eba13c087768b4097d8098de5ea46407",
+    "step0-dark.png": "9585c0e4a91a529b1a786a60fb05970a0bf89b5e59a4942e9bd1456176b0848a",
+    "mid-focus.png": "08f45da9dab19f33d613b25dd8e4220c71318f78af248bcdc93ea8f8ec23e843",
+    "final-step.png": "57990cd6193f520f997356d0e618a8b86e1b59c33d9627bf63dd9184be00e699"
+  },
+  "sceneId": "creatina-atp",
+  "conceptual": {
+    "meaning": {
+      "ck/lehninger6": {
+        "relation": "supports",
+        "scope": "Skeletal muscle phosphagen system. Condition in the source: 'Quando uma súbita demanda por energia esgota o ATP'. The PCr pool replenishes ATP 'a uma velocidade consideravelmente maior do que a síntese de ATP pelas vias catabólicas'. No units; this is a qualitative rate comparison.",
+        "context": "Same section 13.3 (printed p. 526, PDF p. 556; the sentence ends on p. 527). The paragraph before it says PCr is an immediate source of phosphoryl groups for rapid ATP synthesis from ADP, with creatina-cinase catalysing the reversible reaction PCr + ADP ⇌ Cr + ATP. That supports the lesson's 'doa seu fosfato ao ADP pela creatina quinase', although the quoted passage itself does not name ADP or the enzyme.",
+        "challenge": "The source ties the effect to demand that 'esgota o ATP', and the lesson keeps only 'demanda súbita'. Someone could read this as PCr acting at any rising demand. The meaning is unchanged because 'repõe o ATP' implies ATP was spent, so this is not a dropped hedge. 'Fosfato' for 'grupo fosforil' is a standard simplification."
+      },
+      "supl/harris1992": {
+        "relation": "supports",
+        "scope": "'Normal subjects' (article title; MeSH: Adult, Middle Aged, Male, Female). Total creatine content of the quadriceps femoris rose significantly, 'measured in 17 subjects'. The protocol (5 g creatine monohydrate 4 or 6×/day for ≥2 days) appears only in the cited passage and the basis, framed as study design.",
+        "context": "Abstract item 3. Item 2 gives plasma kinetics in 3 subjects. The title also covers 'exercised muscle': an exercise effect on uptake was studied but is not used in the lesson.",
+        "challenge": "'Num estudo com 17 pessoas' assumes the whole study had 17 participants. The abstract only says the increase was 'measured in 17 subjects'. The claim stays true either way because the effect was observed in those 17. It is a single study."
+      },
+      "supl-base/harris1992": {
+        "relation": "supports",
+        "scope": "The rise 'was greatest in subjects with a low initial total creatine content' and brought them 'closer to the upper limit of the normal range'. Same 17-subject group.",
+        "context": "The next sentence of item 3. It also says 'In some the increase was as much as 50%', which the lesson does not cite and does not need.",
+        "challenge": "'Mais em quem tinha pouca no início' faithfully renders 'greatest in subjects with a low initial total creatine content'. Evidence limits[] adds the converse ('quem já tem creatina muscular alta ganha menos'), which follows directly from the source sentence."
+      },
+      "supl-pcr/harris1992": {
+        "relation": "supports",
+        "scope": "'Approximately 20% or more of the creatine taken up was measured as phosphocreatine.' It comes right after sentences about three subjects on 6 × 5 g/day. The abstract does not say whether the PCr fraction refers to those 3 or to all 17.",
+        "context": "Item 4 of the abstract (truncated at 250 words). Uptake was greatest in the first 2 days (32% of the dose in 3 subjects).",
+        "challenge": "The lesson's hedge 'Onde a captação foi acompanhada' is not an added condition. A fraction 'of the creatine taken up' can only exist where uptake was quantified, so the hedge is implicit in the source and avoids extending the figure to all 17. The 'about 20% or more' hedge is kept. A reader could confuse this with '20% more PCr'. The model's 75 → 90 u.a. (+20%) is a coincidental illustrative number, not this finding."
+      },
+      "atp/harris1992": {
+        "relation": "supports",
+        "scope": "'No changes were apparent in the muscle ATP content.' The abstract does not give n or whether the measure was at rest or after exercise.",
+        "context": "Last sentence of the truncated abstract, after the three-subject sentences.",
+        "challenge": "The lesson adds no population or condition and keeps 'aparente'. It cannot be generalized to ATP during exercise, and the lesson does not do so."
+      },
+      "perf/issn2017": {
+        "relation": "supports",
+        "scope": "Position stand (review): 'Studies have consistently shown that creatine supplementation increases intramuscular creatine concentrations which may help explain the observed improvements in high intensity exercise performance'.",
+        "context": "Second sentence of the abstract. The rest of the abstract covers clinical uses and safety, including dosages, which the lesson rightly leaves out.",
+        "challenge": "The lesson keeps 'pode ajudar a explicar' and 'exercícios intensos'. 'Revisões indicam' is plural, but only one review is cited. Its content is still supported because the ISSN statement itself summarizes consistent studies. This is an attribution-wording nit, not a scope error."
+      },
+      "ress/lehninger6": {
+        "relation": "supports",
+        "scope": "'Quando a demanda por energia diminui, o ATP produzido por catabolismo é utilizado para reconstituir o reservatório de PCr pela reação inversa da creatina-cinase'. Qualitative, no kinetics.",
+        "context": "Printed p. 527 (PDF p. 557), right after the 'súbita demanda' sentence. It refers to Quadro 23-2.",
+        "challenge": "'No descanso' is a specific case of 'demanda diminui' and is consistent with the source. The source gives no recovery rate. The model's τ = 45 s is illustrative and is disclosed in model.mjs and evidence limits[]."
+      }
+    },
+    "claimChecks": {
+      "ck": {
+        "verdict": "supported",
+        "reason": "Checked against the original PDF (section 13.3, printed pp. 526–527) and the snapshot. The passage is contiguous and verbatim. The mechanism (phosphoryl transfer from PCr to ADP by creatine kinase, faster than catabolic ATP synthesis) is in the same and preceding paragraph. The diagram label 'PCr + ADP → ATP + Cr' is correct; H+ is omitted, which is acceptable at this level.",
+        "citations": {
+          "lehninger6": "Nelson & Cox 6ª ed. pt-BR, cap. 13, seção 13.3, p. 526–527: PCr replenishes ATP much faster than catabolic pathways when sudden demand depletes ATP."
+        }
+      },
+      "supl": {
+        "verdict": "supported",
+        "reason": "Verbatim, contiguous passage from abstract item 3, matching PubMed PMID 1327657. 'Saudáveis' = 'normal subjects' (title). The narration states no dose; the protocol appears only inside the cited passage and the basis, as study design.",
+        "citations": {
+          "harris1992": "Clin Sci 1992;83:367-74, abstract item 3: significant rise in quadriceps total creatine measured in 17 normal subjects."
+        }
+      },
+      "supl-base": {
+        "verdict": "supported",
+        "reason": "Verbatim, contiguous sentence from item 3. The narration's 'mais em quem tinha pouca no início' is faithful.",
+        "citations": {
+          "harris1992": "Abstract item 3, second sentence: greatest rise in subjects with low initial total creatine."
+        }
+      },
+      "supl-pcr": {
+        "verdict": "supported",
+        "reason": "The passage is a contiguous substring of item 4 that starts mid-sentence, which is allowed. The narration keeps 'cerca de 20% ou mais' and limits scope with 'onde a captação foi acompanhada' without adding a false condition. The basis states openly that it is unclear whether the figure applies to the 17.",
+        "citations": {
+          "harris1992": "Abstract item 4: about 20% or more of the creatine taken up was measured as PCr (context: 3 subjects on 6 × 5 g/day)."
+        }
+      },
+      "atp": {
+        "verdict": "supported",
+        "reason": "Verbatim last sentence of the abstract. The narration 'Não houve mudança aparente no ATP muscular' matches it, hedge included.",
+        "citations": {
+          "harris1992": "Abstract item 4, final sentence: no apparent change in muscle ATP content."
+        }
+      },
+      "perf": {
+        "verdict": "supported",
+        "reason": "The passage is a contiguous substring of the abstract's second sentence, matching PubMed PMID 28615996. The hedge 'may help explain' is kept as 'pode ajudar a explicar'. Plural 'Revisões' versus one cited review is recorded as a nit.",
+        "citations": {
+          "issn2017": "Kreider et al. 2017, JISSN 14:18, abstract sentence 2: higher intramuscular creatine may help explain observed improvements in high-intensity exercise performance."
+        }
+      },
+      "ress": {
+        "verdict": "supported",
+        "reason": "Verbatim, contiguous passage (printed p. 527). The narration's 'No descanso, o ATP das vias catabólicas refaz a PCr pela reação inversa da creatina quinase' is faithful. The model's recovery kinetics are labelled illustrative.",
+        "citations": {
+          "lehninger6": "Seção 13.3, p. 527: when demand falls, catabolic ATP rebuilds PCr via the reverse creatine kinase reaction."
+        }
+      },
+      "preset": {
+        "verdict": "supported",
+        "reason": "Recomputed independently, without importing model.mjs. Placebo: pcr0 = 75, rate 6.3/s, e^(−20/45) = 0.6412. Seconds covered: 10 + 5.49 + 4.27 = 19.76 of 30 = 65.88%, rounded to 66%. This matches the narration 'No modelo ilustrativo … 66%', the step0 PNG readout (66%; PCr before 3rd sprint 26.9 u.a. = my 26.91) and the model.test.mjs assertion.",
+        "citations": {}
+      },
+      "challenge": {
+        "verdict": "supported",
+        "reason": "checkSrc (variant creatina, intensity === 90, rest >= 45, coverage >= 95) matches the prompt and the success text. At 90%/45 s, coverage is 97.51% → 98%. Coverage rises monotonically with rest from 10 to 180 s (verified at every 5 s step), so every rest ≥ 45 passes. Near misses fail as stated: placebo 86%, rest 40 gives 95% but is rejected by the rest condition, and intensity 100% gives 91%. Success text is marked 'no modelo'.",
+        "citations": {}
+      }
+    },
+    "stepChecks": [
+      "Step 0 'A fosfocreatina repõe o ATP rapidamente': the narration matches Lehninger 13.3. Diagram labels (Sem suplemento, Creatina no músculo, PCr (u.a.) 75, Creatina quinase 'PCr + ADP → ATP + Cr', ADP após contração, ATP uso imediato, 66% via PCr, 3 SPRINTS DE 10 s · DESCANSO 20 s) are correct. Numbers are in u.a. under the header 'modelo ilustrativo'. Telemetry in the PNG (66%, 26.9 u.a., PCr parcial) matches my recomputation. No dose or clinical conduct.",
+      "Step 1 'Num estudo, a suplementação elevou a creatina do músculo' (preset creatina): each sentence maps to supl, supl-base, supl-pcr, atp and perf, with source hedges kept. There are no doses in the narration. The callout 'Mais PCr no modelo' is marked as model, and the PCr 90 u.a. and 77% shown are illustrative. Telemetry 32.3 u.a. = my 32.29. Only polish nits ('Revisões' plural).",
+      "Step 2 'Compare sprints repetidos com e sem creatina' (preset placebo): the ress sentence is sourced, and the 66% is marked 'No modelo ilustrativo' and recomputes correctly. The instruction 'Troque para Com creatina e aumente o descanso' is consistent with the prompt. The prompt, checkSrc and success text agree on variant, intensity = 90, rest ≥ 45 s and coverage ≥ 95%. The callout 'Parte do sprint coberta pela PCr' correctly labels the coverage node. The model has no glycolysis or oxidative supply, which is disclosed in limits[]."
+    ],
+    "caseChecks": {
+      "ok": "creatina, 90%, 45 s: rate 6.3, e^-1 = 0.3679. S1 10 s (PCr 90 → 27). Recovered to 66.82, S2 10 s (→ 3.82). Recovered to 58.30, S3 9.25 s. Total 29.25/30 = 97.51% → 98%. Accepted. Matches.",
+      "neighbor": "placebo, 90%, 45 s: S1 10 s (75 → 12). Recovered to 51.82, S2 8.23 s (→ 0). Recovered to 47.41, S3 7.53 s. Total 25.75/30 = 85.84% → 86%. Rejected (variant). Matches.",
+      "preset-placebo": "placebo, 90%, 20 s: e^(-20/45) = 0.6412. 10 + 5.49 + 4.27 = 19.76/30 = 65.88% → 66%. Not a success state. Matches.",
+      "preset-creatina": "creatina, 90%, 20 s: S1 10 s (90 → 27). Recovered to 49.60, S2 7.87 s (→ 0). Recovered to 32.29, S3 5.13 s. Total 23.00/30 = 76.67% → 77%. Rejected. Matches.",
+      "rest-40": "creatina, 90%, 40 s: e^(-40/45) = 0.4111. 10 + 10 (PCr left 1.10) + 8.48 s = 28.48/30 = 94.95% → 95%. Rejected because rest < 45. Matches.",
+      "intensity-100": "creatina, 100%, 45 s: rate 7. S1 10 s (90 → 20). Recovered to 64.25, S2 9.18 s (→ 0). Recovered to 56.89, S3 8.13 s. Total 27.31/30 = 91.02% → 91%. Rejected. Matches."
+    },
+    "status": "pass",
+    "summary": "Verifier 1 independently checked every cited passage: it is verbatim and contiguous in the original Lehninger PDF and in the PubMed abstracts, and each lesson sentence keeps its source's population and hedges. All model numbers (66/77/86/95/98/91%, plus telemetry 26.9 and 32.3 u.a.) recompute exactly, and the prompt, checkSrc and success text agree. No blockers; only wording nits remain.",
+    "blockers": [],
+    "nits": [
+      "Step 1 narration: 'Revisões indicam' is plural but only one review (ISSN 2017 position stand) is cited. Consider 'Uma revisão (posicionamento da ISSN) indica' or 'O posicionamento da ISSN indica'.",
+      "Step 1 narration: 'Num estudo com 17 pessoas' – the abstract says the increase was 'measured in 17 subjects'. 'Num estudo, em 17 pessoas saudáveis medidas' would be the most literal rendering. True either way.",
+      "Diagram: the resynthesis pipe runs Creatina → PCr with no ATP input. Step 2 narration says catabolic ATP rebuilds PCr via reverse CK, but the diagram does not show that ATP source. An optional label such as 'ressíntese (ATP das vias catabólicas)' would close the gap.",
+      "Model: PCr rises 75 → 90 u.a. (+20%), which a learner could link to Harris's '~20% … as phosphocreatine' (a fraction of the uptake, not a PCr increase). This is already disclosed as illustrative; optionally choose a non-20% ratio or add 'valor ilustrativo' to the step 1 callout.",
+      "Step 0 shows 75 u.a. and 66% without an in-step 'no modelo'. The header 'modelo ilustrativo' and the u.a. unit cover this; an optional in-step marker would be clearer."
+    ],
+    "verifiedFacts": [
+      "Lehninger 6ª ed. pt-BR original PDF: section 13.3 sentences 'Quando uma súbita demanda por energia esgota o ATP… vias catabólicas' and 'Quando a demanda por energia diminui… reação inversa da creatina-cinase (ver Quadro 23-2)' are on printed pp. 526 (PDF 556) to 527 (PDF 557), extracted with pdftotext. They match the snapshot lehninger6.txt verbatim. The preceding paragraph confirms PCr + ADP via the reversible creatina-cinase reaction (PCr about 30 mM in skeletal muscle).",
+      "According to PubMed (PMID 1327657, [DOI](https://doi.org/10.1042/cs0830367)): the Harris, Söderlund & Hultman 1992 abstract matches the harris1992.txt snapshot word for word, including items 3–4, '17 subjects', 'greatest in subjects with a low initial total creatine content', 'Approximately 20% or more of the creatine taken up was measured as phosphocreatine', 'No changes were apparent in the muscle ATP content' and the 250-word truncation. MeSH: Adult, Middle Aged, Male, Female; title says 'normal subjects'.",
+      "According to PubMed (PMID 28615996, [DOI](https://doi.org/10.1186/s12970-017-0173-z)): the Kreider et al. 2017 ISSN position stand (Review) abstract sentence 2 matches issn2017.txt. The rest of that abstract contains dosage and clinical-use statements, which the lesson correctly does not use.",
+      "model.mjs sha256 ecb4b36d… and dist HTML sha256 bea093ee… match the brief. The model is clamped (intensity 30–100, rest 10–180) with non-finite inputs mapped to the lower bound. Coverage is monotonic, non-decreasing with rest and non-increasing with intensity, verified by an independent reimplementation over the full slider ranges. Extremes: 100% (rest 180 s or intensity 30%), placebo 100%/10 s = 49%. No NaN or Infinity possible.",
+      "No voice.json, so no embedded narration audio to check. The words 'dose' and 'recomenda' in the built HTML appear only in the cited Harris passages, the claim bases and the limits disclaimer ('não é recomendação de suplementação, dose ou conduta').",
+      "Visual layout check: this is a conceptual flow diagram, not physical hardware or anatomy, so physical-layout fidelity does not apply. The step0-light and mid-focus PNGs show labels and telemetry consistent with the model."
+    ]
+  },
+  "visual": {
+    "status": "pass",
+    "summary": "Right medium: an Engine C Braun/Rams-style instrument for a conceptual biochemistry topic. The flow reads cleanly from Sem/Com suplemento to Creatina no músculo, then PCr, Creatina quinase (with ADP), ATP and finally % via PCr. Every connector ends on its target node: nothing floats, and nothing is clipped by the bottom dock, the caption or the challenge card. Each step has at most one callout. The leaders for 'Mais PCr no modelo' and 'Parte do sprint coberta pela PCr' land on the circle and box edges without crossing any node or label. In mid-focus the dimming works: the focused Com/PCr nodes stay saturated orange at full contrast, and the dimmed nodes stay faintly readable without competing. Light and dark modes both have crisp contrast; the ivory tiles on obsidian are the intended token. In final-step the diagram shifts right to make room for the challenge card and still fits inside the viewport with no overlap.",
+    "blockers": [],
+    "nits": [
+      "The status strip in the header (and possibly other uppercase mono labels) shows 'COBERTO PELA PCR' and 'PCR ANTES DO 3º SPRINT' in caps, which turns the chemistry abbreviation PCr into 'PCR'. In pt-BR clinical reading, PCR usually means proteína C-reativa. In the same strip, 'ESTADO PCr parcial' keeps the correct case. Exempt the abbreviation from uppercasing or use small caps.",
+      "The overline '3 SPRINTS DE 10 S · DESCANSO 20 S' uppercases the seconds unit 's' to 'S'. Keep units lowercase.",
+      "The S3 tile sits a few px lower than S1/S2, with a ghost edge above it (a pressed state). It reads slightly as misalignment rather than selection. Its indicator dot also hangs past the bottom border of the tray.",
+      "The inactive grey connector from Sem suplemento to Creatina has low contrast, especially in dark mode (dark grey on obsidian). Being muted is intentional, but it nearly disappears; a slightly lighter stroke or a dashed line would keep it visible.",
+      "In final-step the right column (the 66% box, its callout pill ending at ~2340/2420 and the ATP circle) runs close to the right viewport edge. The margin is visibly tighter than on the left side of the diagram."
+    ]
+  }
+}

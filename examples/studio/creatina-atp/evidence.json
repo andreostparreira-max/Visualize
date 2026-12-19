@@ -12,9 +12,9 @@
       "id": "harris1992",
       "title": "Harris, Söderlund & Hultman 1992 · Clin Sci 83:367-74",
       "url": "https://doi.org/10.1042/cs0830367",
-      "location": "Resumo, itens 3 e 4",
+      "location": "Resumo (PubMed 1327657), itens 3 e 4",
       "accessed": "2026-12-19",
-      "sha256": "18bdf51b5233e8c5b6e712cabc8b207662a26e15af4bd59f5ea8758c6cd00014",
+      "sha256": "4b80248a297f6e38e9c42c8024a5cf31ce2d66028e5d32c3ec7de057ef98036a",
       "recheckBy": "2027-12-19"
     },
     {
@@ -58,14 +58,14 @@
       "sources": [
         "harris1992"
       ],
-      "text": "A suplementação com creatina aumentou a creatina total do quadríceps, e parte dela ficou como PCr.",
-      "basis": "Ensaio com 17 indivíduos; o efeito foi maior em quem tinha creatina inicial baixa. O protocolo do estudo aparece no trecho citado e descreve o desenho do estudo, não uma recomendação de dose.",
+      "text": "Num estudo com 17 indivíduos saudáveis, a suplementação com creatina aumentou a creatina total do quadríceps.",
+      "basis": "Item 3 do resumo; 'normal subjects' vem do título do artigo. É um único estudo. O protocolo aparece no trecho citado e descreve o desenho do estudo, não uma recomendação de dose.",
       "passages": {
-        "harris1992": "Supplementation with 5g of creatine monohydrate, four or six times a day for 2 or more days resulted in a significant increase in the total creatine content of the quadriceps femoris muscle measured in 17 subjects. Approximately 20% or more of the creatine taken up was measured as phosphocreatine."
+        "harris1992": "Supplementation with 5g of creatine monohydrate, four or six times a day for 2 or more days resulted in a significant increase in the total creatine content of the quadriceps femoris muscle measured in 17 subjects."
       }
     },
     {
-      "id": "atp-rest",
+      "id": "supl-base",
       "kind": "sourced",
       "steps": [
         1
@@ -73,8 +73,38 @@
       "sources": [
         "harris1992"
       ],
-      "text": "O conteúdo de ATP muscular em repouso não mudou com a suplementação.",
-      "basis": "Resumo do estudo.",
+      "text": "O aumento foi maior em quem tinha creatina total inicial baixa.",
+      "basis": "Item 3 do resumo, frase seguinte à do aumento nos 17 indivíduos.",
+      "passages": {
+        "harris1992": "This was greatest in subjects with a low initial total creatine content and the effect was to raise the content in these subjects closer to the upper limit of the normal range."
+      }
+    },
+    {
+      "id": "supl-pcr",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "sources": [
+        "harris1992"
+      ],
+      "text": "Onde a captação foi acompanhada, cerca de 20% ou mais da creatina captada pelo músculo foi medida como fosfocreatina.",
+      "basis": "Item 4 do resumo, que descreve a captação nos primeiros dias em três indivíduos; o resumo não diz se a fração medida como fosfocreatina vale para os 17. O protocolo aparece no trecho citado como desenho do estudo, não como recomendação de dose.",
+      "passages": {
+        "harris1992": "in three subjects receiving 6 x 5g of creatine monohydrate/day. In these subjects renal excretion was 40, 61 and 68% of the creatine dose over the first 3 days. Approximately 20% or more of the creatine taken up was measured as phosphocreatine."
+      }
+    },
+    {
+      "id": "atp",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "sources": [
+        "harris1992"
+      ],
+      "text": "Não houve mudança aparente no conteúdo muscular de ATP com a suplementação.",
+      "basis": "Último item do resumo, logo após as frases sobre três indivíduos; o resumo não diz em quantos participantes nem se a medida foi feita em repouso ou após exercício.",
       "passages": {
         "harris1992": "No changes were apparent in the muscle ATP content."
       }
@@ -83,13 +113,12 @@
       "id": "perf",
       "kind": "sourced",
       "steps": [
-        1,
-        2
+        1
       ],
       "sources": [
         "issn2017"
       ],
-      "text": "A maior creatina intramuscular pode explicar a melhora em exercícios de alta intensidade.",
+      "text": "O aumento da creatina intramuscular pode ajudar a explicar a melhora observada no desempenho em exercícios de alta intensidade.",
       "basis": "Posicionamento da ISSN, revisão.",
       "passages": {
         "issn2017": "increases intramuscular creatine concentrations which may help explain the observed improvements in high intensity exercise performance"
@@ -171,16 +200,18 @@
       ],
       "narration": [
         "supl",
-        "atp-rest"
+        "supl-base",
+        "supl-pcr",
+        "atp",
+        "perf"
       ],
       "callout.0": [
-        "supl"
+        "supl-pcr"
       ]
     },
     {
       "title": [
-        "preset",
-        "perf"
+        "preset"
       ],
       "narration": [
         "preset",

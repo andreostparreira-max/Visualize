@@ -1,6 +1,6 @@
 import { createEditorialStage } from "../../../src/studio/engine-c.ts";
 
-// Starter Engine C (2D Tactile Conceptual Studio) scene for: "Como a creatina aumenta a ressíntese de ATP"
+// Starter Engine C (2D Tactile Conceptual Studio) scene for: "Creatina, fosfocreatina e reposição de ATP"
 const CAMERA_PRESETS = {
   hero: { x: 450, y: 290, zoom: 1.0 },
   focus: { x: 450, y: 290, zoom: 1.06 },
@@ -59,7 +59,7 @@ export function mount(canvas, ctx = {}) {
       // Layout: stageNode x/y are top-left corners. Pipes use explicit edge points so
       // horizontal links run edge to edge (a node id would route bottom -> top).
       // Row 1 centers y=170, row 2 centers y=330; content spans x 60..825, y 108..465.
-      stage.stageNode("supl", { x: 60, y: 133, w: 140, h: 74, value: crea ? "Com" : "Sem", sublabel: "suplemento", state: crea ? "active" : "muted", accent: "orange" });
+      stage.stageNode("supl", { x: 60, y: 133, w: 140, h: 74, value: crea ? "Com" : "Sem", sublabel: "suplemento", state: crea ? "active" : "idle", accent: "orange" });
       stage.stageNode("creat", { x: 255, y: 133, w: 150, h: 74, value: "Creatina", sublabel: "no músculo", state: "idle" });
       stage.stageNode("pcr", { x: 478, y: 108, shape: "circle", r: 62, value: String(sim.pcr0 ?? 75), sublabel: "PCr (u.a.)", state: "active", accent: acc });
       stage.stageNode("musc", { x: 675, y: 133, w: 150, h: 74, value: `${cov}%`, sublabel: "via PCr", state: cov >= 80 ? "active" : "idle", accent: acc });

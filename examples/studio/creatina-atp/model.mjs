@@ -1,5 +1,5 @@
 // Modelo ilustrativo do sistema ATP-fosfocreatina (PCr) durante sprints repetidos.
-// Valores em unidades ilustrativas (mmol/kg de músculo seco). Não é um modelo fisiológico validado.
+// Valores em unidades arbitrárias (u.a.), escolhidos para ilustrar a relação; não são medidas. Não é um modelo fisiológico validado.
 
 export const VARIANTS = {
   placebo: { label: "Sem creatina", pcr0: 75, intensity: 90, rest: 20 },
