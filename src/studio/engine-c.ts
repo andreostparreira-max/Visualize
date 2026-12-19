@@ -54,6 +54,8 @@ export {
   type ArcLinkSpec,
   type StageNodeSpec,
   type FlowPipeSpec,
+  type PlotSeriesSpec,
+  type PlotSpec,
   type EditorialStage,
 } from "../engines/diagram/types.ts";
 export {
@@ -61,6 +63,7 @@ export {
 } from "../engines/diagram/stage.ts";
 export {
   type PlotPoint,
+  type PlotBox,
   plotMapToBox,
   resamplePlotSeries,
   findPlotPeak,

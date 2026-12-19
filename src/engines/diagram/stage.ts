@@ -31,6 +31,7 @@ import {
   type ArcLinkSpec,
   type StageNodeSpec,
   type FlowPipeSpec,
+  type PlotSpec,
   type EditorialStage,
 } from "./types.ts";
 import {
@@ -48,6 +49,7 @@ import {
   type ArcLinkEntity,
   type StageNodeEntity,
   type FlowPipeEntity,
+  type PlotEntity,
 } from "./entities.ts";
 import {
   bindCamera,
@@ -61,6 +63,9 @@ import {
 import {
   paintLinks,
 } from "./links.ts";
+import {
+  paintPlots,
+} from "./plots.ts";
 
 /* -------------------------------------------------------------------------- */
 /*  createEditorialStage                                                      */
@@ -101,6 +106,7 @@ export function createEditorialStage(
   const arcLinks = new Map<string, ArcLinkEntity>();
   const stageNodes = new Map<string, StageNodeEntity>();
   const flowPipes = new Map<string, FlowPipeEntity>();
+  const plots = new Map<string, PlotEntity>();
 
   // Inject aligned crisp SVG layer over canvas inside canvas.parentElement
   const parent = canvas.parentElement ?? document.body;
@@ -257,6 +263,7 @@ export function createEditorialStage(
   const arraysLayer = svgEl("g", { class: "ec-arrays" });
   const stripsLayer = svgEl("g", { class: "ec-strips" });
   const tracksLayer = svgEl("g", { class: "ec-tracks" });
+  const plotsLayer = svgEl("g", { class: "ec-plots" });
   const arcLinksLayer = svgEl("g", { class: "ec-arc-links" });
   const stageNodesLayer = svgEl("g", { class: "ec-stage-nodes" });
   const nodesLayer = svgEl("g", { class: "ec-nodes" });
@@ -268,6 +275,7 @@ export function createEditorialStage(
   worldGroup.appendChild(arraysLayer);
   worldGroup.appendChild(stripsLayer);
   worldGroup.appendChild(tracksLayer);
+  worldGroup.appendChild(plotsLayer);
   worldGroup.appendChild(arcLinksLayer);
   worldGroup.appendChild(stageNodesLayer);
   worldGroup.appendChild(nodesLayer);
@@ -878,6 +886,43 @@ export function createEditorialStage(
     }
   }
 
+  function plot(id: string, spec: PlotSpec): void {
+    const safeX = Number.isFinite(spec.x) ? spec.x : 0;
+    const safeY = Number.isFinite(spec.y) ? spec.y : 0;
+    const norm: PlotSpec = { ...spec, x: safeX, y: safeY };
+
+    let ent = plots.get(id);
+    if (!ent) {
+      const el = svgEl("g", { class: "ec-plot", "data-id": id });
+      const axesPath = svgEl("path", { fill: "none", "stroke-linecap": "round" });
+      const textsLayer = svgEl("g", { class: "ec-plot-texts" });
+      const seriesLayer = svgEl("g", { class: "ec-plot-series" });
+      el.appendChild(axesPath);
+      el.appendChild(textsLayer);
+      el.appendChild(seriesLayer);
+      plotsLayer.appendChild(el);
+
+      const initVis = norm.visible !== false && isRevealed(id, norm.group);
+      ent = {
+        id,
+        spec: norm,
+        x: { value: safeX, velocity: 0 },
+        y: { value: safeY, velocity: 0 },
+        opacity: { value: initVis ? 1 : 0, velocity: 0 },
+        el,
+        axesPath,
+        textsLayer,
+        texts: [],
+        seriesLayer,
+        seriesDoms: new Map(),
+        anchors: new Map(),
+      };
+      plots.set(id, ent);
+    } else {
+      ent.spec = norm;
+    }
+  }
+
   function removeMissing(activeIds: Set<string> | string[]): void {
     const keep = activeIds instanceof Set ? activeIds : new Set(activeIds);
     for (const [id, ent] of zones) {
@@ -910,6 +955,9 @@ export function createEditorialStage(
     for (const [id, ent] of flowPipes) {
       if (!keep.has(id)) ent.spec = { ...ent.spec, visible: false };
     }
+    for (const [id, ent] of plots) {
+      if (!keep.has(id)) ent.spec = { ...ent.spec, visible: false };
+    }
   }
 
   // ---- Endpoint Resolution for Connectors, ArcLinks & Callout Anchors ----
@@ -921,6 +969,10 @@ export function createEditorialStage(
     for (const tr of tracks.values()) {
       const hit = tr.anchors.get(ref);
       if (hit) return { pt: hit, visible: tr.opacity.value >= 0.08 };
+    }
+    for (const pl of plots.values()) {
+      const hit = pl.anchors.get(ref);
+      if (hit) return { pt: hit, visible: pl.opacity.value >= 0.08 };
     }
     for (const sn of stageNodes.values()) {
       const shape = sn.spec.shape ?? "tile";
@@ -1155,6 +1207,17 @@ export function createEditorialStage(
     for (const fp of flowPipes.values()) {
       ids.add(fp.id);
       addGroup(fp.spec.group);
+    }
+
+    for (const pl of plots.values()) {
+      ids.add(pl.id);
+      ids.add(`${pl.id}_top`);
+      ids.add(`${pl.id}_bottom`);
+      addGroup(pl.spec.group);
+      for (const s of pl.spec.series) {
+        ids.add(`${s.id}_peak`);
+        ids.add(`${s.id}_end`);
+      }
     }
 
     for (const z of zones.values()) {
@@ -1878,6 +1941,7 @@ export function createEditorialStage(
     const frame = { safeDt, pal, theme, isFocused, isRevealed, resolveAccent };
     paintStrips(frame, strips);
     paintTracks(frame, tracks);
+    paintPlots(frame, plots);
     paintLinks(frame, stageNodes, arcLinks, flowPipes, arcLinksLayer, resolveArcEndpoint);
     // 7. Draw 2D canvas backdrop, dot-grid, and packet trails
     drawCanvasBackdrop(cam, scale);
@@ -1899,6 +1963,7 @@ export function createEditorialStage(
     arcLink,
     stageNode,
     flowPipe,
+    plot,
     upsertZone,
     upsertNode,
     upsertArrayRow,

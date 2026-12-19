@@ -19,6 +19,7 @@ import {
   type ArcLinkSpec,
   type StageNodeSpec,
   type FlowPipeSpec,
+  type PlotSpec,
 } from "./types.ts";
 
 export interface ZoneEntity {
@@ -240,6 +241,30 @@ export interface FlowPipeEntity {
   arrowPath: SVGPathElement;
   beads: SVGCircleElement[];
   labelText: SVGTextElement;
+}
+
+export interface PlotSeriesDom {
+  path: SVGPathElement;
+  labelText: SVGTextElement;
+  /** One spring per resampled point, in box-local pixels. */
+  ys: SpringState[];
+  /** Left-to-right draw-in progress, 0..1. */
+  drawn: number;
+}
+
+export interface PlotEntity {
+  id: string;
+  spec: PlotSpec;
+  x: SpringState;
+  y: SpringState;
+  opacity: SpringState;
+  el: SVGGElement;
+  axesPath: SVGPathElement;
+  textsLayer: SVGGElement;
+  texts: SVGTextElement[];
+  seriesLayer: SVGGElement;
+  seriesDoms: Map<string, PlotSeriesDom>;
+  anchors: Map<string, Point2D>;
 }
 
 export interface DiagramFrame {

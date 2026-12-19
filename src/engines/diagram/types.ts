@@ -203,6 +203,36 @@ export interface FlowPipeSpec {
   visible?: boolean;
 }
 
+export interface PlotSeriesSpec {
+  /** Also names the anchors `${id}_peak` (highest y) and `${id}_end` (last point). */
+  id: string;
+  /** Data coordinates, x ascending. */
+  points: [number, number][];
+  accent?: AccentKey | null;
+  /** `ghost` = reference curve: thin dashed stroke, never a filled shape. */
+  style?: "solid" | "ghost";
+  /** Short end label, authored case preserved. */
+  label?: string;
+}
+
+export interface PlotSpec {
+  /** Top-left corner of the plotting box, like `stageNode`. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  eyebrow?: string;
+  xDomain: [number, number];
+  yDomain: [number, number];
+  xTicks?: number[];
+  yTicks?: number[];
+  xLabel?: string;
+  yLabel?: string;
+  series: PlotSeriesSpec[];
+  group?: string;
+  visible?: boolean;
+}
+
 export interface EditorialStage {
   readonly logicalSize: Size2D;
   readonly grid: number;
@@ -213,6 +243,7 @@ export interface EditorialStage {
   arcLink(id: string, spec: ArcLinkSpec): void;
   stageNode(id: string, spec: StageNodeSpec): void;
   flowPipe(id: string, spec: FlowPipeSpec): void;
+  plot(id: string, spec: PlotSpec): void;
   /* Legacy Editorial Primitives */
   upsertZone(id: string, spec: ZoneSpec): void;
   upsertNode(id: string, spec: NodeSpec): void;

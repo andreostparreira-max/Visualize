@@ -457,6 +457,7 @@ describe("Engine C — Plot geometry", () => {
     assert.deepEqual(plotMapToBox([60, 150], box), { x: 200, y: 50 });
     const flat = { ...box, yDomain: [5, 5] as [number, number] };
     assert.equal(plotMapToBox([0, 5], flat).y, 100);
+    assert.deepEqual(plotMapToBox([NaN, Infinity], box), { x: 100, y: 150 });
   });
   it("resamples to n points across mismatched inputs", () => {
     const r = resamplePlotSeries([[0, 0], [10, 10], [20, 0]], 5);
@@ -468,6 +469,7 @@ describe("Engine C — Plot geometry", () => {
   it("finds the first peak", () => {
     assert.deepEqual(findPlotPeak([[0, 1], [5, 9], [10, 9], [15, 2]]), [5, 9]);
     assert.equal(findPlotPeak([]), null);
+    assert.deepEqual(findPlotPeak([[0, NaN], [1, 3], [Infinity, 9]]), [1, 3]);
   });
   it("builds an SVG path", () => {
     assert.equal(buildPlotPath([{ x: 1, y: 2 }, { x: 3.456, y: 4 }]), "M 1.00 2.00 L 3.46 4.00");
