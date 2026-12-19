@@ -1,29 +1,17 @@
 import { createEditorialStage } from "../../../src/studio/engine-c.ts";
 
-// Starter Engine C (2D Tactile Conceptual Studio) scene for: "Glicemia depois de refeições mistas"
+// Engine C scene for "Glicemia depois de refeições mistas".
+// Content spans x 100..900, y 70..449 (node row on top, plot below).
 const CAMERA_PRESETS = {
-  hero: { x: 500, y: 300, zoom: 1.0 },
-  focus: { x: 500, y: 310, zoom: 1.14 },
-  compare: { x: 500, y: 300, zoom: 0.96 },
+  hero: { x: 500, y: 285, zoom: 1.0 },
+  focus: { x: 500, y: 285, zoom: 1.06 },
+  // compare: shifted right so the challenge card (top-left) clears the Glicose node.
+  compare: { x: 380, y: 285, zoom: 0.85 },
 };
 
-const REGISTERED_IDS = [
-  "housing",
-  "core",
-  "flow",
-  "slot_A",
-  "slot_B",
-  "slot_C",
-  "slot_D",
-  "slot_A_top",
-  "slot_B_top",
-  "tile_A",
-  "tile_B",
-  "tile_C",
-  "tile_A_bottom",
-  "tile_B_bottom",
-  "core_evict",
-];
+const ACCENT = { gordura: "gold", proteina: "cobalt", fibra: "teal" };
+const ADDED = { gordura: "+ gordura", proteina: "+ proteína", fibra: "+ fibra viscosa" };
+const ALL_IDS = ["refeicao", "estomago", "intestino", "sangue", "f1", "f2", "f3", "grafico"];
 
 export function mount(canvas, ctx = {}) {
   const stage = createEditorialStage(canvas, {
@@ -37,14 +25,10 @@ export function mount(canvas, ctx = {}) {
   return {
     engineKind: "C",
     getRegisteredIds() {
-      return typeof stage.getRegisteredIds === "function"
-        ? stage.getRegisteredIds()
-        : [...REGISTERED_IDS];
+      return stage.getRegisteredIds();
     },
     getCameraPresets() {
-      return typeof stage.getCameraPresets === "function"
-        ? stage.getCameraPresets()
-        : Object.keys(CAMERA_PRESETS);
+      return stage.getCameraPresets();
     },
     setFocus(ids, accents) {
       stage.setFocus(ids ?? null, accents || undefined);
@@ -69,44 +53,30 @@ export function mount(canvas, ctx = {}) {
     },
     update(dt, sim = {}) {
       const safeDt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.1)) : 0.016;
-      const boosted = Number(sim.gain ?? 1.0) >= 1.3;
-      const activeKey = boosted ? "B" : "A";
-      const val = Math.round(Number(sim.intensity ?? 60));
-
-      stage.strip("housing", {
-        x: 312,
-        y: 148,
-        eyebrow: "INDEX",
-        items: ["A", "B", "C", "D"].map((k) => ({
-          id: `slot_${k}`,
-          key: k,
-          occupied: k === "A" || k === "B" || k === "C",
-          active: k === activeKey,
-          accent: boosted ? "orange" : "cobalt",
-        })),
-      });
-
-      stage.track("core", {
-        x: 244,
-        y: 364,
-        eyebrow: "ACTIVE RAIL",
-        slots: 4,
-        evictEdge: true,
-        tiles: [
-          { id: "tile_A", key: "A", sublabel: String(val), state: activeKey === "A" ? "active" : "idle", accent: "cobalt" },
-          { id: "tile_B", key: "B", sublabel: String(Math.round(val * 1.4)), state: activeKey === "B" ? "active" : "idle", accent: "orange" },
-          { id: "tile_C", key: "C", sublabel: "24", state: "idle" },
+      const variant = sim.variant in ACCENT ? sim.variant : "gordura";
+      const acc = ACCENT[variant];
+      const added = Number(sim.level) > 0;
+      // stageNode x/y are top-left corners; pipes use edge points (row centre y=105).
+      stage.stageNode("refeicao", { x: 100, y: 70, w: 170, h: 70, value: "Glicose", sublabel: added ? ADDED[variant] : "sozinha", state: added ? "active" : "idle", accent: acc });
+      stage.stageNode("estomago", { x: 320, y: 70, w: 160, h: 70, value: "Estômago", sublabel: "esvaziamento", state: added && variant === "gordura" ? "active" : "idle", accent: acc });
+      stage.stageNode("intestino", { x: 530, y: 70, w: 160, h: 70, value: "Intestino", sublabel: "absorção", state: added && variant === "fibra" ? "active" : "idle", accent: acc });
+      stage.stageNode("sangue", { x: 740, y: 70, w: 160, h: 70, value: "Sangue", sublabel: "glicemia", state: "idle" });
+      stage.flowPipe("f1", { from: [270, 105], to: [320, 105], rate: 1, active: true });
+      stage.flowPipe("f2", { from: [480, 105], to: [530, 105], rate: 1, active: true });
+      stage.flowPipe("f3", { from: [690, 105], to: [740, 105], rate: 1, active: true });
+      stage.plot("grafico", {
+        x: 130, y: 235, w: 640, h: 180,
+        eyebrow: "Modelo ilustrativo",
+        xDomain: [0, 120], yDomain: [0, 110],
+        xTicks: [0, 30, 60, 90, 120], yTicks: [0, 50, 100],
+        xLabel: "min", yLabel: "Δ glicemia (u.a.)",
+        series: [
+          { id: "glicose", points: sim.baseSeries ?? [], style: "ghost", label: "Glicose sozinha" },
+          // Quantity 0 is glucose alone: only the reference curve is drawn.
+          ...(added ? [{ id: "curva", points: sim.series ?? [], accent: acc }] : []),
         ],
       });
-
-      stage.arcLink("flow", {
-        from: `slot_${activeKey}`,
-        to: `tile_${activeKey}`,
-        active: true,
-        pulse: true,
-        accent: boosted ? "orange" : "cobalt",
-      });
-
+      stage.removeMissing(ALL_IDS);
       stage.render(safeDt);
     },
   };
