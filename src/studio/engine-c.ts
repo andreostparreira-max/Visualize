@@ -59,3 +59,10 @@ export {
 export {
   createEditorialStage,
 } from "../engines/diagram/stage.ts";
+export {
+  type PlotPoint,
+  plotMapToBox,
+  resamplePlotSeries,
+  findPlotPeak,
+  buildPlotPath,
+} from "../engines/diagram/plots.ts";

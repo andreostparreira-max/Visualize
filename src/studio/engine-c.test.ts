@@ -5,11 +5,15 @@ import {
   MONOCHROME_TOKENS,
   THEME_PALETTES,
   buildArcBezier,
+  buildPlotPath,
   buildRoundedOrthogonalPath,
   computeFlowPipeGeometry,
   computeLiftArcOffset,
+  findPlotPeak,
   formatFlowPipeLabel,
   logicalToViewport,
+  plotMapToBox,
+  resamplePlotSeries,
   routeOrthogonal,
   sampleCubicBezier,
   samplePolyline,
@@ -442,5 +446,31 @@ describe("Engine C — FlowPipe Label Casing, Bidirectional laneOffset & Arrowhe
     const dy = b.y - a.y;
     const dot = (gPos.start.x - a.x) * dx + (gPos.start.y - a.y) * dy;
     assert.ok(Math.abs(dot) < 1e-6, `Expected perpendicular offset, dot=${dot}`);
+  });
+});
+
+describe("Engine C — Plot geometry", () => {
+  it("maps domain to box with y up and clamps", () => {
+    const box = { x: 100, y: 50, w: 200, h: 100, xDomain: [0, 120] as [number, number], yDomain: [0, 100] as [number, number] };
+    assert.deepEqual(plotMapToBox([0, 0], box), { x: 100, y: 150 });
+    assert.deepEqual(plotMapToBox([120, 100], box), { x: 300, y: 50 });
+    assert.deepEqual(plotMapToBox([60, 150], box), { x: 200, y: 50 });
+    const flat = { ...box, yDomain: [5, 5] as [number, number] };
+    assert.equal(plotMapToBox([0, 5], flat).y, 100);
+  });
+  it("resamples to n points across mismatched inputs", () => {
+    const r = resamplePlotSeries([[0, 0], [10, 10], [20, 0]], 5);
+    assert.deepEqual(r, [[0, 0], [5, 5], [10, 10], [15, 5], [20, 0]]);
+    assert.deepEqual(resamplePlotSeries([], 4), []);
+    assert.deepEqual(resamplePlotSeries([[3, 7]], 3), [[3, 7], [3, 7], [3, 7]]);
+    assert.ok(resamplePlotSeries([[0, 1], [5, NaN], [10, 1]], 3).every(([x, y]) => Number.isFinite(x) && Number.isFinite(y)));
+  });
+  it("finds the first peak", () => {
+    assert.deepEqual(findPlotPeak([[0, 1], [5, 9], [10, 9], [15, 2]]), [5, 9]);
+    assert.equal(findPlotPeak([]), null);
+  });
+  it("builds an SVG path", () => {
+    assert.equal(buildPlotPath([{ x: 1, y: 2 }, { x: 3.456, y: 4 }]), "M 1.00 2.00 L 3.46 4.00");
+    assert.equal(buildPlotPath([]), "");
   });
 });
