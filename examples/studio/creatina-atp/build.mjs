@@ -52,7 +52,7 @@ const STEPS = [
   {
     step: 1, tab: "Suplementação",
     title: "Num estudo, a suplementação elevou a creatina do quadríceps",
-    narration: "Num estudo, a creatina total do quadríceps, medida em 17 pessoas saudáveis, aumentou significativamente com o protocolo de suplementação do estudo, mais em quem tinha pouca no início. Em três participantes, a captação muscular foi quantificada; cerca de 20% ou mais da creatina captada foi medida como fosfocreatina. Não houve mudança aparente no ATP muscular. Um posicionamento da ISSN indica que o aumento da creatina muscular pode ajudar a explicar a melhora observada no desempenho em exercícios intensos.",
+    narration: "Num estudo, a creatina total do quadríceps, medida em 17 pessoas saudáveis, aumentou significativamente com o protocolo de suplementação do estudo, mais em quem tinha pouca no início. Não houve mudança aparente no ATP muscular. Um posicionamento da ISSN indica que o aumento da creatina muscular pode ajudar a explicar a melhora observada no desempenho em exercícios intensos.",
     variant: "creatina",
     focus: ["supl", "creat", "pcr"], accents: { pcr: "orange" }, reveal: ALL_PARTS, camera: { preset: "focus", zoom: 0.85 },
     sim: { intensity: 90, rest: 20 },
@@ -62,7 +62,7 @@ const STEPS = [
   {
     step: 2, tab: "Teste",
     title: "Compare sprints repetidos com e sem creatina",
-    narration: "No descanso, o ATP das vias catabólicas refaz a PCr pela reação inversa da creatina quinase. No modelo ilustrativo, sem creatina e com 20 segundos de descanso, a PCr cobre 66% do tempo de sprint. Troque para Com creatina e aumente o descanso.",
+    narration: "No descanso, o ATP das vias catabólicas refaz a PCr pela reação inversa da creatina quinase. No modelo ilustrativo, sem creatina, a 90% de intensidade e com 20 segundos de descanso, a PCr cobre 66% do tempo de sprint. Troque para Com creatina e aumente o descanso.",
     variant: "placebo",
     focus: null, reveal: ALL_PARTS, camera: { preset: "compare", zoom: 0.9 },
     sim: { intensity: 90, rest: 20 },

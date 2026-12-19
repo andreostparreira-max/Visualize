@@ -59,9 +59,9 @@
         "harris1992"
       ],
       "text": "Num estudo, a creatina total do quadríceps, medida em 17 indivíduos saudáveis, aumentou significativamente com o protocolo de suplementação do estudo.",
-      "basis": "Item 3 do resumo; 'normal subjects' vem do título do artigo. É um único estudo; o resumo diz que a creatina muscular foi medida em 17 indivíduos, sem dar o N total. O protocolo aparece no trecho citado e descreve o desenho do estudo, não uma recomendação de dose.",
+      "basis": "Item 3 do resumo; 'normal subjects' vem do título do artigo. É um único estudo; o resumo diz que a creatina muscular foi medida em 17 indivíduos, sem dar o N total. O trecho citado começa depois da descrição do protocolo, que fica de fora para não exibir dose.",
       "passages": {
-        "harris1992": "Supplementation with 5g of creatine monohydrate, four or six times a day for 2 or more days resulted in a significant increase in the total creatine content of the quadriceps femoris muscle measured in 17 subjects."
+        "harris1992": "resulted in a significant increase in the total creatine content of the quadriceps femoris muscle measured in 17 subjects."
       }
     },
     {
@@ -80,19 +80,13 @@
       }
     },
     {
-      "id": "supl-pcr",
-      "kind": "sourced",
+      "id": "pcr-modelo",
+      "kind": "illustrative",
       "steps": [
         1
       ],
-      "sources": [
-        "harris1992"
-      ],
-      "text": "Em três participantes, a captação de creatina pelo músculo foi quantificada; cerca de 20% ou mais da creatina captada foi medida como fosfocreatina.",
-      "basis": "Item 4 do resumo: a captação foi expressa como fração da dose em três indivíduos, e a frase seguinte sobre a fosfocreatina segue essas frases sem dizer se vale só para eles ou para os 17; a cópia do aluno mantém a mesma ordem e a mesma ambiguidade. O protocolo aparece no trecho citado como desenho do estudo, não como recomendação de dose.",
-      "passages": {
-        "harris1992": "accounting for 32% of the dose administered in three subjects receiving 6 x 5g of creatine monohydrate/day. In these subjects renal excretion was 40, 61 and 68% of the creatine dose over the first 3 days. Approximately 20% or more of the creatine taken up was measured as phosphocreatine."
-      }
+      "text": "No modelo ilustrativo, a variante Com creatina parte de uma reserva maior de PCr (90 u.a., contra 75 u.a. sem creatina); os dois valores são arbitrários, não medidas.",
+      "basis": "model.mjs: pcr0 = 75 (Sem creatina) e 90 (Com creatina), escolhidos só para mostrar a relação entre reserva de PCr, descanso e cobertura; não vêm de nenhuma medida citada."
     },
     {
       "id": "atp",
@@ -201,12 +195,11 @@
       "narration": [
         "supl",
         "supl-base",
-        "supl-pcr",
         "atp",
         "perf"
       ],
       "callout.0": [
-        "supl-pcr"
+        "pcr-modelo"
       ]
     },
     {
