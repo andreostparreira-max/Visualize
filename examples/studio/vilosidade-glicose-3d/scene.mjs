@@ -1,0 +1,539 @@
+import * as THREE from "three";
+import {
+  baseMount,
+  boxPlate,
+  createClayMaterial,
+  createStudioStage,
+  createSurfaceMaterial,
+  cutawayCylinder,
+  loftedShell,
+  pipe,
+  strutBatch,
+} from "../../../src/studio/engine-a.ts";
+import { LIMITS } from "./model.mjs";
+
+/**
+ * VERIFIED_ARCHITECTURE — vilosidade intestinal e enterócito em corte (Lição 4).
+ * Fonte: Guyton & Hall, Tratado de Fisiologia Médica, 14ª ed. pt-BR, cap. 66 (PDF convertido de EPUB,
+ * sem paginação impressa: páginas do PDF). Linhas do fact-sheet entre parênteses.
+ *   - Vilosidades projetam-se "cerca de 1 milímetro" da mucosa (G12, p. 3640).
+ *   - Borda em escova: "até 1.000 microvilosidades" por célula, cada uma com 1 µm de comprimento e 0,1 µm
+ *     de diâmetro (G13, p. 3640) → MV_LEN / MV_R guardam a razão 10:1 entre comprimento e diâmetro.
+ *   - SGLT1 na borda em escova (membrana apical) traz Na⁺ e glicose juntos (G3, G4, p. 3654); GLUT2 na
+ *     membrana basolateral faz difusão facilitada da glicose para o sangue (G5, p. 3654–3655); a Na⁺/K⁺-ATPase
+ *     basolateral mantém o Na⁺ de dentro baixo (G8, p. 3645–3646; G10, p. 3647).
+ *   - Bomba: 3 Na⁺ para fora e 2 K⁺ para dentro por ciclo (Guyton cap. 4, G21–G22, p. 287–288; Lehninger
+ *     Fig. 11-43, L6, p. 417). As partículas da bomba saem em grupos de 3 Na⁺ e 2 K⁺.
+ *   - Na⁺ por glicose no SGLT1: Guyton 1:1 (G3, G25), Lehninger 2:1 (L2, L6). Divergência (ruling R2): as
+ *     correntes de Na⁺ e de glicose no SGLT1 têm ritmos próprios e sorteados, sem pares nem contagem fixa.
+ *   - A bomba não move glicose: nenhuma partícula de glicose passa por ela (G6; Lehninger L1, L5).
+ * Exageros declarados (ilustrativos, não medidos): o enterócito aparece ampliado ao lado da vilosidade, fora
+ * de escala com ela (as duas escalas não cabem numa cena); transportadores muito maiores que proteínas reais;
+ * 36 microvilosidades no corte em vez de até 1.000 por célula; SGLT1 desenhado na membrana apical entre as
+ * microvilosidades; número, tamanho e velocidade das partículas; capilar sob a célula encostado nela.
+ * Ritmo no tempo: ilustrativo (model.mjs, LIMITS.courseSeconds e naRiseSeconds).
+ */
+
+// ---- Vilosidade (visão geral), em pé ao longo de +Y ----
+const VX = -2.45; // eixo da vilosidade
+const V_BASE = -1.95;
+const V_LEN = 3.5;
+const V_R = 0.62;
+
+// ---- Enterócito ampliado (corte), ao lado ----
+const CX0 = 0.2;
+const CX1 = 2.8;
+const CW = CX1 - CX0;
+const CY_TOP = 0.9; // membrana apical
+const CY_BOT = -1.0; // membrana basal
+const CD = 1.0; // profundidade (z de -0,5 a 0,5)
+const MEM = 0.08; // espessura das membranas (exagerada)
+const MV_LEN = 0.56;
+const MV_R = 0.028; // razão 10:1 (G13)
+const LANE_Z = 0.3; // plano dos transportadores, perto do corte
+const X_SGLT = 0.9;
+const X_GLUT = 0.9;
+const X_PUMP = 2.22;
+const CAP_Y = -1.75; // capilar sob a célula
+const CAP_R = 0.24;
+const LUMEN_Y0 = 1.62;
+const LUMEN_Y1 = 2.2;
+
+const CAMERA_PRESETS = {
+  geral: { position: [1.9, 2.0, 15.5], target: [0.1, -0.35, 0], zoom: 1.0 },
+  // celula: a célula fica à direita do centro, longe do cartão do desafio (armadilha 35).
+  celula: { position: [2.2, 1.75, 13.5], target: [0.55, -0.15, 0], zoom: 1.0 },
+  apical: { position: [2.3, 2.6, 7.2], target: [1.45, 1.05, 0], zoom: 1.0 },
+  basal: { position: [2.3, 0.9, 8.4], target: [1.55, -0.75, 0], zoom: 1.0 },
+};
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function retint(group, mat) {
+  group.traverse((o) => {
+    if (o instanceof THREE.Mesh) o.material = mat;
+  });
+  return group;
+}
+
+// Corte da vilosidade: arco de 270° aberto para a câmera (+Z), afinando até a ponta.
+function villusShell() {
+  const arc = (r) => {
+    const pts = [];
+    const n = 22;
+    for (let i = 0; i <= n; i++) {
+      const a = ((135 + (i / n) * 270) * Math.PI) / 180;
+      pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    return pts;
+  };
+  const shell = loftedShell({
+    stations: [
+      { x: 0, points: arc(V_R) },
+      { x: V_LEN * 0.45, points: arc(V_R * 0.97) },
+      { x: V_LEN * 0.8, points: arc(V_R * 0.86) },
+      { x: V_LEN * 0.93, points: arc(V_R * 0.6) },
+      { x: V_LEN, points: arc(V_R * 0.18) },
+    ],
+    closed: false,
+    wallThickness: 0.16,
+    capEnds: true,
+    subdivisions: 4,
+    tone: "clayLight",
+    tintHex: 0xead2c4,
+    roughness: 0.7,
+    edgeThresholdDeg: 60,
+  });
+  shell.rotation.z = Math.PI / 2; // +X → +Y
+  shell.position.set(VX, V_BASE, 0);
+  return shell;
+}
+
+// Grupo de partículas fixas (com deriva lenta) das quais só as primeiras `n` aparecem.
+function pool(parent, geo, mat, homes, rand) {
+  const inst = new THREE.InstancedMesh(geo, mat, homes.length);
+  inst.frustumCulled = false;
+  inst.castShadow = true;
+  parent.add(inst);
+  return { inst, homes, ph: homes.map(() => rand() * 6.28), shown: 0 };
+}
+
+// Partículas em trânsito por um caminho (polilinha), com nascimento e fim suaves.
+function stream(parent, geo, mat, max) {
+  const inst = new THREE.InstancedMesh(geo, mat, max);
+  inst.frustumCulled = false;
+  inst.castShadow = true;
+  parent.add(inst);
+  return { inst, slots: Array.from({ length: max }, () => ({ alive: false, t: 0, dur: 1, path: null, spin: 0 })) };
+}
+
+const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+const tmpM = new THREE.Matrix4();
+const tmpQ = new THREE.Quaternion();
+const tmpE = new THREE.Euler();
+const tmpS = new THREE.Vector3();
+const tmpP = new THREE.Vector3();
+
+function spawn(s, path, dur) {
+  const slot = s.slots.find((x) => !x.alive);
+  if (!slot) return;
+  slot.alive = true;
+  slot.t = 0;
+  slot.dur = dur;
+  slot.path = path.map((p) => new THREE.Vector3(...p));
+  slot.spin = Math.random() * 6.28;
+}
+
+function along(path, u, out) {
+  let total = 0;
+  for (let i = 1; i < path.length; i++) total += path[i].distanceTo(path[i - 1]);
+  let d = u * total;
+  for (let i = 1; i < path.length; i++) {
+    const seg = path[i].distanceTo(path[i - 1]);
+    if (d <= seg || i === path.length - 1) return out.copy(path[i - 1]).lerp(path[i], seg > 0 ? Math.min(1, d / seg) : 1);
+    d -= seg;
+  }
+  return out.copy(path[path.length - 1]);
+}
+
+function stepStream(s, dt, spinAxis) {
+  for (let i = 0; i < s.slots.length; i++) {
+    const sl = s.slots[i];
+    if (!sl.alive) {
+      s.inst.setMatrixAt(i, ZERO);
+      continue;
+    }
+    sl.t += dt;
+    if (sl.t >= sl.dur) {
+      sl.alive = false;
+      s.inst.setMatrixAt(i, ZERO);
+      continue;
+    }
+    const u = sl.t / sl.dur;
+    along(sl.path, u, tmpP);
+    const fade = Math.min(1, u / 0.08, (1 - u) / 0.14);
+    tmpS.setScalar(Math.max(0.001, fade));
+    sl.spin += dt * 0.8;
+    tmpQ.setFromEuler(tmpE.set(spinAxis ? Math.PI / 2 : 0, 0, spinAxis ? sl.spin : 0));
+    tmpM.compose(tmpP, tmpQ, tmpS);
+    s.inst.setMatrixAt(i, tmpM);
+  }
+  s.inst.instanceMatrix.needsUpdate = true;
+}
+
+function stepPool(p, n, elapsed, spin) {
+  for (let i = 0; i < p.homes.length; i++) {
+    if (i >= n) {
+      p.inst.setMatrixAt(i, ZERO);
+      continue;
+    }
+    const h = p.homes[i];
+    tmpP.set(h[0] + 0.04 * Math.sin(elapsed * 0.7 + p.ph[i]), h[1] + 0.04 * Math.cos(elapsed * 0.6 + p.ph[i] * 1.3), h[2]);
+    tmpQ.setFromEuler(tmpE.set(spin ? Math.PI / 2 : 0, 0, spin ? elapsed * 0.3 + p.ph[i] : 0));
+    tmpS.setScalar(1);
+    tmpM.compose(tmpP, tmpQ, tmpS);
+    p.inst.setMatrixAt(i, tmpM);
+  }
+  p.inst.instanceMatrix.needsUpdate = true;
+}
+
+export function mount(canvas, ctx = {}) {
+  const stage = createStudioStage(canvas, {
+    theme: ctx.theme === "dark" ? "dark" : "light",
+    frustumSize: 6.4,
+    cameraMode: "telephoto",
+    fov: 26,
+    gtao: true,
+    gtaoIntensity: 0.5,
+    gtaoRadius: 0.22,
+    cameraPresets: CAMERA_PRESETS,
+    initialCamera: "geral",
+    pixelRatioCap: 2,
+  });
+  stage.root.add(baseMount({ y: -2.25, radius: 4.2 }));
+  const rand = mulberry32(20261220);
+
+  // 1. VILOSIDADE — corte da vilosidade sobre a mucosa + marca do enterócito ampliado e linhas de zoom.
+  const villus = new THREE.Group();
+  villus.name = "part_vilosidade";
+  villus.add(villusShell());
+  const mucosa = boxPlate({ w: 2.3, h: 0.22, d: 1.7, tone: "clayLight", tintHex: 0xe2c6b6, bevel: 0.04 });
+  mucosa.position.set(VX, V_BASE - 0.11, 0);
+  villus.add(mucosa);
+  const mark = boxPlate({ w: 0.08, h: 0.26, d: 0.2, tone: "clayDark", bevel: 0.02 });
+  const MARK = [VX + V_R * 0.92, 0.35, 0.22];
+  mark.position.set(...MARK);
+  villus.add(mark);
+  villus.add(
+    strutBatch({
+      segments: [
+        { from: [MARK[0] + 0.04, MARK[1] + 0.13, MARK[2]], to: [CX0 - 0.05, CY_TOP + MV_LEN, 0.5] },
+        { from: [MARK[0] + 0.04, MARK[1] - 0.13, MARK[2]], to: [CX0 - 0.05, CY_BOT - MEM, 0.5] },
+      ],
+      r: 0.008,
+      tone: "clayDark",
+    }),
+  );
+  stage.registerPart("vilosidade", villus, { anchor: [VX - V_R * 0.7, 0.9, 0.4], accent: "gold" });
+
+  // 2. CAPILAR — alça no centro da vilosidade + vaso sob o enterócito ampliado (aberto para a câmera).
+  const capMat = createSurfaceMaterial("clayLight", { tintHex: 0xc65a52, roughness: 0.55 });
+  const cap = new THREE.Group();
+  cap.name = "part_capilar";
+  cap.add(
+    retint(
+      pipe({
+        points: [
+          [VX - 0.2, V_BASE, -0.05],
+          [VX - 0.2, 0.9, -0.05],
+          [VX, 1.2, -0.05],
+          [VX + 0.2, 0.9, -0.05],
+          [VX + 0.2, V_BASE, -0.05],
+        ],
+        r: 0.075,
+        flanges: false,
+      }),
+      capMat,
+    ),
+  );
+  const vessel = retint(
+    cutawayCylinder({ x0: CX0 - 0.45, length: CW + 0.9, rOuter: CAP_R, rInner: CAP_R - 0.05, openDeg: 100, startDeg: 50, segments: 48 }),
+    capMat,
+  );
+  vessel.position.set(0, CAP_Y, 0);
+  cap.add(vessel);
+  stage.registerPart("capilar", cap, { anchor: [VX, 1.2, 0.05], accent: "ember" });
+
+  // 3. MEMBRANAS — apical (topo) e basolateral (base, laterais e fundo do corte).
+  const apical = new THREE.Group();
+  apical.name = "part_membrana_apical";
+  const apPlate = boxPlate({ w: CW, h: MEM, d: CD, tone: "clayMid", bevel: 0.02 });
+  apPlate.position.set((CX0 + CX1) / 2, CY_TOP, 0);
+  apical.add(apPlate);
+  stage.registerPart("membrana_apical", apical, { anchor: [CX1 - 0.25, CY_TOP + MEM / 2, CD / 2], accent: "gold" });
+
+  const basal = new THREE.Group();
+  basal.name = "part_membrana_basal";
+  const bot = boxPlate({ w: CW, h: MEM, d: CD, tone: "clayMid", bevel: 0.02 });
+  bot.position.set((CX0 + CX1) / 2, CY_BOT, 0);
+  const H = CY_TOP - CY_BOT;
+  const left = boxPlate({ w: MEM, h: H, d: CD, tone: "clayMid", bevel: 0.02 });
+  left.position.set(CX0, (CY_TOP + CY_BOT) / 2, 0);
+  const right = boxPlate({ w: MEM, h: H, d: CD, tone: "clayMid", bevel: 0.02 });
+  right.position.set(CX1, (CY_TOP + CY_BOT) / 2, 0);
+  // Fundo do corte com cor travada: o foco na membrana basolateral não pinta a célula inteira.
+  const back = boxPlate({ w: CW, h: H, d: 0.04, tone: "clayLight", lockColor: true, bevel: 0.01 });
+  back.position.set((CX0 + CX1) / 2, (CY_TOP + CY_BOT) / 2, -CD / 2);
+  basal.add(bot, left, right, back);
+  stage.registerPart("membrana_basal", basal, { anchor: [CX1 + MEM / 2, CY_BOT + 0.45, CD / 2], accent: "gold" });
+
+  // 4. MICROVILOSIDADES — borda em escova (bem menos que as até 1.000 por célula), razão 10:1.
+  const mvPart = new THREE.Group();
+  mvPart.name = "part_microvilosidades";
+  const mvGeo = new THREE.CapsuleGeometry(MV_R, MV_LEN - 2 * MV_R, 4, 10);
+  const mvHomes = [];
+  for (let iz = 0; iz < 3; iz++) {
+    for (let ix = 0; ix < 13; ix++) {
+      const x = CX0 + 0.14 + ix * ((CW - 0.28) / 12);
+      const z = -0.32 + iz * 0.31;
+      if (z > 0.1 && Math.abs(x - X_SGLT) < 0.3) continue; // vão do SGLT1
+      mvHomes.push([x, CY_TOP + MEM / 2 + MV_LEN / 2, z]);
+    }
+  }
+  const mvInst = new THREE.InstancedMesh(mvGeo, createClayMaterial("clayMid", { roughness: 0.6 }), mvHomes.length);
+  mvHomes.forEach((h, i) => {
+    tmpM.makeTranslation(h[0], h[1], h[2]);
+    mvInst.setMatrixAt(i, tmpM);
+  });
+  mvInst.castShadow = true;
+  mvInst.receiveShadow = true;
+  mvPart.add(mvInst);
+  stage.registerPart("microvilosidades", mvPart, { anchor: [CX0 + 0.14 + 10 * ((CW - 0.28) / 12), CY_TOP + MEM / 2 + MV_LEN, 0.3], accent: "teal" });
+
+  // 5. TRANSPORTADORES — formas simples, ampliadas.
+  const sglt = new THREE.Group();
+  sglt.name = "part_sglt1";
+  const sgBody = boxPlate({ w: 0.42, h: 0.34, d: 0.3, tone: "clayLight", tintHex: 0x8fb0ef, bevel: 0.07 });
+  sgBody.position.set(X_SGLT, CY_TOP, LANE_Z);
+  sglt.add(sgBody);
+  stage.registerPart("sglt1", sglt, { anchor: [X_SGLT + 0.18, CY_TOP + 0.17, LANE_Z + 0.15], accent: "cobalt" });
+
+  const glut = new THREE.Group();
+  glut.name = "part_glut2";
+  const gl = retint(
+    cutawayCylinder({ x0: -0.17, length: 0.34, rOuter: 0.17, rInner: 0.08, openDeg: 0, segments: 32 }),
+    createSurfaceMaterial("clayLight", { tintHex: 0x7cc8bd, roughness: 0.6 }),
+  );
+  gl.rotation.z = Math.PI / 2; // eixo do poro na vertical
+  gl.position.set(X_GLUT, CY_BOT, LANE_Z);
+  glut.add(gl);
+  stage.registerPart("glut2", glut, { anchor: [X_GLUT - 0.17, CY_BOT - 0.05, LANE_Z + 0.1], accent: "teal" });
+
+  const pump = new THREE.Group();
+  pump.name = "part_bomba";
+  const pumpMat = createSurfaceMaterial("clayLight", { tintHex: 0xeaa27a, roughness: 0.6 });
+  const pumpBody = retint(boxPlate({ w: 0.56, h: 0.4, d: 0.34, bevel: 0.08 }), pumpMat);
+  pumpBody.position.set(X_PUMP, CY_BOT, LANE_Z);
+  const gate = retint(boxPlate({ w: 0.42, h: 0.1, d: 0.26, bevel: 0.04 }), pumpMat);
+  const gatePivot = new THREE.Group();
+  gatePivot.position.set(X_PUMP, CY_BOT + 0.25, LANE_Z);
+  gatePivot.add(gate);
+  pump.add(pumpBody, gatePivot);
+  stage.registerPart("bomba", pump, { anchor: [X_PUMP + 0.24, CY_BOT - 0.12, LANE_Z + 0.17], accent: "orange" });
+
+  // 6. PARTÍCULAS — cores fixas (lockColor) para serem reconhecidas em qualquer passo.
+  const naMat = createSurfaceMaterial("clayLight", { tintHex: 0x2f6fe0, roughness: 0.35, lockColor: true });
+  const kMat = createSurfaceMaterial("clayLight", { tintHex: 0x9b5de5, roughness: 0.35, lockColor: true });
+  const glcMat = createSurfaceMaterial("clayLight", { tintHex: 0xe2a12a, roughness: 0.4, lockColor: true });
+  const naGeo = new THREE.SphereGeometry(0.045, 14, 10);
+  const kGeo = new THREE.SphereGeometry(0.058, 14, 10);
+  const glcGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.04, 6); // anel hexagonal da glicose
+
+  const inLumen = () => [CX0 + 0.15 + rand() * (CW - 0.3), LUMEN_Y0 + rand() * (LUMEN_Y1 - LUMEN_Y0), -0.3 + rand() * 0.75];
+  const inCell = (x0, x1) => [x0 + rand() * (x1 - x0), CY_BOT + 0.25 + rand() * (H - 0.5), -0.3 + rand() * 0.7];
+
+  const naPart = new THREE.Group();
+  naPart.name = "part_na";
+  const naLumen = pool(naPart, naGeo, naMat, Array.from({ length: 16 }, inLumen), rand);
+  const naCell = pool(naPart, naGeo, naMat, Array.from({ length: 16 }, () => inCell(CX0 + 0.2, CX1 - 0.2)), rand);
+  const naSglt = stream(naPart, naGeo, naMat, 12);
+  const naPump = stream(naPart, naGeo, naMat, 12);
+  stage.registerPart("na", naPart, { anchor: [1.95, -0.15, 0.3], accent: "cobalt" });
+
+  const kPart = new THREE.Group();
+  kPart.name = "part_k";
+  const kPump = stream(kPart, kGeo, kMat, 8);
+  stage.registerPart("k", kPart, { anchor: [X_PUMP + 0.12, CY_BOT - 0.42, LANE_Z + 0.15], accent: "ember" });
+
+  const glcPart = new THREE.Group();
+  glcPart.name = "part_glicose";
+  const glcLumen = pool(glcPart, glcGeo, glcMat, Array.from({ length: 18 }, inLumen), rand);
+  // Glicose na célula só na metade esquerda, longe da bomba.
+  const glcCell = pool(glcPart, glcGeo, glcMat, Array.from({ length: 8 }, () => inCell(CX0 + 0.25, 1.55)), rand);
+  const glcSglt = stream(glcPart, glcGeo, glcMat, 10);
+  const glcGlut = stream(glcPart, glcGeo, glcMat, 20);
+  stage.registerPart("glicose", glcPart, { anchor: [1.75, LUMEN_Y1 - 0.05, 0.3], accent: "gold" });
+
+  // Caminhos (o da glicose nunca passa pela bomba, em X_PUMP).
+  const NA_IN = [
+    [X_SGLT - 0.09, LUMEN_Y0 + 0.25, LANE_Z],
+    [X_SGLT - 0.09, CY_TOP + 0.2, LANE_Z],
+    [X_SGLT - 0.09, CY_TOP - 0.25, LANE_Z],
+    [X_SGLT + 0.45, CY_TOP - 0.65, LANE_Z - 0.1],
+  ];
+  const GLC_IN = [
+    [X_SGLT + 0.09, LUMEN_Y0 + 0.25, LANE_Z],
+    [X_SGLT + 0.09, CY_TOP + 0.2, LANE_Z],
+    [X_SGLT + 0.09, CY_TOP - 0.25, LANE_Z],
+    [X_SGLT - 0.1, CY_TOP - 0.7, LANE_Z - 0.1],
+  ];
+  const GLC_OUT = [
+    [X_GLUT + 0.05, CY_BOT + 0.45, LANE_Z - 0.05],
+    [X_GLUT, CY_BOT + 0.2, LANE_Z],
+    [X_GLUT, CY_BOT - 0.25, LANE_Z],
+    [X_GLUT - 0.05, CAP_Y + 0.05, 0.05],
+    [CX0 - 0.35, CAP_Y, 0.05], // o sangue corre para a esquerda, para longe da bomba
+  ];
+  const NA_OUT = [
+    [X_PUMP - 0.12, CY_BOT + 0.6, LANE_Z],
+    [X_PUMP - 0.12, CY_BOT + 0.15, LANE_Z],
+    [X_PUMP - 0.12, CY_BOT - 0.25, LANE_Z],
+    [X_PUMP - 0.3, CY_BOT - 0.5, LANE_Z + 0.2],
+  ];
+  const K_IN = [
+    [X_PUMP + 0.32, CY_BOT - 0.5, LANE_Z + 0.2],
+    [X_PUMP + 0.13, CY_BOT - 0.25, LANE_Z],
+    [X_PUMP + 0.13, CY_BOT + 0.15, LANE_Z],
+    [X_PUMP + 0.25, CY_BOT + 0.65, LANE_Z - 0.1],
+  ];
+
+  // ---- estado animado ----
+  let elapsed = 0;
+  let naAcc = 0;
+  let glcAcc = 0;
+  let outAcc = 0;
+  let pumpPhase = 0;
+  let gateTilt = 0;
+  let naNext = 0.4 + rand() * 0.5;
+  let glcNext = 0.6 + rand() * 0.7;
+  const queue = []; // partículas da bomba com pequeno atraso dentro do ciclo
+  const ease = (cur, target, k, dt) => cur + (target - cur) * (1 - Math.exp(-k * dt));
+  const shown = { naCell: 6, glcLumen: 18, glcCell: 0 };
+
+  return {
+    engineKind: "A",
+    getRegisteredIds() {
+      return stage.getRegisteredIds();
+    },
+    getCameraPresets() {
+      return stage.getCameraPresets();
+    },
+    setFocus(ids, accents) {
+      stage.setFocus(ids ?? null, accents || undefined);
+    },
+    setReveal(ids) {
+      stage.setReveal(ids ?? null);
+    },
+    setCamera(preset, zoom) {
+      stage.goToCamera(preset || "geral", zoom);
+    },
+    resetCamera() {
+      stage.resetCamera();
+    },
+    setTheme(theme) {
+      stage.setTheme(theme === "dark" ? "dark" : "light");
+    },
+    resize() {
+      stage.resize();
+    },
+    getCalloutPos(targetId) {
+      return stage.projectAnchor(targetId);
+    },
+    update(dt, sim = {}, params = {}, step = null) {
+      const safeDt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.1)) : 0.016;
+      elapsed += safeDt;
+      const num = (v, d) => (Number.isFinite(v) ? v : d);
+      const gradient = Math.max(0, Math.min(1, num(sim.gradient, 1)));
+      const lumenPct = Math.max(0, num(sim.lumenPct, 100));
+      const cellPct = Math.max(0, num(sim.cellPct, 0));
+      const naIn = num(sim.naInMEq, LIMITS.naInPumpMEq);
+      const pumpOn = sim.pumpOn !== false;
+      // Passo "GLUT2" (índice 4): o curso recomeça vazio a cada passo, e a foto cai ~1,4 s depois da entrada, com a
+      // célula ainda quase sem glicose. Enquanto a glicose entra, o passo mostra a célula no patamar que o modelo
+      // alcança em poucos segundos (taxa de entrada / taxa do GLUT2 = (100/12)/0,5 ≈ 16,7%). Só o desenho; o modelo
+      // e a telemetria seguem iguais (deslocamento de fase da armadilha 24).
+      const cellShown = step?.step === 4 && sim.state === "absorvendo" ? Math.max(cellPct, 16.7) : cellPct;
+
+      // Densidades: lúmen de glicose segue lumenPct; Na⁺ de dentro segue naInMEq (16 = Na⁺ do quimo);
+      // glicose na célula segue cellPct (ilustrativo: ~0,45 partícula por ponto percentual).
+      // Voltar a um valor maior (troca de passo/cenário, que recomeça o curso) salta; o resto desliza.
+      const jump = (key, target) => {
+        shown[key] = target > shown[key] + 0.5 ? target : ease(shown[key], target, 5, safeDt);
+        return Math.round(shown[key]);
+      };
+      stepPool(naLumen, 16, elapsed, false);
+      stepPool(naCell, jump("naCell", (16 * naIn) / LIMITS.naOutMEq), elapsed, false);
+      stepPool(glcLumen, lumenPct <= 0 ? 0 : Math.max(1, Math.round((18 * lumenPct) / 100)), elapsed, true);
+      stepPool(glcCell, jump("glcCell", Math.min(8, cellShown * 0.45)), elapsed, true);
+
+      // SGLT1: Na⁺ e glicose em correntes independentes, cada uma com seu ritmo sorteado (sem pares: R2).
+      // Os dois ritmos seguem o gradiente e param com o lúmen vazio (o SGLT1 só leva Na⁺ com glicose, G3).
+      const entry = lumenPct > 0.01 ? gradient : 0;
+      naAcc += safeDt * entry;
+      glcAcc += safeDt * entry;
+      if (naAcc >= naNext) {
+        naAcc = 0;
+        naNext = 0.28 + rand() * 0.42;
+        spawn(naSglt, NA_IN, 1.5);
+      }
+      if (glcAcc >= glcNext) {
+        glcAcc = 0;
+        glcNext = 0.4 + rand() * 0.6;
+        spawn(glcSglt, GLC_IN, 1.7);
+      }
+
+      // GLUT2: a glicose da célula sai para o sangue com ou sem bomba, no ritmo de cellPct (como no modelo).
+      outAcc += safeDt * cellShown * 0.36;
+      if (outAcc >= 1) {
+        outAcc -= 1;
+        spawn(glcGlut, GLC_OUT, 1.2);
+      }
+
+      // Bomba: enquanto funciona, um ciclo a cada 1,2 s: 3 Na⁺ saem e 2 K⁺ entram.
+      if (pumpOn) {
+        pumpPhase += safeDt / 1.2;
+        if (pumpPhase >= 1) {
+          pumpPhase -= 1;
+          for (let i = 0; i < 3; i++) queue.push({ at: elapsed + i * 0.12, s: naPump, path: NA_OUT });
+          for (let i = 0; i < 2; i++) queue.push({ at: elapsed + 0.05 + i * 0.14, s: kPump, path: K_IN });
+        }
+      }
+      for (let i = queue.length - 1; i >= 0; i--) {
+        if (queue[i].at <= elapsed) {
+          spawn(queue[i].s, queue[i].path, 1.3);
+          queue.splice(i, 1);
+        }
+      }
+      gateTilt = ease(gateTilt, pumpOn ? Math.sin(pumpPhase * Math.PI * 2) * 0.22 : 0, 8, safeDt);
+      gatePivot.rotation.z = gateTilt;
+
+      stepStream(naSglt, safeDt, false);
+      stepStream(glcSglt, safeDt, true);
+      stepStream(glcGlut, safeDt, true);
+      stepStream(naPump, safeDt, false);
+      stepStream(kPump, safeDt, false);
+
+      stage.render(safeDt);
+    },
+  };
+}
+
+globalThis.STUDIO_SCENE = { mount };

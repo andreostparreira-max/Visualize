@@ -1,0 +1,114 @@
+// Texto e interface compartilhados pelas lições irmãs vilosidade-glicose-3d (Engine A) e vilosidade-glicose-2d (Engine C).
+// Cada build junta isto ao que é do seu motor (foco, câmera, alvos das chamadas, revelação).
+// Fontes de cada frase: fact-sheet da lição 4 (Guyton caps. 4 e 66 pela página do PDF; Lehninger cap. 11).
+// Na⁺ por glicose no SGLT1: os livros divergem (ruling R2); nenhum texto diz o número.
+
+export const TITLE = "Vilosidade: a bomba de Na⁺/K⁺ e a glicose";
+export const ABOUT = "Vilosidade e enterócito ampliado em corte · ritmo ilustrativo";
+
+export const VARIANTS_UI = [
+  { name: "bomba-ativa", label: "Bomba ativa", defaults: { pumpLevel: 3 } },
+  { name: "bomba-parada", label: "Bomba parada", defaults: { pumpLevel: 0 } },
+];
+
+// 4 níveis igualmente espaçados (armadilha 18), lidos como "Bomba funciona 0/3 … 3/3 do curso" (armadilha 27):
+// 0/3 = parada desde o início, 1/3, 2/3, 3/3 = funciona o curso todo (nunca para). O curso é o tempo que o lúmen
+// leva para esvaziar com a bomba funcionando.
+export const CONTROLS = [
+  { id: "pumpLevel", label: "Bomba funciona", min: 0, max: 3, step: 1, unit: "/3 do curso" },
+];
+
+// Rótulos sem "Na⁺": a CSS do player põe o rótulo da telemetria em caixa alta (viraria "NA⁺").
+export const TELEMETRY = [
+  {
+    id: "naInMEq",
+    label: "Sódio na célula",
+    formatSrc: "(s) => `${Math.round(s.naInMEq)} mEq/L neste modelo`",
+  },
+  { id: "lumenPct", label: "No lúmen", formatSrc: "(s) => `${Math.round(s.lumenPct)}% da glicose`" },
+  { id: "bloodPct", label: "Já no sangue", formatSrc: "(s) => `${Math.round(s.bloodPct)}% da glicose`" },
+  { id: "pumpOn", label: "Bomba", formatSrc: "(s) => (s.pumpOn ? 'funcionando' : 'parada')" },
+  {
+    id: "state",
+    label: "Estado",
+    formatSrc:
+      "(s) => s.state === 'absorvendo' ? 'glicose entrando' : s.state === 'lumen-vazio' ? 'lúmen vazio' : s.gradient < 0.05 ? 'sem gradiente, sem entrada' : 'gradiente se desfazendo'",
+  },
+];
+
+// Desafio: a bomba para depois de alguma glicose entrar e antes de o lúmen esvaziar → pumpLevel 1 ou 2.
+// finalState e finalBloodPct não dependem de t (armadilha 25): finalState 'parada' = o lúmen não esvazia
+// (níveis 0–2); finalBloodPct > 0 = alguma glicose entrou (toda a que entra chega ao sangue).
+export const CHALLENGE = {
+  prompt:
+    "Em Ajustar, escolha por quanto do curso a bomba funciona para que ela pare depois de alguma glicose entrar na célula e antes de o lúmen esvaziar.",
+  checkSrc: "(sim) => sim.finalState === 'parada' && sim.finalBloodPct > 0",
+  successText:
+    "Verificado: neste modelo, com a bomba funcionando 1/3 ou 2/3 do curso, ela para depois de alguma glicose entrar na célula e antes de o lúmen esvaziar.",
+};
+
+// Linhas de `limits` do evidence.json (Task 5) e do "Sobre" das duas lições.
+export const LIMITS_TEXT = [
+  "Ritmo ilustrativo: o curso inteiro dura 12 s, e o sódio de dentro sobe com constante de tempo de 2 s depois que a bomba para; não são medidas.",
+  "Os valores de sódio (cerca de 50 mEq/L na célula e cerca de 142 mEq/L no quimo) vêm do Guyton; o modelo usa esses números como exatos.",
+  "No nível 0 a bomba já está parada no começo, com o sódio de dentro igual ao do quimo: o gradiente já está desfeito e nenhuma glicose entra.",
+  "A bomba parando no meio do curso é extrapolação do modelo a partir de «sem transporte de sódio, praticamente nenhuma glicose é absorvida»; o modelo não diz por que a bomba para.",
+  "Depois que a bomba para, a glicose que já está na célula continua saindo pelo GLUT2, que não usa o sódio.",
+  "O Guyton e o Lehninger divergem sobre quantos íons sódio o SGLT1 leva por glicose; as partículas do desenho não mostram essa proporção.",
+  "Proporções exageradas no 3D: o enterócito aparece ampliado ao lado da vilosidade, fora de escala; os transportadores são muito maiores que proteínas reais; há bem menos microvilosidades que as até 1.000 por célula; número, tamanho e velocidade das partículas são ilustrativos.",
+  "O modelo ignora frutose e GLUT5, galactose, aminoácidos, água e cloreto, o potencial de membrana, as junções entre as células e a regulação hormonal.",
+  "Não representa o tempo real de absorção nem quanto de glicose se absorve numa refeição.",
+  "Trocar o cenário ou o controle recalcula o curso desde o início do passo.",
+  "Material educativo sobre o mecanismo; não é recomendação de dieta, de dose ou de conduta.",
+];
+
+// callouts: rótulos na ordem de prioridade; cada build escolhe os alvos (o Engine C usa só 1).
+export const STEPS_TEXT = [
+  {
+    tab: "Visão geral",
+    title: "A vilosidade e o capilar no centro",
+    narration:
+      "As vilosidades projetam-se cerca de 1 milímetro da superfície da mucosa do intestino delgado e aumentam a área de absorção em mais de 10 vezes. Cada vilosidade é coberta de enterócitos e tem um capilar sanguíneo no centro. Ao lado, um enterócito aparece ampliado e em corte, fora de escala: a glicose vai do lúmen, em cima, até o sangue, embaixo.",
+    callouts: ["Vilosidade, cerca de 1 mm", "Capilar no centro"],
+  },
+  {
+    tab: "Borda em escova",
+    title: "As microvilosidades multiplicam a área",
+    narration:
+      "A membrana apical do enterócito, voltada para o lúmen, forma a borda em escova: até 1.000 microvilosidades por célula, cada uma com 1 micrômetro de comprimento e 0,1 micrômetro de diâmetro. Essa borda aumenta a área exposta ao conteúdo intestinal em pelo menos mais 20 vezes. O desenho mostra bem menos microvilosidades.",
+    callouts: ["Microvilosidades: 1 µm × 0,1 µm", "Membrana apical"],
+  },
+  {
+    tab: "A bomba",
+    title: "A bomba de Na⁺/K⁺ mantém o Na⁺ baixo dentro da célula",
+    narration:
+      "Na membrana basolateral, a bomba de sódio e potássio, a Na⁺/K⁺-ATPase, gasta ATP para tirar sódio da célula e pôr potássio: três íons sódio para fora e dois íons potássio para dentro. Com isso, o sódio dentro do enterócito fica baixo, cerca de 50 mEq/L, enquanto no quimo fica em cerca de 142 mEq/L. A bomba não move glicose: ela cria o gradiente de sódio.",
+    variant: "bomba-ativa",
+    callouts: ["Bomba: 3 Na⁺ saem, 2 K⁺ entram", "Na⁺ baixo dentro da célula"],
+  },
+  {
+    tab: "SGLT1",
+    title: "Na⁺ e glicose entram juntos pelo SGLT1",
+    narration:
+      "Na borda em escova, o sódio se liga ao SGLT1, que só o leva para dentro quando também se liga à glicose; os dois entram juntos, a favor do gradiente de sódio. É um transporte ativo secundário: a energia vem do gradiente de sódio criado pela bomba. O Guyton e o Lehninger divergem sobre quantos íons sódio entram com cada glicose; veja Evidências.",
+    variant: "bomba-ativa",
+    callouts: ["SGLT1: Na⁺ e glicose juntos", "Glicose no lúmen"],
+  },
+  {
+    tab: "GLUT2",
+    title: "A glicose sai para o sangue pelo GLUT2",
+    narration:
+      "Na membrana basolateral, outra proteína de transporte, o GLUT2, facilita a difusão da glicose para fora da célula, para o espaço paracelular e, então, para o sangue. O GLUT2 é um uniportador passivo de glicose: não leva sódio e não gasta ATP. A glicose sai por ele, e não pela bomba.",
+    variant: "bomba-ativa",
+    callouts: ["GLUT2", "Membrana basolateral"],
+  },
+  {
+    tab: "Quando a bomba para",
+    title: "Sem a bomba, o gradiente se desfaz e a glicose não entra",
+    narration:
+      "Segundo o Guyton, sem transporte de sódio praticamente nenhuma glicose pode ser absorvida. Neste modelo, quando a bomba para, o sódio de dentro sobe em direção aos cerca de 142 mEq/L do quimo, o gradiente se desfaz e a entrada de glicose cai até zero, mesmo com glicose no lúmen. A glicose que já estava na célula continua saindo pelo GLUT2. O ritmo no tempo é ilustrativo.",
+    variant: "bomba-parada",
+    callouts: ["Sem a bomba, o Na⁺ dentro sobe", "Sem gradiente, a glicose não entra"],
+    tryOut: CHALLENGE,
+  },
+];
