@@ -102,11 +102,11 @@ export const STEPS_TEXT = [
   },
   {
     tab: "Quando a bomba para",
-    title: "Sem a bomba, o gradiente se desfaz e a glicose não entra",
+    title: "Sem a bomba, o gradiente se desfaz e quase nenhuma glicose entra",
     narration:
-      "Segundo o Guyton, sem transporte de sódio praticamente nenhuma glicose pode ser absorvida. Neste modelo, quando a bomba para, o sódio de dentro sobe em direção aos cerca de 142 mEq/L do quimo, o gradiente se desfaz e a entrada de glicose cai até zero, mesmo com glicose no lúmen. A glicose que já estava na célula continua saindo pelo GLUT2. O ritmo no tempo é ilustrativo.",
+      "Segundo o Guyton, sem transporte de sódio praticamente nenhuma glicose pode ser absorvida. Neste modelo, quando a bomba para, o sódio de dentro sobe em direção aos cerca de 142 mEq/L do quimo, o gradiente se desfaz e a entrada de glicose cai a quase zero, mesmo com glicose no lúmen. A glicose que já estava na célula continua saindo pelo GLUT2. O ritmo no tempo é ilustrativo.",
     variant: "bomba-parada",
-    callouts: ["Sem a bomba, o Na⁺ dentro sobe", "Sem gradiente, a glicose não entra"],
+    callouts: ["Sem a bomba, o Na⁺ dentro sobe", "Sem gradiente, a glicose mal entra"],
     tryOut: CHALLENGE,
   },
 ];

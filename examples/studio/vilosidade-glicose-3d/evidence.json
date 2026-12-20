@@ -62,11 +62,11 @@
     "O modelo ignora frutose e GLUT5, galactose em detalhe, aminoácidos, água e cloreto, as junções entre as células e a regulação hormonal; ignora também o potencial de membrana, que no Lehninger é a segunda fonte de energia do simporte, ao lado da diferença de concentração de Na⁺.",
     "Não representa o tempo real de absorção, quanto de glicose se absorve numa refeição nem a variação entre pessoas.",
     "Trocar o cenário ou o controle recalcula o curso desde o início do passo.",
-    "Proporções exageradas no 3D: o enterócito aparece ampliado ao lado da vilosidade, fora de escala com ela; os transportadores são muito maiores que proteínas reais; há 36 microvilosidades no corte, em vez de até 1.000 por célula; o SGLT1 aparece na membrana apical, entre as microvilosidades; a espessura das membranas é exagerada; o número, o tamanho e a velocidade das partículas são ilustrativos.",
+    "Proporções exageradas no 3D: o enterócito aparece ampliado ao lado da vilosidade, fora de escala com ela; a vilosidade aparece lisa, sem as células epiteliais desenhadas; os transportadores são muito maiores que proteínas reais; há 36 microvilosidades no corte, em vez de até 1.000 por célula; o SGLT1 aparece na membrana apical, entre as microvilosidades; a espessura das membranas é exagerada; o número, o tamanho e a velocidade das partículas são ilustrativos.",
     "No 3D, o número de partículas de Na⁺ dentro da célula acompanha o valor de sódio do modelo, e cada glicose que passa pelo SGLT1 leva 1 ou 2 Na⁺ sorteados, sem proporção fixa.",
     "No 3D, os capilares fazem uma alça em volta do lácteo central e um vaso aparece sob a célula, encostado nela; o texto do Guyton não localiza os capilares, e essas posições são do desenho.",
     "No passo GLUT2 do 3D, enquanto a glicose entra, o desenho mostra a célula já no patamar de glicose que o modelo alcança em poucos segundos (cerca de 3,3% da glicose inicial); a telemetria segue o valor do instante.",
-    "No celular (360×640), no passo «Quando a bomba para», o cartão do desafio e a legenda cobrem parte da cena.",
+    "No celular (360×640), no passo «Quando a bomba para», o cartão do desafio e a legenda cobrem quase toda a cena.",
     "Material educativo sobre o mecanismo; não é recomendação de suplementação, dose ou conduta."
   ],
   "claims": [
@@ -173,8 +173,8 @@
         2,
         3
       ],
-      "text": "No epitélio intestinal, os cotransportadores de sódio da borda em escova, entre eles o SGLT1, fornecem uma absorção ativa secundária de glicose e aminoácidos, alimentados pela bomba ativa de sódio-potássio, a Na⁺/K⁺ ATPase da membrana basolateral.",
-      "basis": "Guyton, cap. 66, PDF p. 3647. «Eles», no trecho, são os transportadores da borda em escova listados na frase anterior: o SGLT1, os cotransportadores de aminoácidos de sódio e o trocador Na⁺/H⁺. Apoia «Na membrana basolateral, a bomba de sódio e potássio, a Na⁺/K⁺-ATPase» (passo 2) e «a energia vem do gradiente de sódio criado pela bomba» (passo 3).",
+      "text": "No epitélio intestinal, os transportadores de sódio da borda em escova também fornecem uma absorção ativa secundária de glicose e aminoácidos, alimentados pela bomba ativa de sódio-potássio Na⁺/K⁺ ATPase na membrana basolateral.",
+      "basis": "Guyton, cap. 66, PDF p. 3647. «Eles», no trecho, são os transportadores da borda em escova listados duas frases antes (o SGLT1, os cotransportadores de aminoácidos de sódio e o trocador Na⁺/H⁺); o trecho citado não nomeia o SGLT1, e o claim também não. Apoia «Na membrana basolateral, a bomba de sódio e potássio, a Na⁺/K⁺-ATPase» (passo 2) e «a energia vem do gradiente de sódio criado pela bomba» (passo 3).",
       "sources": [
         "guyton-cap66-sodio-gradiente"
       ],
@@ -203,8 +203,8 @@
       "steps": [
         2
       ],
-      "text": "Na bomba de sódio-potássio, quando dois íons potássio se ligam no exterior da proteína transportadora e três íons sódio se ligam no interior, a função ATPase da proteína é ativada e cliva uma molécula de ATP em difosfato de adenosina (ADP), liberando energia de uma ligação fosfato de alta energia.",
-      "basis": "Guyton, cap. 4, PDF p. 287, texto sem ressalva sob a Fig. 4.12, cuja legenda diz «Mecanismo postulado da bomba de sódio-potássio». A frase seguinte do Guyton (cap. 4, PDF p. 287) diz que «acredita-se» que a energia liberada pela clivagem do ATP mude a conformação da proteína, «expulsando três íons sódio para fora e dois íons potássio para dentro»; por causa dessa ressalva, a direção e a contagem por ATP ficam apoiadas no Lehninger (claim bomba-lehninger), sem ressalva. Apoia que a bomba gasta ATP.",
+      "text": "Na bomba de sódio-potássio, a ativação da função ATPase leva à clivagem de uma molécula de ATP em difosfato de adenosina (ADP), liberando energia de uma ligação fosfato de alta energia.",
+      "basis": "Guyton, cap. 4, PDF p. 287, texto sem ressalva logo depois da legenda da Fig. 4.12 («Mecanismo postulado da bomba de sódio-potássio»); o trecho começa na frase sobre a ligação de dois íons potássio e três íons sódio, que ativa a função ATPase, e o claim usa só a frase seguinte, a da clivagem do ATP. A frase seguinte do Guyton (cap. 4, PDF p. 287) diz que «acredita-se» que a energia liberada pela clivagem do ATP mude a conformação da proteína, «expulsando três íons sódio para fora e dois íons potássio para dentro»; por causa dessa ressalva, a direção e a contagem por ATP ficam apoiadas no Lehninger (claim bomba-lehninger), sem ressalva. Apoia que a bomba gasta ATP.",
       "sources": [
         "guyton-cap4-bomba-na-k"
       ],
@@ -272,7 +272,7 @@
         2,
         3
       ],
-      "text": "Segundo o Guyton, é o transporte ativo inicial de sódio através das membranas basolaterais das células epiteliais intestinais que fornece a força para mover a glicose também através das membranas; no Lehninger, a Na⁺K⁺-ATPase continua a bombear Na⁺ para fora para manter o gradiente de Na⁺ que impulsiona a captação de glicose.",
+      "text": "Segundo o Guyton, é o transporte ativo inicial de sódio através das membranas basolaterais das células epiteliais intestinais que fornece «a força eventual» para mover a glicose também através das membranas; no Lehninger, a Na⁺K⁺-ATPase continua a bombear Na⁺ para fora para manter o gradiente de Na⁺ que impulsiona a captação de glicose.",
       "basis": "Guyton, cap. 66, PDF p. 3655 (o original diz «a força eventual», isto é, a força que, no fim, move a glicose), e Lehninger, legenda da Fig. 11-43 (p. 417). Apoia «ela cria o gradiente de sódio» (passo 2) e «a energia vem do gradiente de sódio criado pela bomba» (passo 3).",
       "sources": [
         "guyton-cap66-cotransporte-glicose",
@@ -357,7 +357,7 @@
       "steps": [
         3
       ],
-      "text": "A diminuição do sódio dentro das células faz o sódio do lúmen intestinal entrar pela borda em escova das células epiteliais por um processo de transporte ativo secundário; e o cotransporte, em que, sob condições apropriadas, a energia de difusão do sódio puxa outras substâncias junto com ele através da membrana, é uma forma de transporte ativo secundário.",
+      "text": "A diminuição do sódio dentro das células faz o sódio do lúmen intestinal entrar pela borda em escova das células epiteliais por um processo de transporte ativo secundário; e o cotransporte, em que, sob condições apropriadas, a energia de difusão do sódio pode puxar outras substâncias junto com ele através da membrana, é uma forma de transporte ativo secundário.",
       "basis": "Guyton, cap. 66, PDF p. 3654 (segunda etapa do transporte de sódio e glicose), e cap. 4, PDF p. 293 (definição de cotransporte, com a condição «sob condições apropriadas» mantida no texto). Apoia «Na borda em escova» e «É um transporte ativo secundário».",
       "sources": [
         "guyton-cap66-cotransporte-glicose",
@@ -400,7 +400,7 @@
       ],
       "passages": {
         "guyton-cap66-cotransporte-glicose": "Uma vez dentro da célula epitelial, outra proteína de transporte, o transportador de glicose 2 (GLUT2) facilita a difusão da glicose através da membrana basolateral da célula para o espaço paracelular e, então, para o sangue",
-        "lehninger-cap11-simporte-intestino": "ela é simultaneamente transferida da célula para o sangue por transporte passivo por meio do transportador de glicose (GLUT2) na superfície basal (Figura 11-43)."
+        "lehninger-cap11-simporte-intestino": "À medida que a glicose é bombeada do intestino para a célula epitelial na superfície apical, ela é simultaneamente transferida da célula para o sangue por transporte passivo por meio do transportador de glicose (GLUT2) na superfície basal (Figura 11-43)."
       }
     },
     {
@@ -427,7 +427,7 @@
         5
       ],
       "text": "Na ausência de transporte de sódio através da membrana intestinal, praticamente nenhuma glicose pode ser absorvida, porque a absorção de glicose ocorre num modo de cotransporte com transporte ativo de sódio.",
-      "basis": "Guyton, cap. 66, PDF p. 3654, com o «praticamente» mantido na narração («Segundo o Guyton, sem transporte de sódio praticamente nenhuma glicose pode ser absorvida»). A parada da bomba no meio do curso é extrapolação do modelo a partir desta frase (claim parada-modelo).",
+      "basis": "Guyton, cap. 66, PDF p. 3654, com o «praticamente» mantido na narração («Segundo o Guyton, sem transporte de sódio praticamente nenhuma glicose pode ser absorvida»). O título do passo 5 («quase nenhuma glicose entra») e a chamada do 3D («Sem gradiente, a glicose mal entra») mantêm o mesmo alcance do «praticamente». A parada da bomba no meio do curso é extrapolação do modelo a partir desta frase (claim parada-modelo).",
       "sources": [
         "guyton-cap66-cotransporte-glicose"
       ],
@@ -442,7 +442,7 @@
         5
       ],
       "text": "Neste modelo, quando a bomba para, o gradiente de sódio decai com constante de tempo de 10 s: o sódio de dentro sobe de 50 em direção aos 142 mEq/L do quimo, e a entrada de glicose, proporcional ao gradiente, cai até perto de zero, com glicose ainda no lúmen. Com a bomba parada desde o início, o gradiente já é zero e nenhuma glicose entra.",
-      "basis": "Extrapolação do modelo, não descrita nas fontes: o Guyton diz que sem transporte de sódio praticamente nenhuma glicose é absorvida, e o Lehninger, que a Na⁺K⁺-ATPase continua a bombear Na⁺ para manter o gradiente que impulsiona a captação de glicose; nenhum dos dois descreve a bomba parando. model.mjs: a bomba para em tStop = (nível/3)·60 s (nível 3: nunca para); depois, gradiente = e^(−(t − tStop)/10) e naInMEq = 142 − 92·gradiente; a entrada é (100/60)·gradiente em % por s. Nível 1 (tStop = 20 s): em t = 40 s, gradiente = e^(−2) = 0,1353, naInMEq = 142 − 92·0,1353 = 129,55 e lúmen = 100 − (100/60)·(20 + 10·(1 − 0,1353)) = 52,26%; no fim, entra (100/60)·(20 + 10) = 50% e o lúmen fica com 50%. Nível 2 (tStop = 40 s): entra (100/60)·(40 + 10) = 83,33% e o lúmen fica com 16,67%. Um minuto depois da parada, o gradiente é e^(−6) ≈ 0,0025 do inicial: «cai até zero», na narração, é esse decaimento. Nível 0: gradiente = 0 e naInMEq = 142 desde t = 0.",
+      "basis": "Extrapolação do modelo, não descrita nas fontes: o Guyton diz que sem transporte de sódio praticamente nenhuma glicose é absorvida, e o Lehninger, que a Na⁺K⁺-ATPase continua a bombear Na⁺ para manter o gradiente que impulsiona a captação de glicose; nenhum dos dois descreve a bomba parando. model.mjs: a bomba para em tStop = (nível/3)·60 s (nível 3: nunca para); depois, gradiente = e^(−(t − tStop)/10) e naInMEq = 142 − 92·gradiente; a entrada é (100/60)·gradiente em % por s. Nível 1 (tStop = 20 s): em t = 40 s, gradiente = e^(−2) = 0,1353, naInMEq = 142 − 92·0,1353 = 129,55 e lúmen = 100 − (100/60)·(20 + 10·(1 − 0,1353)) = 52,26%; no fim, entra (100/60)·(20 + 10) = 50% e o lúmen fica com 50%. Nível 2 (tStop = 40 s): entra (100/60)·(40 + 10) = 83,33% e o lúmen fica com 16,67%. Um minuto depois da parada, o gradiente é e^(−6) ≈ 0,0025 do inicial: «cai a quase zero», na narração, é esse decaimento. Nível 0: gradiente = 0 e naInMEq = 142 desde t = 0.",
       "sources": [
         "guyton-cap66-cotransporte-glicose",
         "lehninger-cap11-simporte-intestino"
@@ -466,7 +466,7 @@
       ],
       "passages": {
         "guyton-cap66-cotransporte-glicose": "Uma vez dentro da célula epitelial, outra proteína de transporte, o transportador de glicose 2 (GLUT2) facilita a difusão da glicose através da membrana basolateral da célula para o espaço paracelular e, então, para o sangue",
-        "lehninger-cap11-simporte-intestino": "ela é simultaneamente transferida da célula para o sangue por transporte passivo por meio do transportador de glicose (GLUT2) na superfície basal (Figura 11-43)."
+        "lehninger-cap11-simporte-intestino": "À medida que a glicose é bombeada do intestino para a célula epitelial na superfície apical, ela é simultaneamente transferida da célula para o sangue por transporte passivo por meio do transportador de glicose (GLUT2) na superfície basal (Figura 11-43)."
       }
     },
     {
@@ -608,8 +608,8 @@
         0,
         1
       ],
-      "text": "O desenho 3D não está em escala: o enterócito aparece ampliado ao lado da vilosidade, fora de escala com ela; os transportadores são muito maiores que proteínas reais; há 36 microvilosidades no corte, em vez de até 1.000 por célula; o SGLT1 aparece na membrana apical, entre as microvilosidades; a espessura das membranas é exagerada; e o número, o tamanho e a velocidade das partículas são ilustrativos.",
-      "basis": "scene.mjs (cabeçalho VERIFIED_ARCHITECTURE): enterócito ampliado ao lado da vilosidade, porque as duas escalas não cabem numa cena; 36 microvilosidades com a razão 10:1 entre comprimento e diâmetro (1 µm × 0,1 µm no Guyton); membranas com espessura exagerada. O número de partículas de Na⁺ na célula acompanha o valor de sódio do modelo (16 partículas = 142 mEq/L). Apoia «O desenho mostra um enterócito fora de escala» (passo 0) e «O desenho mostra bem menos microvilosidades» (passo 1)."
+      "text": "O desenho 3D não está em escala: o enterócito aparece ampliado ao lado da vilosidade, fora de escala com ela; a vilosidade aparece lisa, sem as células epiteliais desenhadas; os transportadores são muito maiores que proteínas reais; há 36 microvilosidades no corte, em vez de até 1.000 por célula; o SGLT1 aparece na membrana apical, entre as microvilosidades; a espessura das membranas é exagerada; e o número, o tamanho e a velocidade das partículas são ilustrativos.",
+      "basis": "scene.mjs (cabeçalho VERIFIED_ARCHITECTURE): enterócito ampliado ao lado da vilosidade, porque as duas escalas não cabem numa cena; 36 microvilosidades com a razão 10:1 entre comprimento e diâmetro (1 µm × 0,1 µm no Guyton); membranas com espessura exagerada. O número de partículas de Na⁺ na célula acompanha o valor de sódio do modelo (16 partículas = 142 mEq/L). A vilosidade é uma casca lisa em corte, com o lácteo e os capilares dentro; os enterócitos que a cobrem («Cada vilosidade é coberta de enterócitos») não são desenhados nela, só o enterócito ampliado ao lado. Apoia «O desenho mostra um enterócito fora de escala» (passo 0) e «O desenho mostra bem menos microvilosidades» (passo 1)."
     },
     {
       "id": "capilar-desenho",
@@ -1132,7 +1132,7 @@
       },
       "time": 80,
       "accepted": true,
-      "basis": "Nível 1, t = 80 s (60 s depois da parada): gradiente = e^(−6) = 0,002479; naInMEq = 142 − 92·0,002479 = 141,772, quase o do quimo; entrada acumulada = (100/60)·(20 + 10·(1 − 0,002479)) = 49,959, lúmen = 50,041%: a glicose que sobrou no lúmen não entra mais (no fim, 50%).",
+      "basis": "Nível 1, t = 80 s (60 s depois da parada): gradiente = e^(−6) = 0,002479; naInMEq = 142 − 92·0,002479 = 141,772, quase o do quimo; entrada acumulada = (100/60)·(20 + 10·(1 − 0,002479)) = 49,959, lúmen = 50,041%: a glicose que sobrou no lúmen praticamente não entra mais (no fim, 50%).",
       "checks": [
         {
           "field": "gradient",
