@@ -20,10 +20,12 @@ O roteador (`src/studio/router.mjs`) reconhece só palavras-chave em inglês. Um
 
 | Tema | Motor |
 |---|---|
-| Vias metabólicas, sistemas energéticos, balanços (energia, nitrogênio, hídrico), regulação hormonal, retroalimentação, cinética de absorção, curvas glicêmicas | **C** (`flowPipe`, `stageNode`, `track`; para curvas e cinética no tempo, `plot`: `stage.plot(id, spec)` desenha um gráfico de linha no tempo, aceita curva de referência tracejada com `style: "ghost"` e cria as âncoras `<serie>_peak` e `<serie>_end`) |
-| Estrutura com forma real: corte de coração, néfron, vilosidade intestinal, sarcômero, alvéolo | **A**, com o cabeçalho `VERIFIED_ARCHITECTURE` medido em livro-texto |
+| Tema | 2D (Engine C) | 3D (Engine A) |
+|---|---|---|
+| Vias metabólicas, sistemas energéticos, balanços (energia, nitrogênio, hídrico), regulação hormonal, retroalimentação, cinética de absorção, curvas glicêmicas | O fluxo, o ciclo ou a curva: `flowPipe`, `stageNode`, `track`; para curvas e cinética no tempo, `plot`: `stage.plot(id, spec)` desenha um gráfico de linha no tempo, aceita curva de referência tracejada com `style: "ghost"` e cria as âncoras `<serie>_peak` e `<serie>_end` | Sem forma própria, mostra a estrutura onde o processo acontece (ex.: vilosidade e capilar para a glicemia) |
+| Estrutura com forma real: corte de coração, néfron, vilosidade intestinal, sarcômero, alvéolo | O mesmo processo como diagrama (fluxo, ciclo ou curva) | A forma, com o cabeçalho `VERIFIED_ARCHITECTURE` medido em livro-texto |
 
-Na dúvida, C: em fisiologia, a pergunta costuma ser sobre fluxo e regulação, não sobre forma.
+Toda lição de fisiologia sai em A e C, como lições irmãs: `<tema>-3d` com Engine A e `<tema>-2d` com Engine C, com o mesmo `model.mjs`, as mesmas fontes e o mesmo texto (um `lesson.mjs` compartilhado na pasta da 3D, importado pela 2D). `creatina-atp` e `glicemia-refeicao-mista` são lições anteriores, só em 2D.
 
 | O pedido diz | Modo |
 |---|---|
@@ -75,9 +77,17 @@ Os `.sources/` já estão no `.gitignore` do projeto. Trechos de livro com direi
 20. O `check-studio` exige que as variantes difiram já no passo 0. Se o passo 0 trava um estado neutro (ex.: quantidade 0), acrescente uma telemetria verdadeira que mude por variante (ex.: "Aba: + gordura").
 21. Uma série que some (quantidade 0) leva junto a âncora `curva_peak`. Se uma chamada aponta para ela, remapeie para a série de referência nesse estado.
 22. Re-selar não é formalidade: revisores novos podem bloquear o que antes era nit (na creatina-atp, "Revisões indicam" com uma única fonte citada).
+23. O player só passa o tempo ao modelo se `simModel.length >= 3`: um parâmetro com valor padrão (`t = 0`) derruba o `length` para 2 e o sarcômero nunca encurtava. Declare `simModel(params, variant, t)` e trate o padrão dentro do corpo.
+24. As fotos do `check-studio` caem cerca de 1,4 s depois da entrada no passo, sempre na mesma fase de um ciclo animado: o passo "Golpe de força" mostrava a cabeça armada. Para um passo que ensina uma fase, desloque a fase exibida pelo passo (3D: cabeça em destaque; 2D: nó aceso), sem mudar o modelo.
+25. O `check-studio` avalia e reexecuta os casos de referência em t = 0: para um modelo que muda no tempo, exponha também campos que não dependem de t (no sarcômero, `lockUm` e `finalState`) e verifique os casos neles.
+26. A lição 2D irmã não herda o "chrome" da 3D: passe `hint: ""` e um `about` próprio, senão aparece "Arraste para girar" e "em corte" num diagrama.
+27. Controle com unidade não tem rótulo por nível: "Quando o ATP acaba: 3/3 do curso" dizia o contrário do modelo (ATP não acaba). Escolha um nome que leia certo em todos os níveis ("ATP dura: 0/3 … 3/3 do curso") e ponha a frase exata na telemetria.
+28. Ressalva da fonte vale para a frase: o ciclo do Guyton abre com "Acredita-se que a seguinte sequência…"; afirmar os passos como fato exige um segundo trecho sem ressalva (aqui, do Lehninger) ou a ressalva na narração.
+29. PDF convertido de EPUB perde a ligadura "fi" ("lamentos" por "filamentos"): restaure no snapshot e registre o reparo no cabeçalho dele antes de citar.
+30. No celular (360×640), o cartão do desafio do player cobre o centro da cena e não recolhe; deixe o essencial do passo do desafio fora do centro ou aceite e registre.
 
 ## Revisão
 
 Siga o passo 4 do `SKILL.md` com dois verificadores independentes, no modelo mais forte disponível. Entregue ao verificador conceitual os caminhos dos `.sources/` e dos originais (PDF ou DOI) para que ele confira as fontes por conta própria. Uma lição sem revisão independente aprovada fica marcada como rascunho.
 
-Lições de referência: [`examples/studio/creatina-atp`](../examples/studio/creatina-atp) e [`examples/studio/glicemia-refeicao-mista`](../examples/studio/glicemia-refeicao-mista).
+Lições de referência: o par [`examples/studio/sarcomero-3d`](../examples/studio/sarcomero-3d) e [`examples/studio/sarcomero-2d`](../examples/studio/sarcomero-2d), e as lições só em 2D [`examples/studio/creatina-atp`](../examples/studio/creatina-atp) e [`examples/studio/glicemia-refeicao-mista`](../examples/studio/glicemia-refeicao-mista).
