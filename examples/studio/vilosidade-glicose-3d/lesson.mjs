@@ -4,7 +4,7 @@
 // Na⁺ por glicose no SGLT1: os livros divergem (ruling R2); nenhum texto diz o número.
 
 export const TITLE = "Vilosidade: a bomba de Na⁺/K⁺ e a glicose";
-export const ABOUT = "Vilosidade e enterócito ampliado em corte · ritmo ilustrativo";
+export const ABOUT = "Enterócito ampliado · ritmo ilustrativo";
 
 export const VARIANTS_UI = [
   { name: "bomba-ativa", label: "Bomba ativa", defaults: { pumpLevel: 3 } },
@@ -19,21 +19,12 @@ export const CONTROLS = [
 ];
 
 // Rótulos sem "Na⁺": a CSS do player põe o rótulo da telemetria em caixa alta (viraria "NA⁺").
+// Uma linha só no desktop, também em 1280×800 com a pílula de passos mais larga (sem "·" órfão no começo de linha):
+// cabem ~420 px, por isso só três itens curtos. O estado da bomba aparece no desenho e no sódio que sobe.
 export const TELEMETRY = [
-  {
-    id: "naInMEq",
-    label: "Sódio na célula",
-    formatSrc: "(s) => `${Math.round(s.naInMEq)} mEq/L neste modelo`",
-  },
-  { id: "lumenPct", label: "No lúmen", formatSrc: "(s) => `${Math.round(s.lumenPct)}% da glicose`" },
-  { id: "bloodPct", label: "Já no sangue", formatSrc: "(s) => `${Math.round(s.bloodPct)}% da glicose`" },
-  { id: "pumpOn", label: "Bomba", formatSrc: "(s) => (s.pumpOn ? 'funcionando' : 'parada')" },
-  {
-    id: "state",
-    label: "Estado",
-    formatSrc:
-      "(s) => s.state === 'absorvendo' ? 'glicose entrando' : s.state === 'lumen-vazio' ? 'lúmen vazio' : s.gradient < 0.05 ? 'sem gradiente, sem entrada' : 'gradiente se desfazendo'",
-  },
+  { id: "naInMEq", label: "Sódio dentro", formatSrc: "(s) => `${Math.round(s.naInMEq)} mEq/L (modelo)`" },
+  { id: "lumenPct", label: "Lúmen", formatSrc: "(s) => `${Math.round(s.lumenPct)}%`" },
+  { id: "bloodPct", label: "Sangue", formatSrc: "(s) => `${Math.round(s.bloodPct)}%`" },
 ];
 
 // Desafio: a bomba para depois de alguma glicose entrar e antes de o lúmen esvaziar → pumpLevel 1 ou 2.
@@ -51,7 +42,7 @@ export const CHALLENGE = {
 export const LIMITS_TEXT = [
   "Ritmo ilustrativo: o curso inteiro dura 12 s, e o sódio de dentro sobe com constante de tempo de 2 s depois que a bomba para; não são medidas.",
   "Os valores de sódio (cerca de 50 mEq/L na célula e cerca de 142 mEq/L no quimo) vêm do Guyton; o modelo usa esses números como exatos.",
-  "No nível 0 a bomba já está parada no começo, com o sódio de dentro igual ao do quimo: o gradiente já está desfeito e nenhuma glicose entra.",
+  "Com a bomba funcionando 0/3 do curso, ela já está parada no começo, com o sódio de dentro igual ao do quimo: o gradiente já está desfeito e nenhuma glicose entra.",
   "A bomba parando no meio do curso é extrapolação do modelo a partir de «sem transporte de sódio, praticamente nenhuma glicose é absorvida»; o modelo não diz por que a bomba para.",
   "Depois que a bomba para, a glicose que já está na célula continua saindo pelo GLUT2, que não usa o sódio.",
   "O Guyton e o Lehninger divergem sobre quantos íons sódio o SGLT1 leva por glicose; as partículas do desenho não mostram essa proporção.",
@@ -66,10 +57,10 @@ export const LIMITS_TEXT = [
 export const STEPS_TEXT = [
   {
     tab: "Visão geral",
-    title: "A vilosidade e o capilar no centro",
+    title: "A vilosidade: vasos sanguíneos e lácteo central",
     narration:
-      "As vilosidades projetam-se cerca de 1 milímetro da superfície da mucosa do intestino delgado e aumentam a área de absorção em mais de 10 vezes. Cada vilosidade é coberta de enterócitos e tem um capilar sanguíneo no centro. Ao lado, um enterócito aparece ampliado e em corte, fora de escala: a glicose vai do lúmen, em cima, até o sangue, embaixo.",
-    callouts: ["Vilosidade, cerca de 1 mm", "Capilar no centro"],
+      "As vilosidades projetam-se cerca de 1 milímetro da superfície da mucosa do intestino delgado e aumentam a área de absorção em mais de 10 vezes. Cada vilosidade é coberta de enterócitos, as células epiteliais intestinais. A vilosidade tem um sistema vascular para a absorção no sangue portal e um vaso linfático lácteo central, para a absorção na linfa. Ao lado, um enterócito aparece ampliado e em corte, fora de escala: a glicose vai do lúmen, em cima, até o sangue, embaixo.",
+    callouts: ["Lácteo central (linfa)", "Capilares sanguíneos"],
   },
   {
     tab: "Borda em escova",
@@ -82,7 +73,7 @@ export const STEPS_TEXT = [
     tab: "A bomba",
     title: "A bomba de Na⁺/K⁺ mantém o Na⁺ baixo dentro da célula",
     narration:
-      "Na membrana basolateral, a bomba de sódio e potássio, a Na⁺/K⁺-ATPase, gasta ATP para tirar sódio da célula e pôr potássio: três íons sódio para fora e dois íons potássio para dentro. Com isso, o sódio dentro do enterócito fica baixo, cerca de 50 mEq/L, enquanto no quimo fica em cerca de 142 mEq/L. A bomba não move glicose: ela cria o gradiente de sódio.",
+      "Na membrana basolateral, a bomba de sódio e potássio, a Na⁺/K⁺-ATPase, tira sódio da célula e põe potássio: para cada ATP convertido em ADP e Pi, ela desloca dois íons potássio para dentro e três íons sódio para fora. Com isso, o sódio dentro do enterócito fica baixo, cerca de 50 mEq/L, enquanto no quimo ele é normalmente de cerca de 142 mEq/L. A bomba não move glicose: ela cria o gradiente de sódio.",
     variant: "bomba-ativa",
     callouts: ["Bomba: 3 Na⁺ saem, 2 K⁺ entram", "Na⁺ baixo dentro da célula"],
   },

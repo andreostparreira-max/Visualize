@@ -27,6 +27,10 @@ import { LIMITS } from "./model.mjs";
  *   - Na⁺ por glicose no SGLT1: Guyton 1:1 (G3, G25), Lehninger 2:1 (L2, L6). Divergência (ruling R2): as
  *     correntes de Na⁺ e de glicose no SGLT1 têm ritmos próprios e sorteados, sem pares nem contagem fixa.
  *   - A bomba não move glicose: nenhuma partícula de glicose passa por ela (G6; Lehninger L1, L5).
+ *   - Vilosidade: vaso linfático lácteo central e sistema vascular para o sangue portal (G28, p. 3641). O texto não
+ *     localiza os capilares sanguíneos; o desenho segue a Fig. 66.6 (lácteo no centro, capilares em volta).
+ *   - SGLT1 não leva Na⁺ sem glicose (G3, G26): cada passagem de Na⁺ cai numa janela curta em torno de uma glicose,
+ *     com 1 ou 2 Na⁺ sorteados (sem proporção fixa, R2).
  * Exageros declarados (ilustrativos, não medidos): o enterócito aparece ampliado ao lado da vilosidade, fora
  * de escala com ela (as duas escalas não cabem numa cena); transportadores muito maiores que proteínas reais;
  * 36 microvilosidades no corte em vez de até 1.000 por célula; SGLT1 desenhado na membrana apical entre as
@@ -242,35 +246,57 @@ export function mount(canvas, ctx = {}) {
       tone: "clayDark",
     }),
   );
-  stage.registerPart("vilosidade", villus, { anchor: [VX - V_R * 0.7, 0.9, 0.4], accent: "gold" });
+  // Lácteo central (vaso linfático de fundo cego), no eixo da vilosidade, à frente dos capilares.
+  const LACT_TOP = 0.95;
+  const lacteal = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.1, LACT_TOP - V_BASE, 6, 16),
+    createSurfaceMaterial("clayLight", { tintHex: 0xf0dfae, roughness: 0.5 }),
+  );
+  lacteal.position.set(VX, (LACT_TOP + V_BASE) / 2, 0.06);
+  lacteal.castShadow = true;
+  lacteal.receiveShadow = true;
+  villus.add(lacteal);
+  stage.registerPart("vilosidade", villus, { anchor: [VX + 0.1, 0.45, 0.12], accent: "gold" });
 
-  // 2. CAPILAR — alça no centro da vilosidade + vaso sob o enterócito ampliado (aberto para a câmera).
+  // 2. CAPILAR — capilares sanguíneos em volta do lácteo (alça + ligações por trás dele) + vaso sob o enterócito
+  // ampliado (aberto para a câmera).
   const capMat = createSurfaceMaterial("clayLight", { tintHex: 0xc65a52, roughness: 0.55 });
   const cap = new THREE.Group();
   cap.name = "part_capilar";
+  const CL = 0.34; // afastamento dos ramos em relação ao eixo
   cap.add(
     retint(
       pipe({
         points: [
-          [VX - 0.2, V_BASE, -0.05],
-          [VX - 0.2, 0.9, -0.05],
-          [VX, 1.2, -0.05],
-          [VX + 0.2, 0.9, -0.05],
-          [VX + 0.2, V_BASE, -0.05],
+          [VX - CL, V_BASE, -0.12],
+          [VX - CL, 0.7, -0.12],
+          [VX - 0.18, 1.12, -0.12],
+          [VX, 1.18, -0.12],
+          [VX + 0.18, 1.12, -0.12],
+          [VX + CL, 0.7, -0.12],
+          [VX + CL, V_BASE, -0.12],
         ],
-        r: 0.075,
+        r: 0.06,
         flanges: false,
       }),
       capMat,
     ),
   );
+  for (const y of [-1.1, -0.35, 0.4]) {
+    cap.add(
+      retint(
+        pipe({ points: [[VX - CL, y, -0.12], [VX, y + 0.08, -0.3], [VX + CL, y, -0.12]], r: 0.035, flanges: false }),
+        capMat,
+      ),
+    );
+  }
   const vessel = retint(
     cutawayCylinder({ x0: CX0 - 0.45, length: CW + 0.9, rOuter: CAP_R, rInner: CAP_R - 0.05, openDeg: 100, startDeg: 50, segments: 48 }),
     capMat,
   );
   vessel.position.set(0, CAP_Y, 0);
   cap.add(vessel);
-  stage.registerPart("capilar", cap, { anchor: [VX, 1.2, 0.05], accent: "ember" });
+  stage.registerPart("capilar", cap, { anchor: [VX - CL, 0.1, -0.06], accent: "ember" });
 
   // 3. MEMBRANAS — apical (topo) e basolateral (base, laterais e fundo do corte).
   const apical = new THREE.Group();
@@ -406,10 +432,10 @@ export function mount(canvas, ctx = {}) {
     [X_PUMP - 0.12, CY_BOT + 0.6, LANE_Z],
     [X_PUMP - 0.12, CY_BOT + 0.15, LANE_Z],
     [X_PUMP - 0.12, CY_BOT - 0.25, LANE_Z],
-    [X_PUMP - 0.3, CY_BOT - 0.5, LANE_Z + 0.2],
+    [X_PUMP - 0.42, CY_BOT - 0.34, LANE_Z + 0.25], // fica no espaço entre a célula e o vaso
   ];
   const K_IN = [
-    [X_PUMP + 0.32, CY_BOT - 0.5, LANE_Z + 0.2],
+    [X_PUMP + 0.44, CY_BOT - 0.34, LANE_Z + 0.25], // vem do espaço entre a célula e o vaso, não do sangue
     [X_PUMP + 0.13, CY_BOT - 0.25, LANE_Z],
     [X_PUMP + 0.13, CY_BOT + 0.15, LANE_Z],
     [X_PUMP + 0.25, CY_BOT + 0.65, LANE_Z - 0.1],
@@ -417,14 +443,12 @@ export function mount(canvas, ctx = {}) {
 
   // ---- estado animado ----
   let elapsed = 0;
-  let naAcc = 0;
   let glcAcc = 0;
   let outAcc = 0;
   let pumpPhase = 0;
   let gateTilt = 0;
-  let naNext = 0.4 + rand() * 0.5;
   let glcNext = 0.6 + rand() * 0.7;
-  const queue = []; // partículas da bomba com pequeno atraso dentro do ciclo
+  const queue = []; // partículas com pequeno atraso (bomba no ciclo; Na⁺ em volta de cada glicose no SGLT1)
   const ease = (cur, target, k, dt) => cur + (target - cur) * (1 - Math.exp(-k * dt));
   const shown = { naCell: 6, glcLumen: 18, glcCell: 0 };
 
@@ -484,20 +508,16 @@ export function mount(canvas, ctx = {}) {
       stepPool(glcLumen, lumenPct <= 0 ? 0 : Math.max(1, Math.round((18 * lumenPct) / 100)), elapsed, true);
       stepPool(glcCell, jump("glcCell", Math.min(8, cellShown * 0.45)), elapsed, true);
 
-      // SGLT1: Na⁺ e glicose em correntes independentes, cada uma com seu ritmo sorteado (sem pares: R2).
-      // Os dois ritmos seguem o gradiente e param com o lúmen vazio (o SGLT1 só leva Na⁺ com glicose, G3).
+      // SGLT1: o ritmo segue o gradiente e para com o lúmen vazio. Cada glicose leva consigo uma janela curta
+      // (0–0,3 s) em que passam 1 ou 2 Na⁺ sorteados: nunca Na⁺ sem glicose (G3, G26), nunca uma proporção fixa (R2).
       const entry = lumenPct > 0.01 ? gradient : 0;
-      naAcc += safeDt * entry;
       glcAcc += safeDt * entry;
-      if (naAcc >= naNext) {
-        naAcc = 0;
-        naNext = 0.28 + rand() * 0.42;
-        spawn(naSglt, NA_IN, 1.5);
-      }
       if (glcAcc >= glcNext) {
         glcAcc = 0;
         glcNext = 0.4 + rand() * 0.6;
-        spawn(glcSglt, GLC_IN, 1.7);
+        queue.push({ at: elapsed + 0.15, s: glcSglt, path: GLC_IN, dur: 1.6 });
+        const nNa = rand() < 0.5 ? 1 : 2;
+        for (let i = 0; i < nNa; i++) queue.push({ at: elapsed + i * 0.16 + rand() * 0.1, s: naSglt, path: NA_IN, dur: 1.6 });
       }
 
       // GLUT2: a glicose da célula sai para o sangue com ou sem bomba, no ritmo de cellPct (como no modelo).
@@ -518,7 +538,7 @@ export function mount(canvas, ctx = {}) {
       }
       for (let i = queue.length - 1; i >= 0; i--) {
         if (queue[i].at <= elapsed) {
-          spawn(queue[i].s, queue[i].path, 1.3);
+          spawn(queue[i].s, queue[i].path, queue[i].dur ?? 1.3);
           queue.splice(i, 1);
         }
       }
