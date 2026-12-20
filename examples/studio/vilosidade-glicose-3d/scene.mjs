@@ -61,8 +61,9 @@ const LANE_Z = 0.3; // plano dos transportadores, perto do corte
 const X_SGLT = 0.9;
 const X_GLUT = 0.9;
 const X_PUMP = 2.22;
-const CAP_Y = -1.75; // capilar sob a célula
-const CAP_R = 0.24;
+const CAP_R = 0.18;
+const CAP_Y = -1.04 - 0.16 - CAP_R; // capilar logo abaixo da membrana basolateral, encostado no GLUT2
+const CAP_Z = 0.15;
 const LUMEN_Y0 = 1.62;
 const LUMEN_Y1 = 2.2;
 
@@ -70,8 +71,12 @@ const CAMERA_PRESETS = {
   geral: { position: [1.9, 2.0, 15.5], target: [0.1, -0.35, 0], zoom: 1.0 },
   // celula: a célula fica à direita do centro, longe do cartão do desafio (armadilha 35).
   celula: { position: [2.2, 1.75, 13.5], target: [0.55, -0.15, 0], zoom: 1.0 },
-  apical: { position: [2.3, 2.6, 7.2], target: [1.45, 1.05, 0], zoom: 1.0 },
-  basal: { position: [2.3, 0.9, 8.4], target: [1.55, -0.75, 0], zoom: 1.0 },
+  // desafio: o cenário inteiro à direita do cartão do desafio, que cobre o canto superior esquerdo (armadilha 35).
+  desafio: { position: [0.6, 1.9, 16.5], target: [-0.9, -0.2, 0], zoom: 1.0 },
+  // apical: lúmen e célula inteiros acima da legenda e do dock.
+  apical: { position: [2.1, 1.75, 12.0], target: [1.5, 0.3, 0], zoom: 1.0 },
+  // basal: célula, GLUT2, bomba e o vaso inteiros acima da legenda.
+  basal: { position: [2.2, 1.1, 13.0], target: [1.3, -0.1, 0], zoom: 1.0 },
 };
 
 function mulberry32(seed) {
@@ -239,16 +244,15 @@ export function mount(canvas, ctx = {}) {
   const MARK = [VX + V_R * 0.92, 0.35, 0.22];
   mark.position.set(...MARK);
   villus.add(mark);
-  villus.add(
-    strutBatch({
+  const wedge = strutBatch({
       segments: [
         { from: [MARK[0] + 0.04, MARK[1] + 0.13, MARK[2]], to: [CX0 - 0.05, CY_TOP + MV_LEN, 0.5] },
         { from: [MARK[0] + 0.04, MARK[1] - 0.13, MARK[2]], to: [CX0 - 0.05, CY_BOT - MEM, 0.5] },
       ],
       r: 0.008,
       tone: "clayDark",
-    }),
-  );
+  });
+  villus.add(wedge);
   // Lácteo central (vaso linfático de fundo cego), no eixo da vilosidade, à frente dos capilares.
   const LACT_TOP = 0.95;
   const lacteal = new THREE.Mesh(
@@ -293,12 +297,25 @@ export function mount(canvas, ctx = {}) {
       ),
     );
   }
-  const vessel = retint(
-    cutawayCylinder({ x0: CX0 - 0.45, length: CW + 0.9, rOuter: CAP_R, rInner: CAP_R - 0.05, openDeg: 100, startDeg: 50, segments: 48 }),
-    capMat,
+  // Vaso sob o enterócito: tubo redondo em U, logo abaixo do lado basolateral (a glicose do GLUT2 entra nele);
+  // as duas pontas descem para a base, longe da bomba (X_PUMP) e do Na⁺/K⁺ que ela troca.
+  cap.add(
+    retint(
+      pipe({
+        points: [
+          [CX0 - 0.75, -2.2, -0.55],
+          [CX0 - 0.7, CAP_Y - 0.3, -0.1],
+          [CX0 - 0.35, CAP_Y, CAP_Z],
+          [X_GLUT + 0.35, CAP_Y, CAP_Z],
+          [X_GLUT + 0.7, CAP_Y - 0.3, -0.1],
+          [X_GLUT + 0.75, -2.2, -0.55],
+        ],
+        r: CAP_R,
+        flanges: false,
+      }),
+      capMat,
+    ),
   );
-  vessel.position.set(0, CAP_Y, 0);
-  cap.add(vessel);
   stage.registerPart("capilar", cap, { anchor: [VX - CL, 0.1, -0.06], accent: "ember" });
 
   // 3. MEMBRANAS — apical (topo) e basolateral (base, laterais e fundo do corte).
@@ -321,6 +338,7 @@ export function mount(canvas, ctx = {}) {
   // Fundo do corte com cor travada: o foco na membrana basolateral não pinta a célula inteira.
   const back = boxPlate({ w: CW, h: H, d: 0.04, tone: "clayLight", lockColor: true, bevel: 0.01 });
   back.position.set((CX0 + CX1) / 2, (CY_TOP + CY_BOT) / 2, -CD / 2);
+  back.traverse((o) => (o.receiveShadow = false)); // sem manchas de sombra no fundo liso
   basal.add(bot, left, right, back);
   stage.registerPart("membrana_basal", basal, { anchor: [CX1 + MEM / 2, CY_BOT + 0.45, CD / 2], accent: "gold" });
 
@@ -386,7 +404,19 @@ export function mount(canvas, ctx = {}) {
   const kGeo = new THREE.SphereGeometry(0.058, 14, 10);
   const glcGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.04, 6); // anel hexagonal da glicose
 
-  const inLumen = () => [CX0 + 0.15 + rand() * (CW - 0.3), LUMEN_Y0 + rand() * (LUMEN_Y1 - LUMEN_Y0), -0.3 + rand() * 0.75];
+  // Lúmen: uma glicose fixa marca o lugar do callout "Glicose no lúmen" (fica enquanto houver glicose no lúmen);
+  // as outras partículas guardam uma distância mínima entre si para não se atravessarem.
+  const GLC_MARK = [1.75, LUMEN_Y1 - 0.15, 0.3];
+  const lumenTaken = [GLC_MARK];
+  const inLumen = () => {
+    let p;
+    for (let k = 0; k < 40; k++) {
+      p = [CX0 + 0.15 + rand() * (CW - 0.3), LUMEN_Y0 + rand() * (LUMEN_Y1 - LUMEN_Y0), -0.3 + rand() * 0.75];
+      if (lumenTaken.every((q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) > 0.24)) break;
+    }
+    lumenTaken.push(p);
+    return p;
+  };
   const inCell = (x0, x1) => [x0 + rand() * (x1 - x0), CY_BOT + 0.25 + rand() * (H - 0.5), -0.3 + rand() * 0.7];
 
   const naPart = new THREE.Group();
@@ -404,12 +434,12 @@ export function mount(canvas, ctx = {}) {
 
   const glcPart = new THREE.Group();
   glcPart.name = "part_glicose";
-  const glcLumen = pool(glcPart, glcGeo, glcMat, Array.from({ length: 18 }, inLumen), rand);
+  const glcLumen = pool(glcPart, glcGeo, glcMat, [GLC_MARK, ...Array.from({ length: 17 }, inLumen)], rand);
   // Glicose na célula só na metade esquerda, longe da bomba.
   const glcCell = pool(glcPart, glcGeo, glcMat, Array.from({ length: 8 }, () => inCell(CX0 + 0.25, 1.55)), rand);
   const glcSglt = stream(glcPart, glcGeo, glcMat, 10);
   const glcGlut = stream(glcPart, glcGeo, glcMat, 20);
-  stage.registerPart("glicose", glcPart, { anchor: [1.75, LUMEN_Y1 - 0.05, 0.3], accent: "gold" });
+  stage.registerPart("glicose", glcPart, { anchor: GLC_MARK, accent: "gold" });
 
   // Caminhos (o da glicose nunca passa pela bomba, em X_PUMP).
   const NA_IN = [
@@ -427,9 +457,8 @@ export function mount(canvas, ctx = {}) {
   const GLC_OUT = [
     [X_GLUT + 0.05, CY_BOT + 0.45, LANE_Z - 0.05],
     [X_GLUT, CY_BOT + 0.2, LANE_Z],
-    [X_GLUT, CY_BOT - 0.25, LANE_Z],
-    [X_GLUT - 0.05, CAP_Y + 0.05, 0.05],
-    [CX0 - 0.35, CAP_Y, 0.05], // o sangue corre para a esquerda, para longe da bomba
+    [X_GLUT, CAP_Y + CAP_R + 0.05, LANE_Z],
+    [X_GLUT - 0.05, CAP_Y, CAP_Z], // entra no vaso e some dentro dele
   ];
   const NA_OUT = [
     [X_PUMP - 0.12, CY_BOT + 0.6, LANE_Z],
@@ -497,6 +526,10 @@ export function mount(canvas, ctx = {}) {
       // célula ainda quase sem glicose. Enquanto a glicose entra, o passo mostra a célula no patamar que o modelo
       // alcança em poucos segundos (PLATEAU = taxa de entrada / taxa do GLUT2 = (100/courseSeconds)/0,5 ≈ 3,3% com o curso de 60 s). Só o desenho; o modelo
       // e a telemetria seguem iguais (deslocamento de fase da armadilha 24).
+      // Linhas de zoom só com a marca da vilosidade dentro do quadro; fora dele ficariam soltas, vindo da borda.
+      const mk = stage.projectAnchor("vilosidade");
+      const cw = canvas.clientWidth || 1;
+      wedge.visible = Boolean(mk?.visible) && mk.x > cw * 0.04 && mk.x < cw * 0.96;
       const cellShown = step?.step === 4 && sim.state === "absorvendo" ? Math.max(cellPct, PLATEAU) : cellPct;
 
       // Densidades: lúmen de glicose segue lumenPct; Na⁺ de dentro segue naInMEq (16 = Na⁺ do quimo);

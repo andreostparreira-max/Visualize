@@ -62,7 +62,7 @@
     "O modelo ignora frutose e GLUT5, galactose em detalhe, aminoácidos, água e cloreto, as junções entre as células e a regulação hormonal; ignora também o potencial de membrana, que no Lehninger é a segunda fonte de energia do simporte, ao lado da diferença de concentração de Na⁺.",
     "Não representa o tempo real de absorção, quanto de glicose se absorve numa refeição nem a variação entre pessoas.",
     "Trocar o cenário ou o controle recalcula o curso desde o início do passo.",
-    "O 2D é um esquema de compartimentos, não um desenho da vilosidade: lúmen, enterócito, sangue e linfa são caixas lado a lado, sem escala, e «Sangue» e «Linfa» lado a lado não representam a anatomia; há 7 microvilosidades desenhadas, em vez de até 1.000 por célula.",
+    "O 2D é um esquema de compartimentos, não um desenho da vilosidade: lúmen, enterócito e vasos são caixas em sequência, da esquerda para a direita, sem escala, e «Sangue» em cima de «Linfa» não representa a anatomia; há 7 microvilosidades desenhadas, em vez de até 1.000 por célula.",
     "No 2D, a bomba fica na borda basolateral de baixo, e as setas de Na⁺ e K⁺ passam por ela sem apontar para um compartimento; um tubo só leva Na⁺ e glicose pelo SGLT1, sem proporção, e a velocidade das contas e o número de tubos são ilustrativos.",
     "No 2D, o SGLT1 continua aceso até o gradiente cair a 0,1 do inicial, cerca de 23 s depois de a bomba parar, embora a entrada já seja pequena; a curva é o curso do modelo, não uma medida.",
     "No celular (360×640), as chamadas dos passos 0 e 2 ficam sob a legenda, e no passo «Quando a bomba para» o cartão do desafio e a legenda cobrem quase toda a cena.",
@@ -608,7 +608,7 @@
         1,
         2
       ],
-      "text": "O desenho 2D é um esquema de compartimentos, não um desenho da vilosidade: lúmen, enterócito, sangue e linfa aparecem como caixas lado a lado, sem escala; a célula tem 7 microvilosidades desenhadas, em vez de até 1.000; e a bomba fica na borda basolateral de baixo, com as setas de Na⁺ e K⁺ passando por ela sem apontar para um compartimento.",
+      "text": "O desenho 2D é um esquema de compartimentos, não um desenho da vilosidade: lúmen, enterócito e vasos aparecem como caixas em sequência, da esquerda para a direita, sem escala; a célula tem 7 microvilosidades desenhadas, em vez de até 1.000; e a bomba fica na borda basolateral de baixo, com as setas de Na⁺ e K⁺ passando por ela sem apontar para um compartimento.",
       "basis": "scene.mjs (Engine C): nós «lumen», «celula», «sangue» e «lacteo» em caixas; 7 microvilosidades na membrana apical; membrana basolateral à direita e nas bordas de cima e de baixo; a bomba na borda de baixo, com Na⁺ saindo para baixo e K⁺ entrando para cima. O nó «Na⁺ na célula» mostra o valor de sódio do modelo. Apoia «O desenho mostra um enterócito fora de escala» (passo 0) e «O desenho mostra bem menos microvilosidades» (passo 1)."
     },
     {
@@ -617,7 +617,7 @@
       "steps": [
         0
       ],
-      "text": "No 2D, «Sangue» (capilares) e «Linfa» (vaso linfático) são duas caixas lado a lado à direita da célula; a posição delas não representa a anatomia da vilosidade. O texto do Guyton fala de um sistema vascular para o sangue portal e de um lácteo central, e não diz onde ficam os capilares.",
+      "text": "No 2D, «Sangue» (capilares) e «Linfa» (vaso linfático) são duas caixas à direita da célula, uma em cima da outra; a posição delas não representa a anatomia da vilosidade. O texto do Guyton fala de um sistema vascular para o sangue portal e de um lácteo central, e não diz onde ficam os capilares.",
       "basis": "scene.mjs: nós «sangue» (sublabel «capilares») e «lacteo» (sublabel «vaso linfático»), empilhados à direita da membrana basolateral. Nenhuma frase da lição diz onde ficam os capilares (claim vasos)."
     },
     {

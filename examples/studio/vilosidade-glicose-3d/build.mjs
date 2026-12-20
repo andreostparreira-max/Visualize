@@ -89,7 +89,7 @@ const ENGINE_A = [
   {
     focus: ["bomba", "sglt1", "glut2", "na", "k", "glicose"],
     accents: { bomba: "orange", sglt1: "cobalt", glut2: "teal" },
-    camera: { preset: "celula" },
+    camera: { preset: "desafio" },
     targets: ["na", "sglt1"],
     place: ["right", "right"],
   },

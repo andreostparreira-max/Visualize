@@ -52,7 +52,7 @@ const CAM_DESAFIO = { preset: "desafio", zoom: 0.75 };
 // `label` escolhe qual das chamadas do lesson.mjs, `target` a âncora).
 const ENGINE_C = [
   {
-    focus: ["lumen", "celula", "sangue", "lacteo"],
+    focus: ["lumen", "celula", "membrana_apical", "basolateral", "sangue", "lacteo"],
     accents: { sangue: "ember", lacteo: "cobalt" },
     label: 0, target: "lacteo_bottom", place: "bottom",
   },
@@ -69,7 +69,7 @@ const ENGINE_C = [
   {
     focus: ["lumen", "sglt1", "p_lumen", "p_sglt_na", "p_glc", "na_dentro", "membrana_apical"],
     accents: { sglt1: "cobalt", na_dentro: "orange" },
-    label: 0, target: "p_lumen", place: "top", // no tubo que chega ao SGLT1: a linha não corre sobre a membrana
+    label: 0, target: "sglt1_top", place: "right", // à direita do SGLT1, no miolo da célula: nem sobre o lúmen nem sobre a membrana
   },
   {
     focus: ["glut2", "p_glc", "p_glut2", "sangue", "basolateral", "curva"],

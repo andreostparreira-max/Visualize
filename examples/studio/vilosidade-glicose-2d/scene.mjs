@@ -1,7 +1,7 @@
 import { createEditorialStage } from "../../../src/studio/engine-c.ts";
 import { LIMITS, simModel } from "../vilosidade-glicose-3d/model.mjs";
 
-// Vilosidade e glicose, Engine C: lúmen, enterócito e sangue lado a lado. A membrana apical (com a borda em escova)
+// Vilosidade e glicose, Engine C: lúmen, enterócito e vasos em sequência, da esquerda para a direita. A membrana apical (com a borda em escova)
 // fica à esquerda da célula e a basolateral à direita e nas bordas de cima e de baixo. Lição irmã: examples/studio/vilosidade-glicose-3d.
 // Os tubos ficam por baixo dos nós no Engine C, por isso a célula é só o contorno de membranas e o miolo fica livre.
 const CAMERA_PRESETS = {
@@ -92,14 +92,16 @@ export function mount(canvas, ctx = {}) {
       const glutRate = Math.max(0.15, Math.min(1, cellPct / plateau));
 
       // Contorno da célula: as barras primeiro (ordem de criação = ordem de desenho), os transportadores por cima.
+      // Microvilosidades antes da membrana apical e entrando nela: a barra cobre a raiz, e elas saem da membrana sem vão.
+      for (const m of MV) node(m.id, { x: 196, y: m.y, w: 50, h: 9, value: "", accent: "teal" }, true, "microvilosidades");
       node("membrana_apical", { x: 236, y: 40, w: 12, h: 210, value: "", accent: "gold" }, true);
       node("membrana_basal", { x: 652, y: 40, w: 12, h: 210, value: "", accent: "gold" }, true, "basolateral");
       node("lateral_sup", { x: 236, y: 40, w: 428, h: 10, value: "", accent: "gold" }, true, "basolateral");
       node("lateral_inf", { x: 236, y: 240, w: 428, h: 10, value: "", accent: "gold" }, true, "basolateral");
-      for (const m of MV) node(m.id, { x: 206, y: m.y, w: 30, h: 8, value: "", accent: "teal" }, true, "microvilosidades");
 
       node("lumen", { x: 20, y: 40, w: 120, h: 210, value: "Lúmen", sublabel: "quimo" }, lumenPct > 0);
-      node("celula", { x: 300, y: 54, w: 140, h: 30, value: "Enterócito" }, true);
+      // Rótulo acima do contorno, como título da célula: o miolo fica livre para as chamadas dos passos 3 e 5.
+      node("celula", { x: 380, y: 4, w: 140, h: 30, value: "Enterócito" }, true);
       node("sglt1", { x: 196, y: 88, w: 100, h: 54, value: "SGLT1", sublabel: "Na⁺ + glicose", accent: "cobalt" }, sgltOn);
       node("glut2", { x: 610, y: 88, w: 96, h: 54, value: "GLUT2", sublabel: "glicose", accent: "teal" }, glutOn);
       node("na_dentro", { x: 462, y: 140, w: 116, h: 46, value: `${Math.round(naIn)} mEq/L`, sublabel: "Na⁺ na célula", accent: "orange" }, true);
