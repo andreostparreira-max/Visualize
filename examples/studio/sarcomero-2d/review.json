@@ -1,0 +1,583 @@
+{
+  "reviewer": "independent",
+  "round": 4,
+  "htmlSha256": "c4deacf203deb044c78d3a1ae56f1664b1beb2bb95374b469d2fd9aadf2f6bda",
+  "modelSha256": "5c17f124f3cec5a1525cedc21a24bbcc014800edd47c4c13d4e5c5d63045ee1b",
+  "shotSha256s": {
+    "step0-light.png": "86e9799c72c49df407d723fd513fcc38b000a588ce6b6f463b06d00ea2efc3cf",
+    "step0-dark.png": "a679fec9cb27c946480ae1496c28ff48fbd228810cf8d89e4a947631c00da28c",
+    "mid-focus.png": "a9bf89671066bbcb6cf9079f93a7c946a92a17aee13c08350b63b3c4004f6d2b",
+    "final-step.png": "059c0091e2428514daf3bacfc843bc8d400aeca987f8773fe90cae79d424fc93"
+  },
+  "sceneId": "sarcomero-2d",
+  "conceptual": {
+    "meaning": {
+      "sarcomero/guyton-cap6-sarcomero-2um": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 373: the portion of the myofibril (or whole fibre) between two successive Z lines is the sarcomere. Definitional, no conditions.",
+        "context": "Same paragraph continues that in the contracted fibre (Fig. 6.5 bottom) the sarcomere is about 2 um; that sentence is not used by this claim.",
+        "challenge": "The same paragraph calls ~2 um the contracted length, while p. 398 calls ~2 um the resting length; this internal Guyton tension does not touch the definition but matters for inicio-22."
+      },
+      "filamentos/guyton-cap6-filamento-actina": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 387: actin filament bases firmly inserted in the Z lines; ends project both ways into spaces between myosin molecules (Fig. 6.5).",
+        "context": "Paragraph on the actin filament (G-actin, ADP active sites every 2.7 nm, length ~1 um). Skeletal muscle, no species.",
+        "challenge": "\"saem das linhas Z\" is a fair paraphrase of \"bases inseridas nas linhas Z\"; it would be wrong only if read as actin being produced by the Z line, which no learner sentence implies."
+      },
+      "filamentos/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "Lehninger p. 181 (PDF 211): the sarcomere consists of bundles of thick filaments interdigitated at both ends with bundles of thin filaments.",
+        "context": "Same page: thick filaments are the centre of the contractile unit (p. 180), the M line lies at the centre of the thick filaments, and the Z disc anchors the thin filaments.",
+        "challenge": "The quoted sentence alone does not say 'in the centre'; that wording is backed by the neighbouring sentences (centre of the contractile unit; M line), so no scope drift."
+      },
+      "fino-grosso/lehninger-filamento-grosso": {
+        "relation": "supports",
+        "scope": "Lehninger p. 180 (PDF 210): in muscle cells myosin molecules aggregate to form thick filaments.",
+        "context": "Continues: several hundred myosin molecules form a bipolar structure, heads projecting from each end.",
+        "challenge": "None material; narration says only 'os grossos, de miosina'."
+      },
+      "fino-grosso/lehninger-filamento-fino": {
+        "relation": "supports",
+        "scope": "Lehninger p. 181 (PDF 211): thin filament = F-actin plus troponin and tropomyosin.",
+        "context": "Paragraph on actin polymerisation; actin ATP hydrolysis is only for assembly, not contraction energy.",
+        "challenge": "Narration 'filamentos finos, de actina' drops troponin/tropomyosin; acceptable because the claim text keeps them and step 1 states the Ca/regulatory part is out of scope."
+      },
+      "comprimentos/guyton-cap6-filamento-miosina": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 385: total length of each myosin filament is uniform, 'quase exatamente 1,6 micrometro'.",
+        "context": "Next sentence: no heads in the central ~0.2 um.",
+        "challenge": "The 2D label prints '1,60 um', a second decimal the source does not give; it is a model value marked 'fixa neste modelo', so it is a precision nit, not a factual error."
+      },
+      "comprimentos/guyton-cap6-filamento-actina": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 387: each actin filament about 1 um long.",
+        "context": "Hedged 'cerca de'. Claim keeps the hedge.",
+        "challenge": "Not shown in the 2D drawing; only an evidence claim. Consistent with the model geometry (2 x 1 um + 0.2 um bare zone = 2.2 um, point C)."
+      },
+      "deslizamento/guyton-cap6-filamentos-deslizantes": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 381-382, Fig. 6.5 contracted state: actin pulled in between myosin, maximal overlap; Z lines pulled by actin up to the ends of the myosin filaments.",
+        "context": "Describes relaxed vs contracted states of one sarcomere; concludes 'mecanismo de filamentos deslizantes'.",
+        "challenge": "Narration step 0 says 'em direcao as pontas' (weaker than 'ate as extremidades'), which is within scope; the full contact is stated in step 4."
+      },
+      "deslizamento/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "Lehninger p. 181: the interdigitated arrangement allows the filaments to slide past each other, causing progressive shortening of sarcomeres.",
+        "context": "Mechanism deferred to Fig. 5-30/5-31.",
+        "challenge": "O Lehninger adia o mecanismo para a Fig. 5-30/5-31 e não diz quem puxa quem; a frase só sustenta que o deslizamento encurta o sarcômero, não a direção das linhas Z, que vem do Guyton."
+      },
+      "banda-i/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "Lehninger Fig. 5-29 legend end (p. 181): when muscle contracts, I bands narrow and Z discs come closer (EM of relaxed vs contracted muscle).",
+        "context": "'Disco Z' (Lehninger) = 'linha Z' (Guyton).",
+        "challenge": "Statement is about whole-muscle micrographs; the narration applies it to one sarcomere in contraction, which is the same phenomenon."
+      },
+      "banda-a/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "Lehninger p. 181: the darker A band extends the length of the thick filament and includes the overlap region.",
+        "context": "I band contains only thin filaments and is bisected by the Z disc; A band bisected by the M line.",
+        "challenge": "The source does not say the A band stays constant; that is claim banda-a-modelo (derived), correctly kept separate."
+      },
+      "inicio-22/guyton-cap6-comprimento-tensao": {
+        "relation": "limited",
+        "scope": "Guyton PDF p. 395-396, Fig. 6.9 (modified from Gordon, Huxley & Julian 1964, single vertebrate striated fibres): at ~2.2 um actin already overlaps all cross-bridges but has not reached the myosin centre. The text does not name this point; the figure (checked as image) labels C at roughly 2.1-2.2 um.",
+        "context": "Text names D (no overlap), B (~2 um), A (~1.65 um); C is only in the figure. Lengths are 'cerca de'.",
+        "challenge": "The source never makes 2.2 um a starting or 'relaxed' length; the lesson says so explicitly ('escolha do modelo'), hence limited, not supports."
+      },
+      "inicio-22/guyton-cap6-comprimento-repouso": {
+        "relation": "limited",
+        "scope": "Guyton PDF p. 398 (Fig. 6.10, whole muscle): at normal resting length, sarcomere ~2 um; active tension falls beyond ~2.2 um.",
+        "context": "Whole-muscle length-tension, not single fibre.",
+        "challenge": "Guyton p. 373 calls ~2 um the contracted sarcomere length; the book is internally inconsistent about what ~2 um is. The claim cites only p. 398 for 'repouso', without flagging p. 373."
+      },
+      "pontes-actina/guyton-cap6-filamentos-deslizantes": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 382: the sliding is caused by forces generated by interaction of myosin cross-bridges with actin filaments.",
+        "context": "Continues: forces inactive at rest, activated by Ca from the SR after an action potential; energy from ATP.",
+        "challenge": "Narration omits the Ca activation here but states in the same step that Ca is out of scope."
+      },
+      "zona-sem-cabecas/guyton-cap6-filamento-miosina": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 385-386: no cross-bridge heads in the centre of the myosin filament over ~0.2 um, because the hinged arms extend away from the centre.",
+        "context": "Same paragraph as the 1.6 um length.",
+        "challenge": "Narration says 'no centro do filamento, numa regiao de cerca de 0,2 micrometro' - same hedge and unit. The 2D does not draw it (disclosed in basis)."
+      },
+      "atpase/guyton-cap6-filamento-miosina": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 386: the head functions as an ATPase; this lets it cleave ATP and use energy from the high-energy phosphate bond to energise contraction.",
+        "context": "'Como explicado posteriormente' points to the p. 392-395 cycle.",
+        "challenge": "Narration 'usa essa energia para a contracao' is a faithful compression."
+      },
+      "sitios-supostos/guyton-cap6-ciclo-atp": {
+        "relation": "limited",
+        "scope": "Guyton PDF p. 393, step 2 (inside the 'Acredita-se que a seguinte sequencia...' hedge): when troponin-tropomyosin binds Ca, actin active sites are uncovered and heads bind.",
+        "context": "Regulation is the source's trigger; the lesson removes it by assumption.",
+        "challenge": "Source supports only the Ca mechanism description; 'already uncovered' is a scope choice of the lesson, correctly labelled illustrative."
+      },
+      "novo-atp/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 394, step 4: a new ATP binds where ADP left; this binding detaches head from actin. Under the 'Acredita-se' hedge for steps 1-6.",
+        "context": "Follows ADP+Pi release after tilt.",
+        "challenge": "The hedge is dropped in narration, but Lehninger states the same step without hedge, so the unhedged sentence is within scope."
+      },
+      "novo-atp/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Lehninger p. 182, step 1: ATP binds myosin, a cleft opens, disrupting the actin-myosin interaction and releasing actin. Unhedged.",
+        "context": "Four-step cycle (Fig. 5-31).",
+        "challenge": "O Lehninger descreve a abertura de uma fenda na miosina como o meio do desprendimento; a narração omite a fenda, o que simplifica sem mudar o efeito (a actina é liberada)."
+      },
+      "clivagem-apos-soltar/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 394, step 5: after the head separates from actin, the new ATP is cleaved to start the next cycle. Hedged sequence.",
+        "context": "Step 1 also says cleavage is immediate.",
+        "challenge": "O passo 1 do Guyton diz que a ATPase cliva o ATP imediatamente; lido junto com o passo 5, «então» indica ordem, não um intervalo longo entre soltar e clivar."
+      },
+      "clivagem-apos-soltar/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Lehninger p. 182, steps 1 then 2: ATP binds and releases actin; then ATP is hydrolysed.",
+        "context": "Sequential steps; unhedged.",
+        "challenge": "As etapas 1 e 2 do Lehninger são numeradas, mas o texto não dá tempo entre elas; a ordem sustenta o «então» da narração, não uma duração."
+      },
+      "armada/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 393, step 1: head ATPase immediately cleaves ATP but leaves ADP + phosphate bound; head extends perpendicular, not yet bound to actin. Hedged.",
+        "context": "'Ion fosfato' = Pi.",
+        "challenge": "No Guyton o passo 1 ocorre «antes do início da contração», e a mesma retenção de ADP e fosfato vale no passo 5; a narração a aplica dentro do ciclo, o que o passo 6 confirma."
+      },
+      "armada/lehninger-figura-5-31": {
+        "relation": "supports",
+        "scope": "Lehninger Fig. 5-31 step 2 (p. 183): with ATP hydrolysis a conformational change occurs; ADP and Pi remain associated with the head. Unhedged.",
+        "context": "Figure caption, consistent with text p. 182.",
+        "challenge": "A legenda diz «permanecem associados», sem dizer por quanto tempo; a etapa 3 mostra que o Pi sai ao ligar à actina, ponto em que o Lehninger diverge do Guyton (pi-momento)."
+      },
+      "rearme/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 394, step 5: the energy re-tilts the head to its perpendicular condition, ready for the new power cycle. Hedged sequence.",
+        "context": "Narration attributes it ('Segundo o Guyton, acredita-se'), preserving the hedge.",
+        "challenge": "None; hedge and attribution kept."
+      },
+      "rearme/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Lehninger p. 182, step 2: hydrolysis causes a conformational change to a 'high-energy' state that moves the head and changes its orientation relative to the thin filament.",
+        "context": "No angle given.",
+        "challenge": "Narration's unattributed 'a energia da clivagem muda a orientacao da cabeca' matches this unhedged sentence exactly in scope."
+      },
+      "mola/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 393-394, step 3: the energy for the power stroke is already stored, like a cocked spring, by the conformational change when ATP was cleaved.",
+        "context": "Analogy inside the hedged sequence.",
+        "challenge": "Narration says the head 'fica armada como uma mola' (the head is cocked) rather than 'energy stored like a cocked spring'; same image, acceptable as analogy."
+      },
+      "mola/lehninger-actina-miosina": {
+        "relation": "limited",
+        "scope": "Lehninger p. 182: hydrolysis yields a 'high-energy' conformational state.",
+        "context": "No spring analogy.",
+        "challenge": "Supports only the high-energy state, not the analogy; claim text says so."
+      },
+      "ligacao/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 393, step 2: once sites are uncovered (Ca), heads bind to them. Hedged.",
+        "context": "Step 6 also: the tilted (energised) head binds a new active site.",
+        "challenge": "Ca-dependent in the source; the lesson assumes sites uncovered (sitios-supostos)."
+      },
+      "ligacao/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Lehninger p. 182: myosin then binds weakly to an F-actin subunit closer to the Z disc.",
+        "context": "Binding strengthened after Pi release (step 3).",
+        "challenge": "The 2D ring sublabel for this state reads 'cabeca presa a actina' while Lehninger calls this binding weak; wording nit only."
+      },
+      "golpe/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 393, step 3: binding causes a conformational change, tilting the head toward the arm and supplying force to pull actin. Hedged.",
+        "context": "Narration keeps 'Segundo o Guyton, acredita-se'.",
+        "challenge": "O Guyton credita a inclinação à própria ligação e diz que a energia vem da mola armada; quem leia «a ligação mude a forma» como fonte de energia erra, mas a narração não afirma isso."
+      },
+      "golpe/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Lehninger p. 182, step 4: power stroke; head returns to original conformation, changing orientation to pull its tail toward the Z disc.",
+        "context": "Unhedged; frame is thick filament moving over thin.",
+        "challenge": "Lehninger describes the tail pulled toward Z (thick filament moving), Guyton actin pulled; same relative motion."
+      },
+      "adp-depois/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 394, step 4: once the head tilts, release of ADP and phosphate is permitted. Hedged; no ADP/Pi order.",
+        "context": "Then new ATP binds.",
+        "challenge": "'Permitida' after tilt is permission, not timing; adequately matches 'sai depois do golpe'."
+      },
+      "adp-depois/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Lehninger p. 182: power stroke ... 'O ADP e entao liberado para completar o ciclo'. Unhedged.",
+        "context": "Fig. 5-31 step 4 caption says 'ADP e liberado no processo' (during), slightly looser than the text.",
+        "challenge": "The figure wording could be read as ADP release during the stroke; minor, not a contradiction of 'after'."
+      },
+      "gatilho-golpe/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 393, step 3: binding itself causes the conformational change/tilt. Hedged.",
+        "context": "Guyton side of the dispute.",
+        "challenge": "In Lehninger binding causes Pi release which triggers the stroke, so both chains start with binding; the divergence is the proximate trigger, which is what the claim says."
+      },
+      "gatilho-golpe/lehninger-figura-5-31": {
+        "relation": "disagrees",
+        "scope": "Lehninger Fig. 5-31 step 4 (p. 183): Pi release triggers the power stroke.",
+        "context": "Step 3: the head binds the thin filament, causing Pi release.",
+        "challenge": "Disagrees with Guyton's proximate trigger; the claim reports this disagreement accurately and the narration takes no side."
+      },
+      "pi-momento/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 394, step 4: ADP and phosphate release permitted after the tilt.",
+        "context": "Posição do Guyton, dentro da sequência introduzida por «Acredita-se»: ADP e fosfato saem juntos, liberados depois da inclinação, e só então o novo ATP se liga.",
+        "challenge": "The 2D lights the ADP and Pi exit pipes together in the stroke phase, visually following Guyton; disclosed in limits/claim."
+      },
+      "pi-momento/lehninger-actina-miosina": {
+        "relation": "disagrees",
+        "scope": "Lehninger p. 182, step 3: Pi released before the stroke, closing the cleft and strengthening binding; ADP released after.",
+        "context": "Opposes Guyton's order.",
+        "challenge": "Genuine textbook divergence; correctly flagged as disputed."
+      },
+      "pi-momento/lehninger-figura-5-31": {
+        "relation": "disagrees",
+        "scope": "Lehninger Fig. 5-31 steps 3-4: binding causes Pi release; Pi release triggers the stroke; ADP released in the process.",
+        "context": "Same position as the text.",
+        "challenge": "A legenda reforça o texto da p. 182 (Pi sai na ligação, antes do golpe) e diz que o ADP sai «no processo»; a divergência com o Guyton sobre o Pi é real e não depende de leitura."
+      },
+      "presa/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Lehninger p. 182: when ATP is not bound to myosin, one face of the head binds tightly to actin.",
+        "context": "Opening of the cycle description.",
+        "challenge": "Narration drops 'uma face'; no change in meaning for the learner."
+      },
+      "rigor/guyton-cap6-rigor": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 427: some hours after death all muscles enter contracture (rigor mortis); the rigidity results from loss of all ATP, needed to separate cross-bridges from actin during relaxation. Verified on the page; the 'fi' ligature fix in the snapshot is correct.",
+        "context": "Muscles stay rigid until proteins deteriorate ~15-25 h later.",
+        "challenge": "Guyton calls it a contracture (muscles contract); the lesson does not show that, and says so in limits."
+      },
+      "rigor/lehninger-problema-13-rigor": {
+        "relation": "supports",
+        "scope": "Lehninger p. 185 problem 13 statement: when a vertebrate dies its muscles stiffen because deprived of ATP.",
+        "context": "Exercise prompt, not exposition.",
+        "challenge": "Secondary support only; does not say 'all ATP' nor the relaxation mechanism."
+      },
+      "curso-z/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 394-395, end of step 6: process repeats until actin pulls the Z membrane against the myosin ends or the load is too great for more traction. Hedged sequence.",
+        "context": "Guyton p. 396 adds that contraction can continue to shorter lengths with crumpled myosin ends.",
+        "challenge": "Narration 'ele encurta ate as linhas Z encostarem' follows 'Neste modelo' and keeps the load condition; the p. 396 continuation is disclosed in limits."
+      },
+      "curso-z/guyton-cap6-filamentos-deslizantes": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 381-382: in the contracted state Z lines were pulled up to the myosin ends. Unhedged.",
+        "context": "Describes an end state, not the repeat condition or load.",
+        "challenge": "Supports the end point only, not the 'or until the load is too great' clause."
+      },
+      "encosto-165/guyton-cap6-comprimento-tensao": {
+        "relation": "supports",
+        "scope": "Guyton PDF p. 396: as sarcomere goes from 2 um to ~1.65 um at point A, force falls; at that point the Z lines touch the myosin ends. Fig. 6.9 from single vertebrate striated fibres (Gordon, Huxley & Julian 1964).",
+        "context": "The redrawn figure places A at roughly 1.5-1.6 um; the text value 1.65 is the claim basis.",
+        "challenge": "Single-fibre vertebrate data; claim states that scope."
+      }
+    },
+    "claimChecks": {
+      "sarcomero": {
+        "verdict": "supported",
+        "reason": "Exact definition; narration sentence identical in scope. 'Linha Z' callout points to the left Z bar in step0-light.png.",
+        "citations": {
+          "guyton-cap6-sarcomero-2um": "PDF p. 373, first sentence of the paragraph (verified with pdftotext): sarcomere = portion between two successive Z lines."
+        }
+      },
+      "filamentos": {
+        "verdict": "supported",
+        "reason": "Actin anchored at Z lines (Guyton) and thick filaments central, interdigitated with thin at both ends (Lehninger). The 2D shows bands, not filaments; no contradiction.",
+        "citations": {
+          "guyton-cap6-filamento-actina": "PDF p. 387: bases inserted in Z lines, ends between myosin.",
+          "lehninger-sarcomero-bandas": "p. 181 (PDF 211): thick bundles interdigitated at both ends with thin bundles."
+        }
+      },
+      "fino-grosso": {
+        "verdict": "supported",
+        "reason": "Both sentences verbatim on the cited pages. Narration simplification (thin = actin) is covered by the claim text and step 1 scope statement.",
+        "citations": {
+          "lehninger-filamento-grosso": "p. 180 (PDF 210): myosin aggregates into thick filaments.",
+          "lehninger-filamento-fino": "p. 181 (PDF 211): thin filament = F-actin + troponin + tropomyosin."
+        }
+      },
+      "comprimentos": {
+        "verdict": "supported",
+        "reason": "Both lengths verbatim with hedges ('quase exatamente', 'cerca de'). Model uses 1.6; 2D label '1,60 um' adds a decimal (nit).",
+        "citations": {
+          "guyton-cap6-filamento-miosina": "PDF p. 385: myosin filament ~1.6 um, uniform.",
+          "guyton-cap6-filamento-actina": "PDF p. 387: actin filament ~1 um."
+        }
+      },
+      "deslizamento": {
+        "verdict": "supported",
+        "reason": "Guyton Fig. 6.5 text + Lehninger p. 181 give exactly: actin pulled in between myosin, Z lines pulled to myosin ends, sliding shortens sarcomere.",
+        "citations": {
+          "guyton-cap6-filamentos-deslizantes": "PDF p. 381-382, contracted state of Fig. 6.5.",
+          "lehninger-sarcomero-bandas": "p. 181: sliding causes progressive sarcomere shortening."
+        }
+      },
+      "banda-i": {
+        "verdict": "supported",
+        "reason": "Verbatim legend sentence; narration 'a banda I se estreita' same scope. Model: bandaIUm = L - 1.6 decreases monotonically.",
+        "citations": {
+          "lehninger-sarcomero-bandas": "Fig. 5-29 legend end, p. 181."
+        }
+      },
+      "banda-a": {
+        "verdict": "supported",
+        "reason": "Verbatim; narration 'A banda A tem o comprimento do filamento grosso' same scope.",
+        "citations": {
+          "lehninger-sarcomero-bandas": "p. 181: A band spans the thick-filament length."
+        }
+      },
+      "banda-a-modelo": {
+        "verdict": "supported",
+        "reason": "Derived and model-scoped ('neste modelo'). model.mjs returns bandaAUm = LIMITS.myosinUm = 1.6 for every t and atpEnd. Inference (filaments do not change length while sliding) is sound and the claim states it is not a source sentence.",
+        "citations": {}
+      },
+      "inicio-22": {
+        "verdict": "qualified",
+        "reason": "Illustrative model choice, explicitly flagged in narration ('neste modelo') and limits. 2.2 um is the Fig. 6.9 point where actin overlaps all cross-bridges (C in the figure image); it is not a rest length. Minor: Guyton p. 373 calls ~2 um the contracted length while p. 398 calls ~2 um rest; the claim cites only p. 398.",
+        "citations": {
+          "guyton-cap6-comprimento-tensao": "PDF p. 395, Fig. 6.9 text: ~2.2 um, all cross-bridges overlapped; figure labels C there.",
+          "guyton-cap6-comprimento-repouso": "PDF p. 398, Fig. 6.10: normal resting sarcomere ~2 um (whole muscle)."
+        }
+      },
+      "pontes-actina": {
+        "verdict": "supported",
+        "reason": "Verbatim; narration same scope.",
+        "citations": {
+          "guyton-cap6-filamentos-deslizantes": "PDF p. 382, sentence after Fig. 6.5."
+        }
+      },
+      "zona-sem-cabecas": {
+        "verdict": "supported",
+        "reason": "Verbatim with hedge and unit kept.",
+        "citations": {
+          "guyton-cap6-filamento-miosina": "PDF p. 385-386."
+        }
+      },
+      "atpase": {
+        "verdict": "supported",
+        "reason": "Verbatim function statement; narration compression faithful.",
+        "citations": {
+          "guyton-cap6-filamento-miosina": "PDF p. 386, 'Atividade de ATPase da cabeca da miosina'."
+        }
+      },
+      "sitios-supostos": {
+        "verdict": "qualified",
+        "reason": "Scope assumption, labelled illustrative and stated in narration step 1. The Guyton Ca mechanism is correctly paraphrased (hedged sequence).",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, step 2."
+        }
+      },
+      "escala": {
+        "verdict": "qualified",
+        "reason": "Illustrative drawing description; verified in scene.mjs: PX = 320/um, A = 512 px, half I = (L-1.6)/2*320, Z bar 18 px = 0.056 um (claim's 'cerca de 0,06' correct). At 1.65 um the Z bar overlaps the A band by 1 px, hiding the I band (disclosed). Screenshots consistent (e.g. final-step at 2.20 um: I segment ~ 0.3 um + half bar). Note: step 1 narration 'O desenho nao esta em escala' is broader than this claim, which says the band scheme is to scale (nit).",
+        "citations": {}
+      },
+      "novo-atp": {
+        "verdict": "supported",
+        "reason": "Both books state it; Lehninger without hedge, so unhedged narration is in scope.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, step 4.",
+          "lehninger-actina-miosina": "p. 182 (PDF 212), step 1."
+        }
+      },
+      "clivagem-apos-soltar": {
+        "verdict": "supported",
+        "reason": "Order 'detach, then cleave' explicit in both books.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, step 5.",
+          "lehninger-actina-miosina": "p. 182, steps 1-2."
+        }
+      },
+      "armada": {
+        "verdict": "supported",
+        "reason": "Lehninger Fig. 5-31 step 2 states it unhedged; Guyton step 1 concurs.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, step 1.",
+          "lehninger-figura-5-31": "p. 183 (PDF 213), step 2."
+        }
+      },
+      "rearme": {
+        "verdict": "supported",
+        "reason": "Orientation change from Lehninger unhedged; perpendicular re-cocking attributed to Guyton with 'acredita-se' kept.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, step 5.",
+          "lehninger-actina-miosina": "p. 182, step 2."
+        }
+      },
+      "mola": {
+        "verdict": "qualified",
+        "reason": "Analogy (Guyton's own image) for Lehninger's high-energy state; presented as analogy ('como uma mola').",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393-394, step 3: energy stored 'como uma mola armada'.",
+          "lehninger-actina-miosina": "p. 182, step 2: 'alta energia' state."
+        }
+      },
+      "ligacao": {
+        "verdict": "supported",
+        "reason": "Binding of the energised head to an actin site in both books; Ca-dependence handled by sitios-supostos.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, step 2 (and step 6).",
+          "lehninger-actina-miosina": "p. 182, after step 2 (weak binding nearer the Z disc)."
+        }
+      },
+      "golpe": {
+        "verdict": "supported",
+        "reason": "Narration attributes the binding-causes-tilt account to Guyton with the hedge; Lehninger concurs that the bound head changes conformation and pulls.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, step 3.",
+          "lehninger-actina-miosina": "p. 182, step 4."
+        }
+      },
+      "adp-depois": {
+        "verdict": "supported",
+        "reason": "Both books place ADP release after the stroke (Lehninger text: 'O ADP e entao liberado'). Fig. 5-31 caption 'no processo' is looser (nit).",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, step 4.",
+          "lehninger-actina-miosina": "p. 182, end of step 4."
+        }
+      },
+      "gatilho-golpe": {
+        "verdict": "qualified",
+        "reason": "Disputed; both positions verified on the pages. Narration only signals the divergence and points to Evidencias; no side taken in text.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, step 3: binding causes tilt.",
+          "lehninger-figura-5-31": "p. 183, step 4: Pi release triggers the power stroke."
+        }
+      },
+      "pi-momento": {
+        "verdict": "qualified",
+        "reason": "Disputed; verified. 2D lights ADP and Pi exits together in the stroke phase (scene.mjs p_adp/p_pi active at phase 3), i.e. follows Guyton; disclosed in claim and limits.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, step 4.",
+          "lehninger-actina-miosina": "p. 182, step 3.",
+          "lehninger-figura-5-31": "p. 183, steps 3-4."
+        }
+      },
+      "presa": {
+        "verdict": "supported",
+        "reason": "Narration 'Sem ATP ligado, a cabeca fica presa a actina' matches 'uma face da cabeca se liga firmemente'.",
+        "citations": {
+          "lehninger-actina-miosina": "p. 182, second sentence of the section."
+        }
+      },
+      "rigor": {
+        "verdict": "supported",
+        "reason": "Narration matches Guyton sentence; 'apos a morte' compresses 'algumas horas apos a morte' without scope change. Contracture aspect disclosed in limits.",
+        "citations": {
+          "guyton-cap6-rigor": "PDF p. 427, 'Rigidez cadaverica'.",
+          "lehninger-problema-13-rigor": "p. 185, problem 13 statement (secondary)."
+        }
+      },
+      "travamento": {
+        "verdict": "qualified",
+        "reason": "Model extrapolation, flagged in narration ('Neste modelo') and limits. Recomputed: lockUm = 2.2 - 0.55*atpEnd/3 -> 2.2, 2.016667, 1.833333, 1.65; telemetry toFixed(2) gives 2,20 / 2,02 / 1,83 / 1,65. Locked state shows phase 3 ('presa no fim do golpe'), consistent with both books placing the nucleotide-free head after the stroke.",
+        "citations": {}
+      },
+      "curso-z": {
+        "verdict": "supported",
+        "reason": "Narration keeps the load condition and is framed in the model; Guyton states this end point (step 6 hedged, Fig. 6.5 unhedged). Further shortening (p. 396) disclosed in limits.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394-395, end of step 6.",
+          "guyton-cap6-filamentos-deslizantes": "PDF p. 381-382, contracted state."
+        }
+      },
+      "encosto-165": {
+        "verdict": "supported",
+        "reason": "Verbatim value, point A, single vertebrate fibre scope stated. Model minUm = 1.65; com-atp telemetry ends at 1,65 um.",
+        "citations": {
+          "guyton-cap6-comprimento-tensao": "PDF p. 396, Fig. 6.9 text."
+        }
+      },
+      "preset-com-atp": {
+        "verdict": "supported",
+        "reason": "atpEnd 3: lockT = 12 s, lockUm = 1.65, finalState linhas-z, label 'ate o fim'. Matches step0-light/mid-focus telemetry ('ATP ate o fim', encurtando).",
+        "citations": {}
+      },
+      "preset-sem-atp": {
+        "verdict": "supported",
+        "reason": "atpEnd 0: lockT = 0, so at t = 0 state = travado, sarcomereUm = 2.2, label 'acaba no inicio'. final-step.png shows 2,20 um, 'travado sem ATP', 'acaba no inicio'.",
+        "citations": {}
+      },
+      "niveis": {
+        "verdict": "qualified",
+        "reason": "Illustrative control (0..3, step 1); interpolation verified, not source numbers, as stated.",
+        "citations": {}
+      },
+      "ritmo": {
+        "verdict": "qualified",
+        "reason": "Illustrative timing; 1 s/phase and 12 s course verified in LIMITS. Each 4 s cycle shortens 0.1833 um total = ~92 nm per half sarcomere, matching the '~90 nm' limit vs Lehninger 5-10 nm.",
+        "citations": {}
+      },
+      "desafio": {
+        "verdict": "supported",
+        "reason": "checkSrc finalState==='travado' && atpEnd>=1 accepts exactly {1,2}; atpEnd 0 is travado but rejected (no shortening), atpEnd 3 is linhas-z. Prompt, success text and evidence ranges (1.66-2.19) agree.",
+        "citations": {}
+      }
+    },
+    "stepChecks": [
+      "Step 0 'O sarcomero encurta por deslizamento': every sentence sourced (sarcomero, filamentos, deslizamento, banda-i, banda-a) or model-scoped (banda-a-modelo, inicio-22 with 'neste modelo'). Units 'micrometros' correct. 2D: Z-I-A-I-Z order correct; A band 512 px fixed, labelled '1,60 um - fixa neste modelo'; left Z label hidden and replaced by the 'Linha Z' callout (step0-light.png at 1,71 um, encurtando, ATP ate o fim). No variant narration; entry preset keep.",
+      "Step 1 'A cabeca da miosina, diante da actina': pontes-actina, zona-sem-cabecas, atpase supported; Ca scope assumption stated. Callout 'Cabeca da miosina' on the ring. 'O desenho nao esta em escala' is shared 3D/2D copy and broader than the 2D, whose band scheme is to scale (nit). Entry preset com-atp.",
+      "Step 2 'Um novo ATP solta a cabeca; a clivagem a arma': sequence ATP binds -> detach -> cleave -> ADP+Pi stay bound -> orientation change, matches both books; Guyton-only perpendicular re-cocking is attributed with 'acredita-se'; spring is an analogy. mid-focus.png: Armada node active at 1,76 um (t = 9.6 s, phase floor(9.6)%4 = 1), ATP and 'ATP se liga' in focus; callout 'ATP, depois ADP + Pi'.",
+      "Step 3 'Ligada a actina, a cabeca inclina e puxa': binding/tilt attributed to Guyton with hedge; ADP after stroke supported by both; dispute over trigger and Pi timing announced without taking sides. 2D shifts the highlighted phase by +3 so entry lights 'Golpe de forca'; ADP and Pi exits light together in that phase (Guyton order, disclosed). Callout 'Golpe de forca'.",
+      "Step 4 'Sem ATP, a cabeca nao se solta': presa and rigor supported; lock is model-scoped; end point keeps the load condition. Entry preset sem-atp gives 2,20 um / travado sem ATP / acaba no inicio (final-step.png); Golpe node lit 'presa no fim do golpe', ATP 'acabou', ring pipes off, callout 'Cabecas presas a actina'. tryOut prompt, checkSrc and success text agree on {1/3, 2/3}."
+    ],
+    "caseChecks": {
+      "desafio-0": "atpEnd 0: lockT = 0; lockUm = 2.2 - 0 = 2.2; finalState travado; label 'acaba no inicio'; check fails (atpEnd < 1). accepted:false correct.",
+      "desafio-1": "atpEnd 1: lockUm = 2.2 - 0.55/3 = 2.2 - 0.183333 = 2.016667; travado; 'acaba a 1/3 do curso'; check passes. Correct.",
+      "desafio-2": "atpEnd 2: lockUm = 2.2 - 1.1/3 = 2.2 - 0.366667 = 1.833333; travado; 'acaba a 2/3 do curso'; check passes. Correct.",
+      "desafio-3": "atpEnd 3: lockUm = 2.2 - 0.55 = 1.65; finalState linhas-z; 'ate o fim'; check fails. accepted:false correct.",
+      "preset-sem": "sem-atp default atpEnd 0: lockUm 2.2, travado, 'acaba no inicio'. Correct.",
+      "preset-com": "com-atp default atpEnd 3: lockUm 1.65, linhas-z, 'ate o fim'. Correct.",
+      "banda-a": "bandaAUm = myosinUm = 1.6, independent of t and atpEnd. Correct.",
+      "fim-0": "t = 20 >= lockT 0: sarcomereUm 2.2, travado, bandaI = 2.2 - 1.6 = 0.6, bandaA 1.6. Correct.",
+      "fim-1": "lockT = 4 s; sarcomere at 4 s = 2.2 - 0.55*4/12 = 2.016667 = lockUm; t = 20: 2.016667, travado, bandaI 0.416667. Correct.",
+      "fim-2": "lockT = 8 s; 2.2 - 0.55*8/12 = 1.833333; travado; bandaI 0.233333. Correct.",
+      "fim-3": "lockT = 12 s; 2.2 - 0.55 = 1.65; state linhas-z; bandaI round6(1.65 - 1.6) = 0.05. Correct.",
+      "fim-sem-0": "variant sem-atp, params.atpEnd 0 overrides preset (num(params.atpEnd, preset)): 2.2, travado. Correct.",
+      "fim-sem-1": "params override: 2.016667, travado. Correct.",
+      "fim-sem-2": "params override: 1.833333, travado. Correct.",
+      "fim-sem-3": "params override atpEnd 3 in sem-atp: 1.65, linhas-z. Correct.",
+      "meio-curso": "t = 6 < lockT 12: 2.2 - 0.55*6/12 = 1.925, encurtando (cyclePhase floor(6)%4 = 2). Correct."
+    },
+    "status": "pass",
+    "summary": "Every sourced sentence was rechecked against the original PDFs and matches its source's scope, hedges and units; the Guyton/Lehninger divergences are disclosed rather than resolved, and model extrapolations are labelled. All 16 cases recompute exactly by hand, the challenge predicate matches its prompt and success text, and the 2D band geometry matches the model scale.",
+    "blockers": [],
+    "nits": [
+      "Step 1 narration 'O desenho nao esta em escala' (shared with 3D) is broader than claim 'escala', which says the 2D band scheme is to scale (320 px/um). Consider 'O anel do ciclo nao esta em escala' or 'so o esquema de bandas esta em escala' for the 2D.",
+      "2D A-band label '1,60 um' shows a second decimal the source ('quase exatamente 1,6') does not give; it is a model value marked 'fixa neste modelo', but '1,6 um' would match source precision.",
+      "Ring node 'Ligada' has sublabel 'cabeca presa a actina', the same word used for rigor ('Cabecas presas a actina'), while Lehninger calls this binding weak. Consider 'cabeca ligada a actina'.",
+      "Claim inicio-22 cites Guyton p. 398 (rest ~2 um) without noting that Guyton p. 373 calls ~2 um the contracted length; a one-line note in the basis would make the conflict visible.",
+      "adp-depois: Lehninger Fig. 5-31 caption says ADP is released 'no processo' (during the stroke), looser than the text's 'entao'; could be mentioned in the basis.",
+      "scene.mjs comment says the Z bar is '~0,05 um'; 18/320 = 0.056 um, so claim 'escala' ('cerca de 0,06') is right and the code comment is off (not learner-facing).",
+      "Labels name each half I band 'Banda I'; Lehninger says the Z disc divides the I band, so each side is half of one I band (claim escala says 'meia banda I')."
+    ],
+    "verifiedFacts": [
+      "All 14 source snapshots match their evidence sha256 under the repo's normalizeSource (NFC + whitespace collapse), and all 44 claim/source passages occur verbatim (src/evidence/source-proof.mjs verifySources: OK).",
+      "Guyton PDF pages checked with pdftotext: p. 373 (sarcomere definition), 381-382 (Fig. 6.5 sliding; cross-bridge forces), 385-386 (myosin 1.6 um; 0.2 um bare zone; ATPase), 387 (actin ~1 um; bases in Z lines), 392-395 (hedged steps 1-6, verbatim), 395-396 (2.2 um; 1.65 um point A; crumpling below), 398 (rest ~2 um, Fig. 6.10), 427 (rigor mortis; 'fi' ligature missing in PDF text, snapshot restoration correct).",
+      "Guyton Fig. 6.9 image (PDF p. 396) labels A, B, C, D; C sits near 2.1-2.2 um, B near 1.9-2.0, A near 1.5-1.6 (the redrawn figure is approximate; text gives 2.2 / 2 / 1.65).",
+      "Lehninger pages checked: PDF 210 (myosin aggregates into thick filaments), 211 (thin filament composition; A band = thick-filament length; I band narrows, Z discs approach; interdigitation and shortening), 212 (four-step cycle; ATP-free head binds tightly; 5-10 nm and 3-4 pN per cycle), 213 (Fig. 5-31: Pi release triggers the stroke), 215 (problem 13 rigor).",
+      "Guyton (binding causes the tilt; ADP+Pi released after) vs Lehninger (Pi released on binding, triggering the stroke; ADP after) is a genuine divergence; both agree ATP binding detaches the head and that hydrolysis precedes rebinding.",
+      "Geometry is consistent: 2 x 1 um actin + 0.2 um bare zone = 2.2 um (all cross-bridges overlapped); actin tips meet at ~2.0 um; Z touches myosin at ~1.65 um (1.6 um myosin + Z width), so model bandaI = L - 1.6 = 0.05 um at the end, equal to the Z-disc width that the Lehninger I band includes.",
+      "model.mjs (sha256 5c17f124..., embedded verbatim in the HTML): continuous at lockT, monotonic non-increasing in t, inputs clamped (atpEnd rounded to 0..3, t >= 0, non-finite values fall back to defaults), no NaN or Infinity paths.",
+      "dist/sarcomero-2d.html sha256 = c4deacf2... (matches the prompt); it contains the lesson narration, tryOut text and checkSrc verbatim; no embedded audio (no voice.json).",
+      "Illustrative pace: 0.55 um per 12 s and 4 s per drawn cycle means ~92 nm per half sarcomere per cycle, consistent with the disclosed limit (~90 nm vs Lehninger 5-10 nm)."
+    ]
+  },
+  "visual": {
+    "status": "pass",
+    "summary": "Correct medium: Engine C 2D tactile instrument look for a conceptual mechanism. The sarcomere band schematic is proportionally plausible. At 1,71 µm with the A band fixed at 1,60 µm, the half I bands are drawn as narrow capsules, and each Z line is centered on the outer edge of its I band. The 4-state cross-bridge loop reads clearly: ATP se liga -> Armada -> Ligada -> Golpe de força -> ATP se liga, with ADP/Pi released from Golpe de força. Every frame has at most 1 callout: Linha Z (step 0), 'ATP, depois ADP + Pi' (step 3), 'Cabeças presas à actina' (step 5). No label, leader or callout overlaps. Nothing clips behind the subtitle, the bottom dock or the challenge card; in the final step the layout moves right so it clears the card. Light and dark modes are both legible in the focused elements, and the ivory-on-obsidian tiles in dark mode are the intended token.",
+    "blockers": [],
+    "nits": [
+      "Ghosted context (step0 cycle cards; sarcomere in mid-focus and final-step) is very low contrast in light mode, about 1.5:1 for the monospace subtitles such as 'cabeça solta da actina'. This is intentional de-emphasis, but a slightly stronger ghost would keep the context readable.",
+      "The background dot grid shows through ghosted, semi-transparent tiles and lands on glyphs. '1,60 µm · fixa neste modelo' reads as '1;60' / 'ńeste' in mid-focus.png and final-step.png. An opaque tile fill under the faded content would fix it.",
+      "Step 0 light: the 'Linha Z' callout's leader and red dot end about 12 px above the top-left corner of the large 'Banda I' pill. They don't touch, but it is tight. The left large 'Linha Z' pill is also replaced by the small callout, so the left and right label rows are asymmetric (right side keeps a large 'Linha Z' pill).",
+      "Dark-mode ghosted cycle cards are a muddy mid-gray (#5x) with dark-gray text. They read as disabled rather than as context. A darker ghost fill closer to the obsidian backdrop would look cleaner.",
+      "The band label pills ('Banda I', 'Linha Z', about 44 px bold) are visually heavier than the step's actual callout. Consider reducing them so the callout reads as the focal annotation."
+    ]
+  }
+}

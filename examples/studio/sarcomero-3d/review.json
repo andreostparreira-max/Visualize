@@ -1,0 +1,617 @@
+{
+  "reviewer": "independent",
+  "round": 4,
+  "htmlSha256": "eff7cd2c5dbefe5734e5c8586635ee673f3706192ca22fb15ed01224c5d606a8",
+  "modelSha256": "5c17f124f3cec5a1525cedc21a24bbcc014800edd47c4c13d4e5c5d63045ee1b",
+  "shotSha256s": {
+    "step0-light.png": "513c944bb4f0d1c54fd8cceec9b05d8c2d747a3ae8bde84d209b19e5b3980d20",
+    "step0-dark.png": "a25c23465a64fe6677a4d4a44b06403badd318a78bac68f05b3cad6147a8cc02",
+    "mid-focus.png": "e77ce9e0697f69f05414e30d55e0aa60b3acdb5342391f22ff544eb63265c2d8",
+    "final-step.png": "f84f5490e53d8458bef111cba7274ddf2536db47892446053673df065825f088"
+  },
+  "sceneId": "sarcomero-3d",
+  "conceptual": {
+    "meaning": {
+      "sarcomero/guyton-cap6-sarcomero-2um": {
+        "relation": "supports",
+        "scope": "Definição anatômica: porção da miofibrila (ou de toda a fibra) entre duas linhas Z sucessivas; sem condição populacional nem unidade.",
+        "context": "PDF p. 373, logo após a descrição das linhas Z; a frase seguinte dá ~2 µm para o sarcômero contraído (Fig. 6.5), que a lição não usa.",
+        "challenge": "O Guyton inclui 'ou de toda a fibra muscular'; a narração fala só de miofibrila, que é um recorte, não uma ampliação de escopo."
+      },
+      "filamentos/guyton-cap6-filamento-actina": {
+        "relation": "supports",
+        "scope": "Filamento de actina: base fortemente inserida nas linhas Z, extremidades projetam-se para os espaços entre as moléculas de miosina (Fig. 6.5).",
+        "context": "PDF p. 387, mesmo parágrafo que dá ~1 µm de comprimento; p. 373 repete que os filamentos se estendem da linha Z em ambas as direções.",
+        "challenge": "'Saem das linhas Z' é paráfrase de 'bases inseridas'; não implica que a actina cresça a partir da linha Z (montagem não é tema)."
+      },
+      "filamentos/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "Sarcômero = feixes de filamentos grossos intercalados nas duas extremidades com feixes de finos; disco Z ancora os finos.",
+        "context": "p. 181 (PDF p. 211); a linha M fica no centro dos filamentos grossos; p. 180–181 chama os filamentos grossos de 'centro da unidade contrátil'.",
+        "challenge": "'Ficam no centro' é inferência de 'intercalados nas duas extremidades' + linha M no centro dos grossos; leitura figurativa de 'centro' não altera o arranjo."
+      },
+      "fino-grosso/lehninger-filamento-grosso": {
+        "relation": "supports",
+        "scope": "Em células musculares, moléculas de miosina se agregam em filamentos grossos.",
+        "context": "p. 180–181; o parágrafo continua com a estrutura bipolar de várias centenas de moléculas.",
+        "challenge": "Nenhum; a frase é direta."
+      },
+      "fino-grosso/lehninger-filamento-fino": {
+        "relation": "supports",
+        "scope": "Filamento fino = actina F + troponina + tropomiosina.",
+        "context": "p. 181; a regulação por troponina/tropomiosina é apresentada na p. 182–183.",
+        "challenge": "A narração diz 'filamentos finos, de actina' e o rótulo 'Actina (filamento fino)': simplificação que omite troponina/tropomiosina; declarada fora de escopo (sitios-supostos e limites). Não é erro factual."
+      },
+      "comprimentos/guyton-cap6-filamento-miosina": {
+        "relation": "supports",
+        "scope": "Comprimento total de cada filamento de miosina uniforme, quase exatamente 1,6 µm; músculo esquelético, sem espécie.",
+        "context": "PDF p. 385; parágrafo sobre pontes cruzadas e zona central sem cabeças.",
+        "challenge": "O valor é usado como banda A; com encosto Z em 1,65 µm sobra 0,05 µm de banda I, compatível com espessura de linha Z não modelada explicitamente."
+      },
+      "comprimentos/guyton-cap6-filamento-actina": {
+        "relation": "supports",
+        "scope": "Cada filamento de actina tem cerca de 1 µm.",
+        "context": "PDF p. 387, mesmo parágrafo das bases inseridas nas linhas Z.",
+        "challenge": "'Cerca de' preservado no claim ('cerca de 1 micrômetro'); a narração não cita o número."
+      },
+      "deslizamento/guyton-cap6-filamentos-deslizantes": {
+        "relation": "supports",
+        "scope": "Estado contraído da Fig. 6.5: actina puxada para dentro entre a miosina; linhas Z puxadas pela actina até as extremidades da miosina.",
+        "context": "PDF p. 381–382; contraste com o estado relaxado (pontas da actina quase não se sobrepõem).",
+        "challenge": "A narração diz 'em direção às pontas' (direção), mais fraco que 'até' (ponto final); não extrapola."
+      },
+      "deslizamento/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "O deslizamento dos filamentos entre si causa o encurtamento progressivo dos sarcômeros.",
+        "context": "p. 181; mecanismo detalhado na p. 182.",
+        "challenge": "O Lehninger descreve o grosso deslizando sobre o fino; a narração descreve a actina deslizando entre a miosina; é o mesmo movimento relativo."
+      },
+      "banda-i/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "Final da legenda da Fig. 5-29: quando o músculo se contrai, bandas I estreitam-se e discos Z aproximam-se (micrografias relaxado vs contraído).",
+        "context": "p. 181; 'disco Z' = 'linha Z' do Guyton.",
+        "challenge": "Observação de micrografia generalizada para contração; é o fato clássico e a frase do livro já é geral ('Quando o músculo se contrai')."
+      },
+      "banda-a/lehninger-sarcomero-bandas": {
+        "relation": "supports",
+        "scope": "A banda A estende-se pelo comprimento do filamento grosso e inclui a sobreposição.",
+        "context": "p. 181, texto corrido.",
+        "challenge": "Nenhum; a frase não diz que a banda A é constante — isso é o claim derivado banda-a-modelo."
+      },
+      "inicio-22/guyton-cap6-comprimento-tensao": {
+        "relation": "limited",
+        "scope": "Fig. 6.9 (fibra isolada de vertebrado, Gordon-Huxley-Julian 1964): ~2,2 µm é onde a actina já se sobrepôs a todas as pontes cruzadas (ponto C).",
+        "context": "PDF p. 395–397; força máxima entre 2,0 e 2,2 µm.",
+        "challenge": "Fonte dá o valor, não o uso como comprimento inicial; o claim é illustrative e declara isso."
+      },
+      "inicio-22/guyton-cap6-comprimento-repouso": {
+        "relation": "limited",
+        "scope": "Músculo inteiro (Fig. 6.10): repouso normal com sarcômero de ~2 µm; tensão ativa cai acima de ~2,2 µm.",
+        "context": "PDF p. 398; curva de músculo total, dimensões diferentes da fibra isolada (p. 397).",
+        "challenge": "Mostra que 2,2 µm não é o repouso; o claim diz isso explicitamente, e a narração não chama 2,2 de repouso."
+      },
+      "pontes-actina/guyton-cap6-filamentos-deslizantes": {
+        "relation": "supports",
+        "scope": "O deslizamento da actina é causado por forças geradas pela interação das pontes cruzadas da miosina com a actina.",
+        "context": "PDF p. 382; seguem o cálcio e o ATP como ativadores/fonte de energia.",
+        "challenge": "A narração diz só que as pontes 'interagem com a actina' — menos que a fonte, sem extrapolação."
+      },
+      "zona-sem-cabecas/guyton-cap6-filamento-miosina": {
+        "relation": "supports",
+        "scope": "Não há cabeças no centro do filamento de miosina, 'a uma distância de cerca de 0,2 µm'.",
+        "context": "PDF p. 385–386; os braços articulados se estendem para longe do centro.",
+        "challenge": "'A uma distância de' poderia ser lido como 0,2 µm a partir do centro (0,4 µm total); a leitura da lição (região de 0,2 µm) é a coerente com o ponto C da Fig. 6.9 (2×1 µm + 0,2 = 2,2 µm)."
+      },
+      "atpase/guyton-cap6-filamento-miosina": {
+        "relation": "supports",
+        "scope": "A cabeça é ATPase: cliva o ATP e usa a energia da ligação fosfato de alta energia para energizar a contração.",
+        "context": "PDF p. 386, parágrafo 'Atividade de ATPase da cabeça da miosina'; sem ressalva.",
+        "challenge": "Nenhum relevante."
+      },
+      "sitios-supostos/guyton-cap6-ciclo-atp": {
+        "relation": "limited",
+        "scope": "Passo 2: com Ca²⁺ ligado ao complexo troponina-tropomiosina, os sítios são descobertos e as cabeças se ligam.",
+        "context": "PDF p. 393, sequência introduzida por 'Acredita-se'.",
+        "challenge": "A fonte apoia o gatilho real; a lição declara que supõe os sítios descobertos (escolha de escopo), sem afirmar fato novo."
+      },
+      "novo-atp/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 4: novo ATP liga-se no local do ADP e causa o desprendimento cabeça-actina.",
+        "context": "PDF p. 394, sob 'Acredita-se que a seguinte sequência...'.",
+        "challenge": "Guyton é hedged; a narração não hedgea, apoiada pelo Lehninger sem ressalva."
+      },
+      "novo-atp/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Etapa 1: ATP liga-se à miosina, fenda se abre, rompendo a interação e liberando a actina.",
+        "context": "p. 182 (PDF p. 212), sem ressalva; Fig. 5-31 etapa 1 igual.",
+        "challenge": "A fenda que se abre é detalhe estrutural que a narração não usa; omitir não muda o sentido do desprendimento."
+      },
+      "clivagem-apos-soltar/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 5: depois que a cabeça se separa, o novo ATP é clivado.",
+        "context": "PDF p. 394, hedged pela introdução da sequência.",
+        "challenge": "Passo 1 do Guyton descreve clivagem 'imediata' antes da contração; não conflita com a ordem soltar→clivar."
+      },
+      "clivagem-apos-soltar/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Etapa 1 (liberação da actina) seguida da etapa 2 (hidrólise).",
+        "context": "p. 182, sem ressalva.",
+        "challenge": "Ordem dada pela numeração das etapas; suficiente para o 'então'."
+      },
+      "armada/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 1: ATPase cliva o ATP e deixa ADP + íon fosfato ligados à cabeça.",
+        "context": "PDF p. 393, hedged.",
+        "challenge": "Hedge coberto pelo Lehninger sem ressalva."
+      },
+      "armada/lehninger-figura-5-31": {
+        "relation": "supports",
+        "scope": "Etapa 2: com a hidrólise, mudança conformacional; ADP e Pi permanecem associados à cabeça.",
+        "context": "Fig. 5-31, p. 183 (PDF p. 213), sem ressalva.",
+        "challenge": "A legenda fala de 'mudança conformacional' sem dizer que a cabeça fica perpendicular; a narração só afirma o que a legenda diz sobre ADP e Pi."
+      },
+      "rearme/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 5: a energia volta a inclinar a cabeça à condição perpendicular, pronta para o novo ciclo.",
+        "context": "PDF p. 394, sob 'Acredita-se'; a narração mantém 'Segundo o Guyton, acredita-se'.",
+        "challenge": "Nenhum: hedge e atribuição preservados."
+      },
+      "rearme/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Etapa 2: a hidrólise causa mudança conformacional para estado de 'alta energia' que move a cabeça e muda sua orientação em relação ao filamento fino.",
+        "context": "p. 182, etapa 2 do texto corrido, afirmada sem ressalva; a etapa seguinte é a ligação fraca à actina mais próxima do disco Z.",
+        "challenge": "A narração diz 'a energia da clivagem muda a orientação'; o Lehninger atribui a mudança à hidrólise (que leva a um estado de alta energia), não à 'energia' como agente. Diferença de redação pequena, sentido preservado (nit)."
+      },
+      "mola/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 3: energia armazenada 'como uma mola armada' pela mudança conformacional na clivagem.",
+        "context": "PDF p. 393–394; analogia do próprio Guyton.",
+        "challenge": "É analogia; marcada kind=analogy e a narração usa 'como uma mola' (símile explícito)."
+      },
+      "mola/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Hidrólise → estado de 'alta energia'.",
+        "context": "p. 182, mesma frase da etapa 2; o Lehninger põe 'alta energia' entre aspas e não usa imagem de mola.",
+        "challenge": "O Lehninger não usa a mola; apoia só o estado de alta energia."
+      },
+      "ligacao/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 2: sítios descobertos (Ca²⁺) e cabeças se ligam a eles.",
+        "context": "PDF p. 393, hedged; passo 6 repete a ligação da cabeça armada a novo sítio.",
+        "challenge": "A condição de Ca²⁺ é suposta pela lição (sitios-supostos)."
+      },
+      "ligacao/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Após a hidrólise, a miosina liga-se fracamente a uma subunidade de actina F mais próxima do disco Z.",
+        "context": "p. 182, frase logo após a etapa 2; a ligação forte só vem com a saída do Pi na etapa 3.",
+        "challenge": "A narração não diz 'fracamente'; omissão de detalhe, não de ressalva."
+      },
+      "golpe/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 3: a ligação causa mudança conformacional, a cabeça inclina-se em direção ao braço e puxa a actina.",
+        "context": "PDF p. 393, hedged; narração mantém 'Segundo o Guyton, acredita-se'.",
+        "challenge": "Hedge e atribuição preservados na narração; o limite é que o gatilho pela ligação é a versão do Guyton, não consenso entre as fontes."
+      },
+      "golpe/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Etapa 4, movimento de força: cabeça volta à conformação de repouso, mudando orientação e puxando a cauda em direção ao disco Z.",
+        "context": "p. 182, etapa 4 do texto corrido, sem ressalva; ela vem 'rapidamente' depois da saída do Pi.",
+        "challenge": "Gatilho diferente (ver gatilho-golpe), mas concorda que a cabeça ligada muda de conformação e puxa."
+      },
+      "adp-depois/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Passo 4: após a inclinação, a liberação de ADP e fosfato é permitida.",
+        "context": "PDF p. 394, hedged.",
+        "challenge": "Guyton não ordena ADP vs Pi; a narração só fala do ADP."
+      },
+      "adp-depois/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Após o movimento de força, 'o ADP é então liberado para completar o ciclo'.",
+        "context": "p. 182, sem ressalva; a Fig. 5-31 diz 'ADP é liberado no processo'.",
+        "challenge": "A legenda da figura ('no processo') é menos precisa que o texto ('então'); não contradiz 'depois do golpe', mas é uma tensão interna do Lehninger (nit)."
+      },
+      "gatilho-golpe/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Guyton: a ligação ao sítio ativo causa a mudança conformacional que inclina a cabeça.",
+        "context": "PDF p. 393, passo 3 da sequência que o Guyton abre com 'Acredita-se'; é a versão que a narração enuncia e que o desenho segue.",
+        "challenge": "Contra o Lehninger (Pi como gatilho); a narração só afirma que divergem."
+      },
+      "gatilho-golpe/lehninger-figura-5-31": {
+        "relation": "disagrees",
+        "scope": "Etapa 4: a liberação do Pi desencadeia o movimento de força; etapa 3: a fixação ao filamento fino causa a liberação do Pi.",
+        "context": "Fig. 5-31, p. 183.",
+        "challenge": "No Lehninger a ligação também está na cadeia causal (ligação → saída do Pi → golpe), mas o gatilho imediato é o Pi; a divergência é real."
+      },
+      "pi-momento/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Pi (com ADP) sai depois da inclinação.",
+        "context": "PDF p. 394, passo 4, sob a ressalva geral da sequência; é a ordem que o desenho 3D segue (ADP e Pi depois da inclinação).",
+        "challenge": "Oposto ao Lehninger; narração não toma partido."
+      },
+      "pi-momento/lehninger-actina-miosina": {
+        "relation": "disagrees",
+        "scope": "Etapa 3: saída do Pi fecha a fenda e fortalece a ligação, antes da etapa 4.",
+        "context": "p. 182, etapa 3 do texto corrido: a saída do Pi vem antes do movimento de força da etapa 4.",
+        "challenge": "Divergência registrada corretamente."
+      },
+      "pi-momento/lehninger-figura-5-31": {
+        "relation": "disagrees",
+        "scope": "Etapa 3/4: Pi liberado ao fixar; liberação do Pi desencadeia o golpe; ADP no processo.",
+        "context": "Fig. 5-31, p. 183, rótulos das etapas 3 e 4: fixação ao filamento fino libera o Pi, e essa liberação desencadeia o golpe.",
+        "challenge": "A figura repete a ordem do texto da p. 182 e acrescenta que a ligação causa a saída do Pi; a divergência com o Guyton fica confirmada nas duas formas do Lehninger."
+      },
+      "presa/lehninger-actina-miosina": {
+        "relation": "supports",
+        "scope": "Sem ATP ligado à miosina, uma face da cabeça liga-se firmemente à actina.",
+        "context": "p. 182, início da subseção sobre o deslizamento, sem ressalva; a frase seguinte diz que a ligação do ATP desfaz essa interação.",
+        "challenge": "'Fica presa' ≈ 'liga-se firmemente'; vale para cabeças com actina ao alcance (o 3D deixa soltas as sem actina por cima, declarado)."
+      },
+      "rigor/guyton-cap6-rigor": {
+        "relation": "supports",
+        "scope": "Rigor mortis (horas após a morte, todos os músculos): rigidez resulta da perda de todo o ATP, necessário para separar as pontes cruzadas da actina no relaxamento.",
+        "context": "PDF p. 427; o Guyton chama de contratura (músculos se contraem e ficam rígidos); ligadura 'fi' perdida na extração confirmada no original ('cam', 'lamentos').",
+        "challenge": "A narração não menciona a contratura; o modelo não a mostra (limite declarado). Não é distorção."
+      },
+      "rigor/lehninger-problema-13-rigor": {
+        "relation": "supports",
+        "scope": "Enunciado de exercício: vertebrado morto, músculos enrijecem por privação de ATP (rigor mortis).",
+        "context": "p. 185–186 (PDF p. 215–216), problema 13.",
+        "challenge": "É enunciado de exercício, não texto expositivo; apoia diretamente só a parte 'rigidez após a morte por falta de ATP', não o papel do ATP em separar as pontes, que vem do Guyton."
+      },
+      "curso-z/guyton-cap6-ciclo-atp": {
+        "relation": "supports",
+        "scope": "Fim do passo 6: o processo prossegue até a actina puxar a membrana Z contra as extremidades da miosina ou até a carga ficar grande demais.",
+        "context": "PDF p. 394–395, sob 'Acredita-se'; PDF p. 396 acrescenta que a contração pode prosseguir abaixo de 1,65 µm com a miosina enrugada.",
+        "challenge": "A condição de carga só aparece na sequência hedged; a narração a afirma sem ressalva, e o modelo não tem carga (nit). O encurtamento além do encosto está nos limites."
+      },
+      "curso-z/guyton-cap6-filamentos-deslizantes": {
+        "relation": "supports",
+        "scope": "Estado contraído: linhas Z puxadas pela actina até as extremidades da miosina.",
+        "context": "PDF p. 381–382, sem ressalva.",
+        "challenge": "Apoia o ponto final, não a condição de carga."
+      },
+      "encosto-165/guyton-cap6-comprimento-tensao": {
+        "relation": "supports",
+        "scope": "Fig. 6.9 (fibra isolada de vertebrado): ~1,65 µm no ponto A, linhas Z encostam nas extremidades da miosina.",
+        "context": "PDF p. 396–397; Gordon, Huxley & Julian 1964.",
+        "challenge": "1,65 − 1,6 = 0,05 µm residual corresponde à espessura da linha Z na geometria original; o modelo não explica isso (banda I final 0,05 µm, nit)."
+      },
+      "independentes/guyton-cap6-catraca": {
+        "relation": "supports",
+        "scope": "Acredita-se que cada ponte cruzada opere independentemente, num ciclo contínuo e repetitivo.",
+        "context": "PDF p. 392, teoria da catraca, ela própria 'parcialmente teórica' (p. 390–391).",
+        "challenge": "Hedge 'acredita-se' mantido no claim; a narração não usa a frase diretamente."
+      },
+      "fases-desenho/lehninger-actina-miosina": {
+        "relation": "limited",
+        "scope": "A cada momento provavelmente 1 a 3% das cabeças estão ligadas.",
+        "context": "p. 182, frase sobre muitas cabeças por filamento grosso, logo após os 5 a 10 nm por ciclo; explica por que o filamento não escorrega para trás.",
+        "challenge": "A fonte contradiz a fração desenhada (~40–50%); o claim declara o exagero como ilustrativo, então a relação é de limite, não de apoio."
+      }
+    },
+    "claimChecks": {
+      "sarcomero": {
+        "verdict": "supported",
+        "reason": "Narração do passo 0 reproduz a definição; rótulo 'Linha Z' aponta para o disco nas extremidades (step0-light.png).",
+        "citations": {
+          "guyton-cap6-sarcomero-2um": "PDF p. 373, 1ª frase do parágrafo: sarcômero = porção entre duas linhas Z sucessivas."
+        }
+      },
+      "filamentos": {
+        "verdict": "supported",
+        "reason": "Actina ancorada nas linhas Z e miosina central conferidos nas duas fontes e no 3D (actina nasce dos discos, miosina no meio, zona nua central visível).",
+        "citations": {
+          "guyton-cap6-filamento-actina": "PDF p. 387: bases inseridas nas linhas Z, pontas entre a miosina.",
+          "lehninger-sarcomero-bandas": "p. 181: grossos intercalados nas duas extremidades com finos."
+        }
+      },
+      "fino-grosso": {
+        "verdict": "supported",
+        "reason": "As duas frases são verbatim; a narração simplifica o fino como 'de actina', com troponina/tropomiosina declaradas fora de escopo.",
+        "citations": {
+          "lehninger-filamento-grosso": "p. 180 (PDF p. 210): miosina se agrega em filamentos grossos.",
+          "lehninger-filamento-fino": "p. 181 (PDF p. 211): fino = actina F + troponina + tropomiosina."
+        }
+      },
+      "comprimentos": {
+        "verdict": "supported",
+        "reason": "1,6 e ~1 µm conferidos no PDF; o 3D usa 1 µm = 2,5 unidades (MYO_HALF 2,0; ACTIN_LEN 2,5).",
+        "citations": {
+          "guyton-cap6-filamento-miosina": "PDF p. 385: quase exatamente 1,6 µm.",
+          "guyton-cap6-filamento-actina": "PDF p. 387: cerca de 1 µm."
+        }
+      },
+      "deslizamento": {
+        "verdict": "supported",
+        "reason": "Narração ('desliza entre ... puxa as linhas Z em direção às pontas da miosina') fica dentro do escopo da Fig. 6.5.",
+        "citations": {
+          "guyton-cap6-filamentos-deslizantes": "PDF p. 381–382: actina puxada para dentro; Z até as extremidades da miosina.",
+          "lehninger-sarcomero-bandas": "p. 181: deslizamento causa encurtamento progressivo."
+        }
+      },
+      "banda-i": {
+        "verdict": "supported",
+        "reason": "Legenda da Fig. 5-29 diz exatamente isso; o 3D mostra bandas I claras que se estreitam.",
+        "citations": {
+          "lehninger-sarcomero-bandas": "p. 181, final da legenda da Fig. 5-29."
+        }
+      },
+      "banda-a": {
+        "verdict": "supported",
+        "reason": "Frase direta do Lehninger.",
+        "citations": {
+          "lehninger-sarcomero-bandas": "p. 181, texto corrido."
+        }
+      },
+      "banda-a-modelo": {
+        "verdict": "supported",
+        "reason": "Derivado e escopado 'neste modelo': model.mjs devolve bandaAUm = 1,6 para qualquer t/nível; inferência das fontes é válida (filamentos de comprimento fixo); o claim admite que nenhuma fonte o diz literalmente.",
+        "citations": {}
+      },
+      "inicio-22": {
+        "verdict": "qualified",
+        "reason": "Ilustrativo: 2,2 µm é escolha do modelo; a narração diz 'neste modelo ... começa com 2,2' e não o chama de repouso. Fig. 6.9 é de fibra isolada de vertebrado.",
+        "citations": {
+          "guyton-cap6-comprimento-tensao": "PDF p. 395: ~2,2 µm = actina sobre todas as pontes (ponto C).",
+          "guyton-cap6-comprimento-repouso": "PDF p. 398: repouso ~2 µm (músculo inteiro)."
+        }
+      },
+      "pontes-actina": {
+        "verdict": "supported",
+        "reason": "Narração afirma menos que a fonte.",
+        "citations": {
+          "guyton-cap6-filamentos-deslizantes": "PDF p. 382, após a Fig. 6.5."
+        }
+      },
+      "zona-sem-cabecas": {
+        "verdict": "supported",
+        "reason": "Número e 'cerca de' preservados; leitura de 0,2 µm como largura total é a consistente com a Fig. 6.9; o 3D usa BARE_HALF = 0,1 µm por lado.",
+        "citations": {
+          "guyton-cap6-filamento-miosina": "PDF p. 385–386."
+        }
+      },
+      "atpase": {
+        "verdict": "supported",
+        "reason": "Paráfrase fiel e sem ressalva na fonte.",
+        "citations": {
+          "guyton-cap6-filamento-miosina": "PDF p. 386, 'Atividade de ATPase da cabeça da miosina'."
+        }
+      },
+      "sitios-supostos": {
+        "verdict": "qualified",
+        "reason": "Escolha de escopo declarada na narração ('Esta lição supõe ...; o papel do cálcio fica para outra lição').",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, passo 2."
+        }
+      },
+      "escala": {
+        "verdict": "qualified",
+        "reason": "Ilustrativo; scene.mjs confirma os exageros declarados; a narração diz 'O desenho não está em escala' e os limites trazem a fração ligada.",
+        "citations": {}
+      },
+      "novo-atp": {
+        "verdict": "supported",
+        "reason": "Lehninger sem ressalva cobre a frase sem hedge.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, passo 4 (hedged).",
+          "lehninger-actina-miosina": "p. 182, etapa 1."
+        }
+      },
+      "clivagem-apos-soltar": {
+        "verdict": "supported",
+        "reason": "Ordem soltar→clivar nas duas fontes.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, passo 5.",
+          "lehninger-actina-miosina": "p. 182, etapas 1→2."
+        }
+      },
+      "armada": {
+        "verdict": "supported",
+        "reason": "Lehninger sem ressalva; 'íon fosfato' = Pi.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, passo 1.",
+          "lehninger-figura-5-31": "p. 183, Fig. 5-31 etapa 2."
+        }
+      },
+      "rearme": {
+        "verdict": "supported",
+        "reason": "Primeira parte apoiada pelo Lehninger (hidrólise → estado de alta energia que muda a orientação); a volta à perpendicular está atribuída e hedged. Redação 'energia da clivagem' é leve reformulação (nit).",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, passo 5.",
+          "lehninger-actina-miosina": "p. 182, etapa 2."
+        }
+      },
+      "mola": {
+        "verdict": "qualified",
+        "reason": "Analogia do Guyton, apresentada como símile ('como uma mola').",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393–394, passo 3.",
+          "lehninger-actina-miosina": "p. 182, estado de 'alta energia'."
+        }
+      },
+      "ligacao": {
+        "verdict": "supported",
+        "reason": "Ligação da cabeça armada ao sítio apoiada sem ressalva pelo Lehninger.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, passo 2.",
+          "lehninger-actina-miosina": "p. 182, após a etapa 2."
+        }
+      },
+      "golpe": {
+        "verdict": "supported",
+        "reason": "Narração atribui ao Guyton com 'acredita-se'; o claim registra a versão do Lehninger.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, passo 3.",
+          "lehninger-actina-miosina": "p. 182, etapa 4."
+        }
+      },
+      "adp-depois": {
+        "verdict": "supported",
+        "reason": "Texto do Lehninger ('O ADP é então liberado') sem ressalva; a legenda da Fig. 5-31 é menos precisa ('no processo') — nit.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, passo 4.",
+          "lehninger-actina-miosina": "p. 182, fim da etapa 4."
+        }
+      },
+      "gatilho-golpe": {
+        "verdict": "qualified",
+        "reason": "Disputado; a narração só diz que os livros divergem e remete às Evidências.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 393, passo 3.",
+          "lehninger-figura-5-31": "p. 183, Fig. 5-31 etapa 4."
+        }
+      },
+      "pi-momento": {
+        "verdict": "qualified",
+        "reason": "Disputado; descrito corretamente; o desenho segue o Guyton (limite declarado).",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394, passo 4.",
+          "lehninger-actina-miosina": "p. 182, etapa 3.",
+          "lehninger-figura-5-31": "p. 183, etapas 3–4."
+        }
+      },
+      "presa": {
+        "verdict": "supported",
+        "reason": "'Fica presa' equivale a 'liga-se firmemente'; reforçado pelo Guyton p. 427.",
+        "citations": {
+          "lehninger-actina-miosina": "p. 182, 2ª frase do parágrafo."
+        }
+      },
+      "rigor": {
+        "verdict": "supported",
+        "reason": "Narração quase verbatim do Guyton; nada acrescentado.",
+        "citations": {
+          "guyton-cap6-rigor": "PDF p. 427, parágrafo 'Rigidez cadavérica': a rigidez após a morte resulta da perda de todo o ATP, necessário para separar as pontes cruzadas da actina no relaxamento.",
+          "lehninger-problema-13-rigor": "p. 185–186, problema 13 (secundário)."
+        }
+      },
+      "travamento": {
+        "verdict": "qualified",
+        "reason": "Extrapolação do modelo, escopada 'Neste modelo' e declarada nos limites; números conferidos (2,016667 e 1,833333 µm; telemetria 2,02 e 1,83).",
+        "citations": {}
+      },
+      "curso-z": {
+        "verdict": "supported",
+        "reason": "Ponto final sem ressalva na Fig. 6.5; condição de carga do passo 6 (sequência hedged) — nit; encurtamento além do encosto nos limites.",
+        "citations": {
+          "guyton-cap6-ciclo-atp": "PDF p. 394–395, fim do passo 6.",
+          "guyton-cap6-filamentos-deslizantes": "PDF p. 381–382."
+        }
+      },
+      "encosto-165": {
+        "verdict": "supported",
+        "reason": "Número, 'cerca de' e escopo (Fig. 6.9) conferidos; narração não cita o número, a telemetria mostra 1,65.",
+        "citations": {
+          "guyton-cap6-comprimento-tensao": "PDF p. 396, ponto A."
+        }
+      },
+      "preset-com-atp": {
+        "verdict": "supported",
+        "reason": "atpEnd 3 → lockT 12 s, lockUm 1,65, finalState linhas-z, rótulo 'até o fim'; recalculado à mão.",
+        "citations": {}
+      },
+      "preset-sem-atp": {
+        "verdict": "supported",
+        "reason": "atpEnd 0 → lockT 0, sarcomereUm 2,2, travado, 'acaba no início'; final-step.png mostra 2,20 µm · travado sem ATP · acaba no início.",
+        "citations": {}
+      },
+      "niveis": {
+        "verdict": "qualified",
+        "reason": "Escolha do modelo, interpolação linear declarada.",
+        "citations": {}
+      },
+      "ritmo": {
+        "verdict": "qualified",
+        "reason": "Ilustrativo, declarado no subtítulo ('ritmo do ciclo ilustrativo') e nos limites.",
+        "citations": {}
+      },
+      "desafio": {
+        "verdict": "supported",
+        "reason": "checkSrc (finalState travado && atpEnd ≥ 1) aceita exatamente {1, 2}, que travam em 2,016667 e 1,833333 µm, entre 1,65 e 2,2; prompt e success coerentes.",
+        "citations": {}
+      },
+      "independentes": {
+        "verdict": "supported",
+        "reason": "Hedge 'Segundo o Guyton, acredita-se' preservado no claim.",
+        "citations": {
+          "guyton-cap6-catraca": "PDF p. 392, após a legenda da Fig. 6.8."
+        }
+      },
+      "fases-desenho": {
+        "verdict": "qualified",
+        "reason": "Ilustrativo; a fonte mostra que a fração real é 1–3%, e isso está declarado.",
+        "citations": {
+          "lehninger-actina-miosina": "p. 182: provavelmente 1 a 3% ligadas a cada momento."
+        }
+      }
+    },
+    "stepChecks": [
+      "Passo 0 (Visão geral): título, narração e rótulos 'Linha Z' / 'Banda I se estreita' conferidos; 2,2 µm escopado 'neste modelo'; banda A constante como fato do modelo. step0-light.png: discos Z nas pontas, actina presa a eles, miosina central com zona nua, banda A escura e bandas I claras; telemetria 2,13 µm encurtando (t ≈ 1,6 s: 2,2 − 0,55·1,6/12 ≈ 2,127). Sem omissões.",
+      "Passo 1 (Onde a força nasce): pontes-actina, zona sem cabeças (0,2 µm), ATPase, 'não está em escala', sítios supostos e cálcio adiado; preset com-atp; rótulos 'Cabeça da miosina' e 'Actina (filamento fino)' (simplificação declarada). OK.",
+      "Passo 2 (O ATP solta e arma): ordem ATP liga → solta → cliva (ADP+Pi ligados) → reorienta/arma; parte do Guyton atribuída e hedged. mid-focus.png: cabeça laranja solta, perpendicular, com ATP/ADP+Pi; cabeças inclinadas com a ponta para o centro (linha M), direção do golpe correta. Nit: 'ela se desprende' tem referente ambíguo.",
+      "Passo 3 (Golpe de força): ligação → inclinação (Guyton, hedged) → ADP sai depois → novo ATP solta; divergência gatilho/Pi remetida às Evidências; o desenho segue o Guyton. Rótulos 'Golpe de força' e 'Actina puxada no golpe' coerentes.",
+      "Passo 4 (Quando o ATP acaba): presa sem ATP, rigor (verbatim Guyton), travamento escopado 'Neste modelo', encosto Z; preset sem-atp → 2,20 µm travado sem ATP (final-step.png); cabeças com actina por cima na pose de rigor, as mais internas soltas (declarado). Desafio: prompt, checkSrc e success concordam ({1,2}). Nits: condição de carga sem ressalva e modelo sem carga; botão 'Sem ATP' continua selecionado com atpEnd 1 ou 2."
+    ],
+    "caseChecks": {
+      "desafio-0": "atpEnd 0: lockT = 0; lockUm = 2,2 − 0,55·0/3 = 2,2; finalState travado; check atpEnd ≥ 1 falha → rejeitado. Confere.",
+      "desafio-1": "atpEnd 1: lockUm = 2,2 − 0,183333 = 2,016667 (round6); travado; 'acaba a 1/3 do curso'; aceito. Confere.",
+      "desafio-2": "atpEnd 2: lockUm = 2,2 − 0,366667 = 1,833333; travado; 'acaba a 2/3 do curso'; aceito. Confere.",
+      "desafio-3": "atpEnd 3: lockUm = 2,2 − 0,55 = 1,65 (round6 de 1,6500000000000001); finalState linhas-z; 'até o fim'; rejeitado. Confere.",
+      "preset-sem": "VARIANTS sem-atp → atpEnd 0: lockUm 2,2, travado, 'acaba no início'. Confere.",
+      "preset-com": "VARIANTS com-atp → atpEnd 3: lockUm 1,65, linhas-z, 'até o fim'. Confere.",
+      "banda-a": "bandaAUm = LIMITS.myosinUm = 1,6, independente de t e atpEnd. Confere.",
+      "fim-0": "t 20 ≥ lockT 0 → 2,2; travado; banda I = round6(2,2 − 1,6) = 0,6; banda A 1,6. Confere.",
+      "fim-1": "lockT 4 s; t 20 → 2,016667; travado; banda I 0,416667; continuidade em t = 4: 2,2 − 0,55·4/12 = 2,016667. Confere.",
+      "fim-2": "lockT 8 s; t 20 → 1,833333; travado; banda I 0,233333. Confere.",
+      "fim-3": "lockT 12 s; t 20 → 1,65; linhas-z; banda I round6(0,05) = 0,05. Confere.",
+      "fim-sem-0": "variant sem-atp, params atpEnd 0 → idem fim-0: 2,2 travado. Confere.",
+      "fim-sem-1": "params atpEnd 1 sobrepõe o preset 0 (num(params.atpEnd)) → 2,016667 travado. Confere.",
+      "fim-sem-2": "params atpEnd 2 → 1,833333 travado. Confere.",
+      "fim-sem-3": "params atpEnd 3 → 1,65 linhas-z. Confere.",
+      "meio-curso": "atpEnd 3, t 6 < 12 → 2,2 − 0,55·6/12 = 1,925; encurtando. Confere (telemetria arredondaria para 1,93)."
+    },
+    "status": "pass",
+    "summary": "Todas as 15 passagens conferem com os PDFs originais e com os snapshots, as frases com fonte da narração respeitam o escopo (as ressalvas do Guyton estão atribuídas ou cobertas pelo Lehninger sem ressalva), e os 16 casos recalculados à mão batem com o model.mjs. Ficam só nits de redação e de interface.",
+    "blockers": [],
+    "nits": [
+      "Passo 2: 'Quando uma nova molécula de ATP se liga à cabeça, ela se desprende da actina' — 'ela' pode ser lido como o ATP; trocar por 'a cabeça se desprende'.",
+      "rearme: 'A energia da clivagem muda a orientação da cabeça' reformula o Lehninger, em que a hidrólise causa a mudança para um estado de 'alta energia'. Escrever 'A clivagem muda a orientação da cabeça' ficaria colado à fonte sem ressalva.",
+      "curso-z: a condição 'sem uma carga grande demais' só existe na sequência do Guyton que vem com ressalva, e o modelo não tem carga; considerar 'segundo o Guyton' ou tirar a condição da frase do modelo.",
+      "zona-sem-cabecas: o original diz 'a uma distância de cerca de 0,2 micrômetro'; a leitura como largura total da região é a coerente com a Fig. 6.9, mas é uma interpretação.",
+      "adp-depois: a legenda da Fig. 5-31 do Lehninger diz 'ADP é liberado no processo' (durante o golpe), menos preciso que o texto da p. 182 ('então'); o claim cita o texto, o que está certo.",
+      "Interface: no desafio, o botão 'Sem ATP' continua selecionado com o ATP durando 1/3 ou 2/3; o modelo está correto (o controle prevalece), mas o rótulo do cenário engana.",
+      "No encosto das linhas Z (1,65 µm) sobra uma banda I de 0,05 µm porque o filamento grosso mede 1,6 µm; isso implica uma espessura da linha Z que não é explicada (fim-3)."
+    ],
+    "verifiedFacts": [
+      "Guyton PDF p. 373: sarcômero = porção entre duas linhas Z sucessivas (conferido com pdftotext).",
+      "Guyton PDF p. 381–382: actina puxada para dentro, linhas Z até as extremidades da miosina; força vem da interação das pontes cruzadas com a actina.",
+      "Guyton PDF p. 385–386: miosina quase exatamente 1,6 µm; sem cabeças numa região central 'a uma distância de cerca de 0,2 micrômetro'; a cabeça é ATPase.",
+      "Guyton PDF p. 387: actina com cerca de 1 µm, bases inseridas nas linhas Z.",
+      "Guyton PDF p. 392: 'Acredita-se' que cada ponte cruzada opere de forma independente.",
+      "Guyton PDF p. 392–395: passos 1–6 sob 'Acredita-se que a seguinte sequência...'; mola armada (passo 3); ADP+fosfato saem depois da inclinação (passo 4); clivagem após o desprendimento e volta à perpendicular (passo 5); término no encosto Z ou com carga grande demais (passo 6).",
+      "Guyton PDF p. 395–397: Fig. 6.9 (Gordon, Huxley & Julian 1964, fibras isoladas de vertebrado): ~2,2 µm = ponto C; ~2 µm = ponto B; ~1,65 µm = ponto A, encosto das linhas Z; encurtamento além disso enruga a miosina.",
+      "Guyton PDF p. 398: repouso do músculo inteiro com sarcômero de ~2 µm.",
+      "Guyton PDF p. 427: rigor mortis = contratura; a rigidez resulta da perda de todo o ATP; a ligadura 'fi' sumiu na extração ('cam', 'lamentos'), o que confirma a restauração feita no snapshot.",
+      "Lehninger p. 180–181 (PDF p. 210–211): miosina forma filamentos grossos; fino = actina F + troponina + tropomiosina; banda A = comprimento do filamento grosso; a banda I se estreita e os discos Z se aproximam na contração.",
+      "Lehninger p. 182 (PDF p. 212): sem ATP, a cabeça se liga firmemente; etapas 1–4 sem ressalva; o Pi sai antes do golpe; o ADP sai depois; 5–10 nm por ciclo; provavelmente 1–3% das cabeças ligadas.",
+      "Lehninger Fig. 5-31 (p. 183, PDF p. 213): a ligação causa a saída do Pi; a saída do Pi desencadeia o golpe; ADP liberado 'no processo'.",
+      "Lehninger problema 13 (p. 185–186): rigor mortis por privação de ATP (enunciado de exercício).",
+      "Os sha256 de model.mjs (5c17f124…) e de dist/sarcomero-3d.html (eff7cd2c…) batem com o prompt; o HTML traz a narração, o desafio, as 36 frases das alegações (claims) e os 15 limites; não há narração em áudio (voice: null).",
+      "scene.mjs: escala de 1 µm = 2,5 unidades; zona nua de 0,1 µm de cada lado; o golpe leva a ponta da cabeça para o centro (−half·X), puxando a actina para a linha M — direção correta.",
+      "model.mjs: comprimento contínuo e não crescente em t, comprimento travado = 2,2 − 0,55·atpEnd/3, entradas limitadas e protegidas contra NaN/Infinity (num, clamp, round)."
+    ]
+  },
+  "visual": {
+    "status": "pass",
+    "summary": "Correct medium: the scene is an Engine A 3D cutaway. The sarcomere reads clearly. The two Z lines are half-discs. Beaded actin filaments run from each Z line toward the center and leave an H-zone gap. The dark thick myosin rods sit in the middle with their heads on stalks, and a length gauge on the floor shows the I and A bands. Every step has at most two callouts, and no leader lines cross. Nothing is clipped by the top chips, the subtitle card, the bottom dock or the challenge card, which sits at x<600 and the model starts at about x=640. Both light and dark modes have good figure-ground contrast and legible text. The close-up (step 03) clearly shows the highlighted head with ATP as a yellow base plus three red phosphates, and both callouts point at the right parts. The final rigor step recolors the model (red myosin, blue actin, tan Z discs) and stays clean and readable.",
+    "blockers": [],
+    "nits": [
+      "step0 light/dark: the 'Banda I se estreita' label box sits on top of the lower tip of the right Z disc (about x 1700-1760, y 950-990), and in dark mode it slightly covers a free ATP molecule just above it. Moving the label a little left or down would clear both.",
+      "step0: because of perspective, the left ends of the thick filaments (about x 790-860) fall inside the left half-disc's curved silhouette, so it is visually ambiguous whether the myosin pierces the Z disc. The right side shows a clear gap. A slightly more frontal camera or a lighter disc tint would make the gap visible on the left too.",
+      "mid-focus: in the close-up the thick filament looks light grey, while in the overview it looks dark carbon. Keeping the material/exposure consistent would make it obvious that this is the same object.",
+      "step0: myosin heads continue almost to the center line, so the bare zone (M region) is barely visible (about a 50 px gap). Widening it a little would be more faithful to the anatomy.",
+      "final-step: the 'Cabeças presas à actina' label sits on top of the dense filament lattice (about x 1430-1690, y 435-480). It is readable because of its card background, but it hides some of the attached heads it refers to. Placing it in the open space to the right of the right Z disc would avoid that.",
+      "step0 dark: the gauge's left dark end-cap almost disappears against the obsidian backdrop; a thin contour edge would help."
+    ]
+  }
+}
