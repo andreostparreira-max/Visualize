@@ -42,11 +42,11 @@ const MV = Array.from({ length: 7 }, (_, i) => `mv_${i}`);
 const ALL_PARTS = [
   "lumen", "membrana_apical", "membrana_basal", "lateral_sup", "lateral_inf", ...MV,
   "celula", "sglt1", "glut2", "bomba", "atp", "na_dentro", "na_fora", "k_fora", "sangue", "lacteo",
-  "p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_na", "p_k", "curva",
+  "p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_atp", "p_na", "p_k", "curva",
 ];
-const PUMP = ["bomba", "atp", "na_dentro", "p_na", "p_k", "na_fora", "k_fora"];
+const PUMP = ["bomba", "atp", "p_atp", "na_dentro", "p_na", "p_k", "na_fora", "k_fora"];
 const CAM = { preset: "hero", zoom: 1.0 };
-const CAM_DESAFIO = { preset: "desafio", zoom: 0.8 };
+const CAM_DESAFIO = { preset: "desafio", zoom: 0.75 };
 
 // Por passo, o que é do Engine C: foco (todo nó desenhado ativo está no foco), câmera e a chamada (só 1:
 // `label` escolhe qual das chamadas do lesson.mjs, `target` a âncora).
@@ -69,7 +69,7 @@ const ENGINE_C = [
   {
     focus: ["lumen", "sglt1", "p_lumen", "p_sglt_na", "p_glc", "na_dentro", "membrana_apical"],
     accents: { sglt1: "cobalt", na_dentro: "orange" },
-    label: 0, target: "sglt1_top", place: "top",
+    label: 0, target: "p_lumen", place: "top", // no tubo que chega ao SGLT1: a linha não corre sobre a membrana
   },
   {
     focus: ["glut2", "p_glc", "p_glut2", "sangue", "basolateral", "curva"],

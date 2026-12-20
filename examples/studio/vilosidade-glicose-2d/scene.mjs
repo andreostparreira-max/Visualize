@@ -8,7 +8,7 @@ const CAMERA_PRESETS = {
   hero: { x: 478, y: 262, zoom: 1.0 },
   // Passo do desafio: cena menor e deslocada para a direita, para o cartão do desafio (canto superior esquerdo,
   // até ~356 px CSS) não cobrir o lúmen nem o SGLT1 em 1440×900 nem em 1280×800 (armadilha 35).
-  desafio: { x: 330, y: 262, zoom: 0.8 },
+  desafio: { x: 290, y: 262, zoom: 0.75 },
 };
 
 const MV = [54, 72, 152, 170, 188, 206, 224].map((y, i) => ({ id: `mv_${i}`, y })); // microvilosidades (bem menos que as reais)
@@ -16,7 +16,7 @@ const NODES = [
   "lumen", "membrana_apical", "membrana_basal", "lateral_sup", "lateral_inf", ...MV.map((m) => m.id),
   "celula", "sglt1", "glut2", "bomba", "atp", "na_dentro", "na_fora", "k_fora", "sangue", "lacteo",
 ];
-const PIPES = ["p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_na", "p_k"];
+const PIPES = ["p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_atp", "p_na", "p_k"];
 
 // Curva do curso inteiro (0–20 s) por nível da bomba, do próprio modelo: % da glicose inicial que já está no sangue.
 // O curso não depende do relógio da cena, então a curva é a mesma nas fotos e na aula.
@@ -34,6 +34,7 @@ export function mount(canvas, ctx = {}) {
     cameraPresets: CAMERA_PRESETS,
     initialCamera: "hero",
   });
+  let lastNow = null, lastStep = null, lastLevel = null; // para achar um salto da curva dentro do mesmo passo
 
   return {
     engineKind: "C",
@@ -80,11 +81,13 @@ export function mount(canvas, ctx = {}) {
         stage.stageNode(id, { ...spec, ...(g ? { group: g } : {}), state: active && on(id, g) ? "active" : "idle" });
 
       // SGLT1: Na⁺ e glicose entram juntos enquanto há gradiente e glicose no lúmen; a velocidade segue o gradiente.
-      // Um tubo só para os dois, sem proporção (ruling R2).
-      const sgltOn = gradient > 0.02 && lumenPct > 0;
-      // GLUT2: solta glicose enquanto há glicose na célula, com ou sem a bomba. No instante t = 0 de um curso que
-      // absorve, a célula ainda está vazia (as fotos do check-studio caem aí); "absorvendo" já conta como saída.
-      const glutOn = cellPct > 0.05 || sim.state === "absorvendo";
+      // Um tubo só para os dois, sem proporção (ruling R2). Abaixo de 0,1 de gradiente (≈ 4,6 s depois de a bomba
+      // parar) a entrada já é pequena e o SGLT1 deixa de aparecer ativo.
+      const sgltOn = gradient > 0.1 && lumenPct > 0;
+      // GLUT2: solta glicose enquanto há glicose na célula, com ou sem a bomba, com velocidade que segue a célula.
+      // No instante t = 0 de um curso que absorve a célula ainda está vazia; "absorvendo" já conta como saída.
+      const glutOn = cellPct > 0.5 || sim.state === "absorvendo";
+      const glutRate = Math.max(0.15, Math.min(1, cellPct / 5));
 
       // Contorno da célula: as barras primeiro (ordem de criação = ordem de desenho), os transportadores por cima.
       node("membrana_apical", { x: 236, y: 40, w: 12, h: 210, value: "", accent: "gold" }, true);
@@ -109,27 +112,47 @@ export function mount(canvas, ctx = {}) {
         stage.flowPipe(id, { from, to, active: active && on(id), accent, ...extra });
       pipe("p_lumen", [140, 115], [196, 115], sgltOn, "cobalt", { rate: gradient });
       pipe("p_sglt_na", [296, 130], [462, 163], sgltOn, "orange", { rate: gradient });
-      pipe("p_glc", [296, 115], [610, 115], glutOn, "teal", { rate: 0.6, label: "glicose" });
-      pipe("p_glut2", [706, 115], [770, 115], glutOn, "teal", { rate: 0.6 });
+      pipe("p_glc", [296, 115], [610, 115], glutOn, "teal", { rate: glutRate, label: "glicose" });
+      pipe("p_glut2", [706, 115], [770, 115], glutOn, "teal", { rate: glutRate });
+      pipe("p_atp", [444, 212], [488, 240], pumpOn, "gold", { rate: 0.8 }); // o ATP vira ADP + Pi na bomba
       // Bomba: Na⁺ sai (desce) e K⁺ entra (sobe), os dois passando pelo nó. Nenhum tubo de glicose passa por ela.
       pipe("p_na", [520, 186], [520, 300], pumpOn, "orange", { rate: 0.8 });
       pipe("p_k", [600, 300], [600, 168], pumpOn, "orange", { rate: 0.8 });
 
+      // A curva cresce com o tempo sem precisar dele: a glicose no sangue nunca diminui no modelo (em nenhum nível),
+      // então o trecho já percorrido é o prefixo da curva do nível até o valor de agora (sim.bloodPct).
+      const full = CURVES[level];
+      const now = Math.max(0, num(sim.bloodPct, 0)) + 1e-6;
+      const k = full.findIndex(([, y]) => y > now);
+      const traced = k < 0 ? full : full.slice(0, k);
+      if (k > 0) {
+        const [x0, y0] = full[k - 1], [x1, y1] = full[k];
+        traced.push([x0 + ((now - y0) / (y1 - y0)) * (x1 - x0), now]);
+      }
       stage.plot("curva", {
         // Embaixo à esquerda, ao lado das saídas da bomba: mais baixo, a legenda do player cobriria o eixo.
         x: 80, y: 300, w: 360, h: 75,
-        eyebrow: "Modelo ilustrativo · tracejado: bomba o curso todo",
+        // No nível 3 a tracejada coincide com a sólida: só aparece (e só é citada) abaixo dele.
+        eyebrow: level < 3 ? "Modelo ilustrativo · tracejado: bomba funciona o curso todo" : "Modelo ilustrativo",
         xDomain: [0, 20], yDomain: [0, 100],
         xTicks: [0, 4, 8, 12, 16, 20], yTicks: [0, 50, 100],
-        xLabel: "tempo do curso (s)", yLabel: "Glicose no sangue (%)",
+        xLabel: "tempo (s) · 4, 8, 12 = 1/3, 2/3, 3/3 do curso", yLabel: "Glicose no sangue (%)",
         series: [
-          { id: "referencia", points: CURVES[3], style: "ghost" },
-          { id: "absorvida", points: CURVES[level], accent: "ember" },
+          ...(level < 3 ? [{ id: "referencia", points: CURVES[3], style: "ghost" }] : []),
+          { id: "absorvida", points: traced, accent: "ember" },
         ],
       });
 
       stage.removeMissing([...NODES, ...PIPES, "curva"]);
       stage.render(safeDt);
+      // A curva anda em y com mola. Se entre dois quadros a glicose no sangue salta (quadros lentos, troca de controle
+      // ou de cenário), quadros extras a assentam já, para a ponta da curva bater com a telemetria (armadilha 33).
+      // Troca de passo fica de fora.
+      const jump = step?.step === lastStep && lastNow !== null && Math.abs(now - lastNow) > 2;
+      if (jump || (step?.step === lastStep && level !== lastLevel)) for (let i = 0; i < 10; i++) stage.render(0.1);
+      lastNow = now;
+      lastStep = step?.step;
+      lastLevel = level;
     },
   };
 }
