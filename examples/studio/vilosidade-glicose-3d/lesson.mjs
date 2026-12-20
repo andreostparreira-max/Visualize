@@ -65,7 +65,7 @@ export const STEPS_TEXT = [
     tab: "Visão geral",
     title: "A vilosidade: vasos sanguíneos e lácteo central",
     narration:
-      "As vilosidades projetam-se cerca de 1 milímetro da superfície da mucosa do intestino delgado e aumentam a área de absorção em mais de 10 vezes. Cada vilosidade é coberta de enterócitos, as células epiteliais intestinais. A vilosidade tem um sistema vascular para a absorção no sangue portal e um vaso linfático lácteo central, para a absorção na linfa. Ao lado, um enterócito aparece ampliado e em corte, fora de escala: a glicose vai do lúmen, em cima, até o sangue, embaixo.",
+      "As vilosidades projetam-se cerca de 1 milímetro da superfície da mucosa do intestino delgado e aumentam a área de absorção em mais de 10 vezes. Cada vilosidade é coberta de enterócitos, as células epiteliais intestinais. A vilosidade tem um sistema vascular para a absorção no sangue portal e um vaso linfático lácteo central, para a absorção na linfa. O desenho mostra um enterócito fora de escala: a glicose vai do lúmen até o sangue.",
     callouts: ["Lácteo central (linfa)", "Capilares sanguíneos"],
   },
   {
