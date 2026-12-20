@@ -12,6 +12,9 @@ import {
 } from "../../../src/studio/engine-a.ts";
 import { LIMITS } from "./model.mjs";
 
+// Patamar da glicose na célula com a bomba funcionando: (100 / courseSeconds) / k, com k = 0,5/s (GLUT2_PER_SECOND do modelo).
+const PLATEAU = 100 / LIMITS.courseSeconds / 0.5;
+
 /**
  * VERIFIED_ARCHITECTURE — vilosidade intestinal e enterócito em corte (Lição 4).
  * Fonte: Guyton & Hall, Tratado de Fisiologia Médica, 14ª ed. pt-BR, cap. 66 (PDF convertido de EPUB,
@@ -492,12 +495,12 @@ export function mount(canvas, ctx = {}) {
       const pumpOn = sim.pumpOn !== false;
       // Passo "GLUT2" (índice 4): o curso recomeça vazio a cada passo, e a foto cai ~1,4 s depois da entrada, com a
       // célula ainda quase sem glicose. Enquanto a glicose entra, o passo mostra a célula no patamar que o modelo
-      // alcança em poucos segundos (taxa de entrada / taxa do GLUT2 = (100/courseSeconds)/0,5 ≈ 6,7% com o curso de 30 s). Só o desenho; o modelo
+      // alcança em poucos segundos (PLATEAU = taxa de entrada / taxa do GLUT2 = (100/courseSeconds)/0,5 ≈ 3,3% com o curso de 60 s). Só o desenho; o modelo
       // e a telemetria seguem iguais (deslocamento de fase da armadilha 24).
-      const cellShown = step?.step === 4 && sim.state === "absorvendo" ? Math.max(cellPct, 100 / LIMITS.courseSeconds / 0.5) : cellPct;
+      const cellShown = step?.step === 4 && sim.state === "absorvendo" ? Math.max(cellPct, PLATEAU) : cellPct;
 
       // Densidades: lúmen de glicose segue lumenPct; Na⁺ de dentro segue naInMEq (16 = Na⁺ do quimo);
-      // glicose na célula segue cellPct (ilustrativo: ~0,45 partícula por ponto percentual).
+      // glicose na célula segue cellPct (ilustrativo: 7,5 partículas no patamar, proporcional abaixo dele).
       // Voltar a um valor maior (troca de passo/cenário, que recomeça o curso) salta; o resto desliza.
       const jump = (key, target) => {
         shown[key] = target > shown[key] + 0.5 ? target : ease(shown[key], target, 5, safeDt);
@@ -506,7 +509,7 @@ export function mount(canvas, ctx = {}) {
       stepPool(naLumen, 16, elapsed, false);
       stepPool(naCell, jump("naCell", (16 * naIn) / LIMITS.naOutMEq), elapsed, false);
       stepPool(glcLumen, lumenPct <= 0 ? 0 : Math.max(1, Math.round((18 * lumenPct) / 100)), elapsed, true);
-      stepPool(glcCell, jump("glcCell", Math.min(8, cellShown * 0.45)), elapsed, true);
+      stepPool(glcCell, jump("glcCell", Math.min(8, (cellShown / PLATEAU) * 7.5)), elapsed, true);
 
       // SGLT1: o ritmo segue o gradiente e para com o lúmen vazio. Cada glicose leva consigo uma janela curta
       // (0–0,3 s) em que passam 1 ou 2 Na⁺ sorteados: nunca Na⁺ sem glicose (G3, G26), nunca uma proporção fixa (R2).
@@ -520,8 +523,9 @@ export function mount(canvas, ctx = {}) {
         for (let i = 0; i < nNa; i++) queue.push({ at: elapsed + i * 0.16 + rand() * 0.1, s: naSglt, path: NA_IN, dur: 1.6 });
       }
 
-      // GLUT2: a glicose da célula sai para o sangue com ou sem bomba, no ritmo de cellPct (como no modelo).
-      outAcc += safeDt * cellShown * 0.36;
+      // GLUT2: a glicose da célula sai para o sangue com ou sem bomba, no ritmo de cellPct (como no modelo):
+      // 6 partículas/s no patamar, proporcional abaixo dele.
+      outAcc += safeDt * (cellShown / PLATEAU) * 6;
       if (outAcc >= 1) {
         outAcc -= 1;
         spawn(glcGlut, GLC_OUT, 1.2);

@@ -46,7 +46,7 @@ export const CHALLENGE = {
 
 // Linhas de `limits` do evidence.json (Task 5) e do "Sobre" das duas lições.
 export const LIMITS_TEXT = [
-  "Ritmo ilustrativo: o curso inteiro dura 30 s, e o sódio de dentro sobe com constante de tempo de 5 s depois que a bomba para; não são medidas.",
+  "Ritmo ilustrativo: o curso inteiro dura 60 s, e o sódio de dentro sobe com constante de tempo de 10 s depois que a bomba para; não são medidas.",
   "Os valores de sódio (cerca de 50 mEq/L na célula e cerca de 142 mEq/L no quimo) vêm do Guyton; o modelo usa esses números como exatos.",
   "Com a bomba funcionando 0/3 do curso, ela já está parada no começo, com o sódio de dentro igual ao do quimo: o gradiente já está desfeito e nenhuma glicose entra.",
   "A bomba parando no meio do curso é extrapolação do modelo a partir de «sem transporte de sódio, praticamente nenhuma glicose é absorvida»; o modelo não diz por que a bomba para.",

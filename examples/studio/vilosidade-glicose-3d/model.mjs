@@ -5,8 +5,8 @@
 export const LIMITS = {
   naOutMEq: 142,       // Na⁺ no quimo: Guyton, fact-sheet G8 ("cerca de 142")
   naInPumpMEq: 50,     // Na⁺ dentro da célula com a bomba ativa: Guyton, fact-sheet G8 ("cerca de 50")
-  courseSeconds: 30,   // duração do curso completo: ilustrativo (longo o bastante para as fotos do check-studio caírem com o lúmen ainda cheio)
-  naRiseSeconds: 5,    // constante de tempo da subida do Na⁺ intracelular após a parada: ilustrativo (< courseSeconds/3 = 10 s, senão o nível 2 esvazia o lúmen; razão 1/6 mantida)
+  courseSeconds: 60,   // duração do curso completo: ilustrativo (mais longo que a janela das fotos do check-studio, ~18–38 s após a entrada no passo)
+  naRiseSeconds: 10,   // constante de tempo da subida do Na⁺ intracelular após a parada: ilustrativo (< courseSeconds/3 = 20 s, senão o nível 2 esvazia o lúmen; razão 1/6 mantida)
 };
 
 const GLUT2_PER_SECOND = 0.5; // fração do conteúdo da célula que sai por GLUT2 a cada s: ilustrativo
