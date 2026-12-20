@@ -104,23 +104,45 @@ export function mount(canvas, ctx = {}) {
         state: on("comprimento") ? "active" : "idle", accent: "cobalt",
       });
 
-      // Esquema de bandas: Z | I | A | I | Z; a banda I estreita, a banda A não muda (largura ilustrativa).
-      const wI = 70 + (Math.max(0, Number(sim.bandaIUm) || 0) / 2) * 240;
-      const wZ = 80;
-      const wA = 300;
-      const x0 = 560 - (2 * wZ + 2 * wI + wA) / 2;
-      const y = 58;
+      // Esquema de bandas em escala (320 px por µm): linhas Z como barras finas nas pontas do sarcômero, banda A fixa
+      // em 1,6 µm no centro, cada meia banda I = (L − 1,6)/2 entre elas. Os nomes de Z e I ficam numa fileira de
+      // rótulos abaixo, ligados por linhas, porque as faixas ficam estreitas demais para texto.
+      const PX = 320;
+      const L = Number.isFinite(sim.sarcomereUm) ? sim.sarcomereUm : 2.2;
+      const A = Number.isFinite(sim.bandaAUm) ? sim.bandaAUm : 1.6;
+      const cx = 560, y = 58, h = 56, wZ = 18; // barra Z com 18 px (~0,05 µm): a faixa I começa por baixo dela
+      const xL = cx - (L * PX) / 2, xR = cx + (L * PX) / 2;
+      const aL = cx - (A * PX) / 2, aR = cx + (A * PX) / 2;
       const tile = (id, x, w, value, sublabel, accent, active) =>
-        stage.stageNode(id, { x, y, w, h: 56, value, sublabel, state: active && on(id) ? "active" : "idle", accent });
-      tile("z_esq", x0, wZ, "Linha Z", undefined, "gold", false);
-      tile("i_esq", x0 + wZ, wI, "Banda I", undefined, "cobalt", true);
-      tile("bandas", x0 + wZ + wI, wA, "Banda A", `${um(sim.bandaAUm ?? 1.6)} · fixa neste modelo`, "cobalt", false);
-      tile("i_dir", x0 + wZ + wI + wA, wI, "Banda I", undefined, "cobalt", true);
-      tile("z_dir", x0 + wZ + 2 * wI + wA, wZ, "Linha Z", undefined, "gold", false);
+        stage.stageNode(id, { x, y, w, h, value, sublabel, state: active && on(id) ? "active" : "idle", accent });
+      // Ordem de criação = ordem de desenho: as faixas I primeiro, as barras Z por cima.
+      const wI = aL - xL + wZ / 2;
+      tile("i_esq", xL - wZ / 2, wI, "", undefined, "cobalt", true);
+      tile("i_dir", aR, wI, "", undefined, "cobalt", true);
+      tile("bandas", aL, aR - aL, "Banda A", `${um(A)} · fixa neste modelo`, "cobalt", false);
+      tile("z_esq", xL - wZ / 2, wZ, "", undefined, "gold", true);
+      tile("z_dir", xR - wZ / 2, wZ, "", undefined, "gold", true);
+
+      // Rótulos: Linha Z sob a barra e Banda I sob a sua faixa; quando os dois se encostam, cada um se afasta metade.
+      // No passo 0 a chamada «Linha Z» já nomeia a linha Z esquerda, e o rótulo dela fica oculto.
+      const LW = 84, LH = 26, LY = 122, GAP = 6;
+      const bandIds = [];
+      const label = (id, cxLabel, value, from, accent, visible = true) => {
+        stage.stageNode(id, { x: cxLabel - LW / 2, y: LY, w: LW, h: LH, value, state: "idle", accent, visible });
+        stage.flowPipe("ld_" + id, { from, to: [cxLabel, LY], active: false, arrowhead: false, accent, visible });
+        bandIds.push(id, "ld_" + id);
+      };
+      const iMidL = (xL + aL) / 2, iMidR = (aR + xR) / 2;
+      const push = Math.max(0, (LW + GAP - (xR - iMidR)) / 2); // metade do que falta entre os centros dos dois rótulos
+      const zLeftShown = step?.step !== 0;
+      label("lbl_z_esq", xL - push, "Linha Z", [xL, y + h + 1], "gold", zLeftShown);
+      label("lbl_i_esq", zLeftShown ? iMidL + push : iMidL, "Banda I", [iMidL, y + h + 1], "cobalt");
+      label("lbl_i_dir", iMidR - push, "Banda I", [iMidR, y + h + 1], "cobalt");
+      label("lbl_z_dir", xR + push, "Linha Z", [xR, y + h + 1], "gold");
 
       stage.removeMissing([
         ...RING, "p_sa", "p_al", "p_lg", "p_gs", "atp", "p_atp", "adp", "pi", "p_adp", "p_pi",
-        "comprimento", "z_esq", "i_esq", "bandas", "i_dir", "z_dir",
+        "comprimento", "z_esq", "i_esq", "bandas", "i_dir", "z_dir", ...bandIds,
       ]);
       stage.render(safeDt);
     },

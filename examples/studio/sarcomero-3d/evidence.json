@@ -112,9 +112,13 @@
     "O relaxamento não é mostrado: o sarcômero só encurta ou trava, e não volta ao comprimento inicial.",
     "Ritmo ilustrativo: 1 s por fase da cabeça e 12 s para o curso inteiro, em velocidade constante; o modelo não tem carga nem força.",
     "Proporções exageradas no 3D: cabeça ampliada e amplitude do golpe, diâmetro dos filamentos e distância entre eles (cerca de 6×), número de filamentos (5 grossos e 7 finos por metade, em duas camadas) e de cabeças (24 por filamento grosso, só no plano do corte); só os comprimentos ao longo do eixo seguem as medidas citadas.",
-    "No 3D, cerca de metade das cabeças aparece ligada à actina a cada momento, porque as fases das cabeças foram espalhadas pelas quatro fases do ciclo; no músculo, segundo o Lehninger, provavelmente só 1 a 3% estão ligadas a cada momento.",
+    "No 3D, perto de metade das cabeças aparece ligada à actina a cada momento, porque as fases das cabeças foram espalhadas pelas quatro fases do ciclo; no músculo, segundo o Lehninger, provavelmente só 1 a 3% estão ligadas a cada momento.",
     "Os comprimentos vêm do Guyton com escopos diferentes: 2,2 e 1,65 µm são do diagrama comprimento-tensão da Fig. 6.9, modificado de um trabalho com fibras isoladas de músculo estriado de vertebrado. O ponto de partida de 2,2 µm é escolha do modelo, não o comprimento de repouso, e os comprimentos dos níveis 1/3 e 2/3 são interpolação.",
     "O travamento no meio do curso quando o ATP acaba é extrapolação do modelo a partir de «sem ATP, a cabeça não se solta»; as fontes descrevem a rigidez sem ATP no rigor mortis, não um sarcômero travando no meio do encurtamento.",
+    "No rigor mortis, o Guyton descreve um estado de contratura, em que os músculos se contraem e ficam rígidos; o modelo só congela o comprimento no instante em que o ATP acaba e não mostra essa contração.",
+    "O modelo para o encurtamento em 1,65 µm, quando as linhas Z encostam nas pontas da miosina; segundo o Guyton, a contração pode prosseguir para comprimentos ainda menores, com as extremidades dos filamentos de miosina enrugadas.",
+    "Depois que as linhas Z encostam, o desenho continua mostrando as cabeças em ciclo, sem mais encurtamento; as fontes não descrevem o ciclo nesse ponto.",
+    "Cada volta desenhada do ciclo encurta cada metade do sarcômero em cerca de 90 nm, muito mais que os 5 a 10 nm por ciclo citados pelo Lehninger; o ritmo é ilustrativo.",
     "O modelo mostra um sarcômero só e não inclui as vias que regeneram o ATP.",
     "Os livros divergem sobre quando o Pi sai (Guyton: depois da inclinação; Lehninger: antes, desencadeando o golpe); o desenho segue o Guyton e não afirma a ordem.",
     "Material educativo sobre o mecanismo; não é guia de treino, de dose ou de conduta."
@@ -334,8 +338,8 @@
       "steps": [
         1
       ],
-      "text": "O desenho 3D não está em escala na espessura: a cabeça ampliada, a amplitude do golpe, o diâmetro dos filamentos e a distância entre eles são exagerados, e os números de filamentos e de cabeças são reduzidos. Também há muito mais cabeças ligadas à actina ao mesmo tempo do que no músculo: no desenho, cerca de metade; no Lehninger, provavelmente 1 a 3%. Só os comprimentos ao longo do eixo seguem as medidas citadas.",
-      "basis": "scene.mjs (cabeçalho VERIFIED_ARCHITECTURE): diâmetros e distâncias cerca de 6×; 5 filamentos grossos e 7 finos por metade, em duas camadas planas; 24 cabeças por filamento grosso, só no plano do corte; ATP solto em quantidade ilustrativa. Eixo X: 1 µm = 2,5 unidades. Fração ligada: as fases 2 e 3 do ciclo põem a cabeça na actina e os deslocamentos de fase se espalham pelas quatro fases (claim fases-desenho), então cerca de metade das cabeças aparece ligada a cada momento; o Lehninger (p. 182) diz que, a cada momento, provavelmente 1 a 3% estão ligadas."
+      "text": "O desenho 3D não está em escala na espessura: a cabeça ampliada, a amplitude do golpe, o diâmetro dos filamentos e a distância entre eles são exagerados, e os números de filamentos e de cabeças são reduzidos. Também há muito mais cabeças ligadas à actina ao mesmo tempo do que no músculo: no desenho, perto de metade; no Lehninger, provavelmente 1 a 3%. Só os comprimentos ao longo do eixo seguem as medidas citadas.",
+      "basis": "scene.mjs (cabeçalho VERIFIED_ARCHITECTURE): diâmetros e distâncias cerca de 6×; 5 filamentos grossos e 7 finos por metade, em duas camadas planas; 24 cabeças por filamento grosso, só no plano do corte; ATP solto em quantidade ilustrativa. Eixo X: 1 µm = 2,5 unidades. Fração ligada: as fases 2 e 3 do ciclo põem a cabeça na actina e os deslocamentos de fase se espalham pelas quatro fases (claim fases-desenho), então cerca de metade das cabeças aparece ligada a cada momento; o Lehninger (p. 182) diz que, a cada momento, provavelmente 1 a 3% estão ligadas. Nas pontas da actina, as cabeças que ficam sem actina por cima não se ligam: ficam soltas até a actina chegar sobre elas."
     },
     {
       "id": "novo-atp",
@@ -378,14 +382,14 @@
       "steps": [
         2
       ],
-      "text": "A cabeça cliva o ATP, mas o ADP e o fosfato (Pi) continuam ligados a ela; segundo o Guyton, acredita-se que, nesse estado, ela fique perpendicular, estendida em direção à actina, mas ainda não ligada.",
-      "basis": "Guyton, passo 1 (PDF p. 393), e Lehninger, etapa 2 da Fig. 5-31 (p. 183): ADP e Pi permanecem associados à cabeça; o Lehninger dá esse passo sem ressalva. «Íon fosfato» no Guyton = «Pi» no Lehninger. A posição perpendicular e o «ainda não ligada» vêm só do Guyton. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra». Por isso a narração atribui essa parte ao Guyton e mantém a ressalva («Segundo o Guyton, acredita-se que…»).",
+      "text": "A cabeça cliva o ATP, mas o ADP e o fosfato (Pi) continuam ligados a ela.",
+      "basis": "Lehninger, etapa 2 da Fig. 5-31 (p. 183), sem ressalva: ADP e Pi permanecem associados à cabeça de miosina. Guyton, passo 1 (PDF p. 393), com a mesma ideia. «Íon fosfato» no Guyton = «Pi» no Lehninger. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra». O Lehninger dá esse passo sem ressalva, por isso a narração o afirma.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-figura-5-31"
       ],
       "passages": {
-        "guyton-cap6-ciclo-atp": "A atividade ATPase da cabeça da miosina imediatamente cliva o ATP, mas deixa os produtos de clivagem, o ADP mais o íon fosfato, ligados à cabeça. Nesse estado, a conformação da cabeça é tal que ela se estende perpendicularmente em direção ao filamento de actina, mas ainda não está ligada à actina.",
+        "guyton-cap6-ciclo-atp": "A atividade ATPase da cabeça da miosina imediatamente cliva o ATP, mas deixa os produtos de clivagem, o ADP mais o íon fosfato, ligados à cabeça.",
         "lehninger-figura-5-31": "Com a hidrólise do ATP, ocorre mudança conformacional. ADP e Pi permanecem associados com a cabeça de miosina."
       }
     },
@@ -395,8 +399,8 @@
       "steps": [
         2
       ],
-      "text": "A energia da hidrólise muda a orientação da cabeça em relação ao filamento fino; segundo o Guyton, acredita-se que ela volte à condição perpendicular, pronta para o novo ciclo.",
-      "basis": "Lehninger, etapa 2 (p. 182), sem ressalva: a hidrólise leva a proteína a um estado de «alta energia» que move a cabeça e muda sua orientação em relação ao filamento fino; daí a frase da narração «a energia da clivagem muda a orientação da cabeça». A volta à posição perpendicular é do Guyton, passo 5 (PDF p. 394), e o Lehninger não dá ângulo. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra». Por isso a narração diz «Segundo o Guyton, acredita-se que ela volte à posição perpendicular».",
+      "text": "A energia da hidrólise muda a orientação da cabeça em relação ao filamento fino; segundo o Guyton, acredita-se que essa energia volte a inclinar a cabeça até a condição perpendicular, pronta para um novo ciclo.",
+      "basis": "Lehninger, etapa 2 (p. 182), sem ressalva: a hidrólise leva a proteína a um estado de «alta energia» que move a cabeça e muda sua orientação em relação ao filamento fino; daí a frase da narração «a energia da clivagem muda a orientação da cabeça». A volta à condição perpendicular é do Guyton, passo 5 (PDF p. 394), numa frase só, e o Lehninger não dá ângulo. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra». Por isso a narração diz «Segundo o Guyton, acredita-se que essa energia volte a inclinar a cabeça até a condição perpendicular, pronta para um novo ciclo».",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-actina-miosina"
@@ -447,8 +451,8 @@
       "steps": [
         3
       ],
-      "text": "Ligada à actina, a cabeça muda de conformação e puxa: segundo o Guyton, a própria ligação faz a cabeça inclinar-se em direção ao braço da ponte cruzada e puxar o filamento de actina; no Lehninger, no «movimento de força» a cabeça muda de orientação e puxa a cauda da miosina em direção ao disco Z.",
-      "basis": "Guyton, passo 3 (PDF p. 393) e Lehninger, etapa 4 (p. 182). Os dois concordam que a cabeça ligada muda de conformação e puxa; divergem sobre o gatilho (claim pi-momento). Por isso a narração atribui ao Guyton a frase «a ligação muda a forma da cabeça». O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger descreve o movimento de força sem ressalva.",
+      "text": "Ligada à actina, a cabeça muda de conformação e puxa: segundo o Guyton, acredita-se que a própria ligação faça a cabeça inclinar-se em direção ao braço da ponte cruzada e puxar o filamento de actina; no Lehninger, no «movimento de força» a cabeça muda de orientação e puxa a cauda da miosina em direção ao disco Z.",
+      "basis": "Guyton, passo 3 (PDF p. 393) e Lehninger, etapa 4 (p. 182). Os dois concordam que a cabeça ligada muda de conformação e puxa; divergem sobre o gatilho (claim gatilho-golpe). O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra». Por isso a narração diz «Segundo o Guyton, acredita-se que a ligação mude a forma da cabeça». O Lehninger descreve o movimento de força sem ressalva.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-actina-miosina"
@@ -473,6 +477,23 @@
       "passages": {
         "guyton-cap6-ciclo-atp": "Uma vez que a cabeça da ponte cruzada se inclina, a liberação do ADP e do íon fosfato que estavam previamente ligados à cabeça é permitida.",
         "lehninger-actina-miosina": "Isto é seguido rapidamente pela etapa ➍, “movimento de força” durante o qual a conformação da cabeça de miosina retorna ao estado de repouso original, mudando sua orientação relativa à actina de forma a puxar sua cauda na direção do disco Z. O ADP é então liberado para completar o ciclo."
+      }
+    },
+    {
+      "id": "gatilho-golpe",
+      "kind": "disputed",
+      "steps": [
+        3
+      ],
+      "text": "Os livros divergem sobre o que desencadeia o golpe: no Guyton, acredita-se que a própria ligação da cabeça ao sítio ativo da actina cause a mudança de conformação que a inclina; no Lehninger, é a liberação do Pi que desencadeia o «movimento de força».",
+      "basis": "Guyton, passo 3 (PDF p. 393), sob a ressalva «Acredita-se que a seguinte sequência…», contra Lehninger, Fig. 5-31, etapa 4 (p. 183). A narração só diz que os livros divergem sobre o que desencadeia o golpe e não diz qual está certo; manda o aluno às Evidências. O desenho segue a ordem do Guyton (claim pi-momento).",
+      "sources": [
+        "guyton-cap6-ciclo-atp",
+        "lehninger-figura-5-31"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "A ligação entre a cabeça da ponte cruzada e o sítio ativo do filamento de actina causa uma mudança conformacional na cabeça, levando a cabeça a inclinar-se em direção ao braço da ponte cruzada e fornecendo a força necessária para puxar o filamento de actina.",
+        "lehninger-figura-5-31": "A liberação de Pi desencadeia um “movimento de força”, mudança de conformação na cabeça de miosina que move os filamentos de actina e miosina um em relação ao outro."
       }
     },
     {
@@ -533,7 +554,7 @@
         4
       ],
       "text": "Neste modelo, quando o ATP acaba, nenhuma cabeça se solta e o sarcômero trava no comprimento em que estava: acabando a 1/3 ou a 2/3 do curso, ele para em cerca de 2,02 ou 1,83 µm; acabando no início, fica em 2,2 µm.",
-      "basis": "Escolha do modelo, não descrita nas fontes: sem ATP a cabeça não se solta (Lehninger p. 182; Guyton PDF p. 394 e p. 427), e o modelo congela o comprimento no instante em que o ATP acaba. model.mjs: o ATP acaba em t = 12·atpEnd/3 s; lockUm = 2,2 − 0,55·atpEnd/3: atpEnd 0 → 2,2; 1 → 2,2 − 0,183333 = 2,016667; 2 → 2,2 − 0,366667 = 1,833333 µm. Depois disso, state = travado e cyclePhase = 3: fim do golpe, sem ATP (rigor). Os dois livros põem a cabeça presa sem ATP depois do golpe (Lehninger p. 182: o ATP se liga na etapa 1, depois do movimento de força e da saída do ADP; Guyton PDF p. 394, passo 4: o ADP e o fosfato saem depois da inclinação, e só então o novo ATP solta a cabeça). No 3D, todas as cabeças ficam na pose de rigor: inclinadas e ligadas à actina."
+      "basis": "Escolha do modelo, não descrita nas fontes: sem ATP a cabeça não se solta (Lehninger p. 182; Guyton PDF p. 394 e p. 427), e o modelo congela o comprimento no instante em que o ATP acaba. model.mjs: o ATP acaba em t = 12·atpEnd/3 s; lockUm = 2,2 − 0,55·atpEnd/3: atpEnd 0 → 2,2; 1 → 2,2 − 0,183333 = 2,016667; 2 → 2,2 − 0,366667 = 1,833333 µm. Depois disso, state = travado e cyclePhase = 3: fim do golpe, sem ATP (rigor). Os dois livros põem a cabeça presa sem ATP depois do golpe (Lehninger p. 182: o ATP se liga na etapa 1, depois do movimento de força e da saída do ADP; Guyton PDF p. 394, passo 4: o ADP e o fosfato saem depois da inclinação, e só então o novo ATP solta a cabeça). No 3D, todas as cabeças com actina por cima ficam na pose de rigor: inclinadas e ligadas à actina; as poucas sem actina por cima ficam soltas."
     },
     {
       "id": "curso-z",
@@ -542,7 +563,7 @@
         4
       ],
       "text": "O ciclo se repete até os filamentos de actina puxarem as linhas Z contra as pontas dos filamentos de miosina, ou até a carga ficar grande demais para mais tração.",
-      "basis": "Guyton, fim do passo 6 (PDF p. 394–395); «membrana Z» aqui = «linhas Z» nas outras páginas. Por isso a narração diz «com ATP até o fim, e sem uma carga grande demais para a tração». O modelo não tem carga. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o mesmo ponto final aparece sem ressalva na descrição do estado contraído da Fig. 6.5 (PDF p. 381–382).",
+      "basis": "Guyton, fim do passo 6 (PDF p. 394–395); «membrana Z» aqui = «linhas Z» nas outras páginas. Por isso a narração diz «com ATP até o fim, e sem uma carga grande demais para a tração». O modelo não tem carga. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o mesmo ponto final aparece sem ressalva na descrição do estado contraído da Fig. 6.5 (PDF p. 381–382). O Guyton (PDF p. 396) acrescenta que, depois do encosto, a contração pode prosseguir para comprimentos ainda menores, com as extremidades dos filamentos de miosina enrugadas; o modelo para no encosto, por escolha, e isso está nos limites.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "guyton-cap6-filamentos-deslizantes"
@@ -697,8 +718,8 @@
       "steps": [
         0
       ],
-      "text": "No desenho 3D, cada cabeça cicla com um deslocamento de fase próprio, espalhado pelas quatro fases do ciclo; por isso cerca de metade das cabeças aparece ligada à actina a cada momento, muito mais do que no músculo, em que, segundo o Lehninger, provavelmente 1 a 3% estão ligadas.",
-      "basis": "Escolha de desenho: scene.mjs dá a cada cabeça o deslocamento (n·7 + ⌊n/4⌋ + índice do filamento) mod 4, e as fases 2 (ligada) e 3 (golpe) põem a cabeça na actina; cerca de metade fica ligada em qualquer instante. O exagero serve para o deslizamento ser visível; está declarado nos claims escala e fases-desenho e nos limites.",
+      "text": "No desenho 3D, cada cabeça cicla com um deslocamento de fase próprio, espalhado pelas quatro fases do ciclo; por isso perto de metade das cabeças aparece ligada à actina a cada momento, muito mais do que no músculo, em que, segundo o Lehninger, provavelmente 1 a 3% estão ligadas.",
+      "basis": "Escolha de desenho: scene.mjs dá a cada cabeça o deslocamento (n·7 + ⌊n/4⌋ + índice do filamento) mod 4, e as fases 2 (ligada) e 3 (golpe) põem a cabeça na actina; cerca de metade fica ligada em qualquer instante. O exagero serve para o deslizamento ser visível; está declarado nos claims escala e fases-desenho e nos limites. As cabeças sem actina por cima (a mais interna de cada fileira quando o sarcômero passa de cerca de 2,1 µm) ficam soltas e não entram nessa conta; em 2,2 µm a fração ligada fica perto de 40%.",
       "sources": [
         "lehninger-actina-miosina"
       ],
@@ -781,6 +802,7 @@
         "mola",
         "adp-depois",
         "novo-atp",
+        "gatilho-golpe",
         "pi-momento"
       ],
       "callout.0": [

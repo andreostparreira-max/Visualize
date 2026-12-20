@@ -33,6 +33,8 @@ import { LIMITS } from "./model.mjs";
  * em duas camadas planas em vez da rede hexagonal completa), número de cabeças (24 por filamento grosso),
  * cabeças só no plano do corte (o Guyton descreve pares girados de 120°, A3, p. 386), passo da hélice da
  * actina (sítios a cada 2,7 nm, A5, não desenhados) e as moléculas de ATP soltas (quantidade ilustrativa).
+ * Cabeça sem actina por cima (ponta inclinada além da ponta da actina, a mais interna de cada fileira acima de
+ * ~2,1 µm) não se liga: fica solta e perpendicular, inclusive no rigor (em 2,2 µm a actina cobre as pontes, D4).
  * Ritmo do ciclo e velocidade de encurtamento: ilustrativos (model.mjs).
  */
 
@@ -80,6 +82,7 @@ const POSES = [
   { tilt: 1, lift: 0 }, // 3: golpe de força
 ];
 const RIGOR = { tilt: 1, lift: 0 }; // travado sem ATP: presa no fim do golpe
+const UNBOUND = { tilt: 0, lift: 1 }; // sem actina por cima: solta
 
 const CAMERA_PRESETS = {
   geral: { position: [5.0, 3.0, 11.6], target: [0.1, -0.92, -0.3], zoom: 0.84 },
@@ -461,10 +464,13 @@ export function mount(canvas, ctx = {}) {
       const closeUp = step?.camera?.preset === "cabeca";
       for (const o of backLayer) o.visible = !closeUp;
 
-      // Cabeças instanciadas: cada uma na fase do modelo deslocada pelo seu offset.
+      // Cabeças instanciadas: cada uma na fase do modelo deslocada pelo seu offset. Só se liga a cabeça cuja ponta
+      // inclinada fica sob a actina (a última subunidade termina ~0,03 antes de ACTIN_LEN).
+      const actinTipX = (shownUm * S) / 2 - ACTIN_LEN + 0.03;
       for (let i = 0; i < heads.length; i++) {
         const h = heads[i];
-        const pose = locked ? RIGOR : POSES[(phase + h.offset) % 4];
+        const covered = Math.abs(h.x0) - TILT_D >= actinTipX;
+        const pose = !covered ? UNBOUND : locked ? RIGOR : POSES[(phase + h.offset) % 4];
         h.tilt = ease(h.tilt, pose.tilt, 7, safeDt);
         h.lift = ease(h.lift, pose.lift, 7, safeDt);
         composeHead(h, i, ORIGIN0, closeUp && (h.z0 === BACK_Z || h.y0 !== 0));

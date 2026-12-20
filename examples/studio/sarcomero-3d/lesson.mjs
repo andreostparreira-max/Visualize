@@ -63,7 +63,7 @@ export const STEPS_TEXT = [
     tab: "O ATP solta e arma",
     title: "Um novo ATP solta a cabeça; a clivagem a arma",
     narration:
-      "Quando uma nova molécula de ATP se liga à cabeça, ela se desprende da actina. A cabeça então cliva o ATP, mas o ADP e o fosfato, o Pi, continuam ligados a ela. A energia da clivagem muda a orientação da cabeça, que fica armada como uma mola. Segundo o Guyton, acredita-se que ela volte à posição perpendicular, ainda sem se ligar à actina.",
+      "Quando uma nova molécula de ATP se liga à cabeça, ela se desprende da actina. A cabeça então cliva o ATP, mas o ADP e o fosfato, o Pi, continuam ligados a ela. A energia da clivagem muda a orientação da cabeça, que fica armada como uma mola. Segundo o Guyton, acredita-se que essa energia volte a inclinar a cabeça até a condição perpendicular, pronta para um novo ciclo.",
     variant: "com-atp",
     callouts: ["ATP, depois ADP + Pi", "Cabeça da miosina"],
   },
@@ -71,7 +71,7 @@ export const STEPS_TEXT = [
     tab: "Golpe de força",
     title: "Ligada à actina, a cabeça inclina e puxa",
     narration:
-      "A cabeça armada se liga a um sítio ativo da actina. Segundo o Guyton, a ligação muda a forma da cabeça, que se inclina em direção ao braço e puxa o filamento de actina. O ADP sai depois do golpe, e um novo ATP solta a cabeça para a próxima volta. Os dois livros divergem sobre o momento exato em que o Pi sai; veja Evidências.",
+      "A cabeça armada se liga a um sítio ativo da actina. Segundo o Guyton, acredita-se que a ligação mude a forma da cabeça, que se inclina em direção ao braço e puxa o filamento de actina. O ADP sai depois do golpe, e um novo ATP solta a cabeça para a próxima volta. Os dois livros divergem sobre o que desencadeia o golpe e sobre o momento em que o Pi sai; veja Evidências.",
     variant: "com-atp",
     callouts: ["Golpe de força", "Actina puxada no golpe"],
   },

@@ -39,7 +39,8 @@ const bundleRes = buildSync({
 const engineBundle = bundleRes.outputFiles[0].text;
 
 const RING = ["ciclo_solta", "ciclo_armada", "ciclo_ligada", "ciclo_golpe"];
-const BANDS = ["z_esq", "i_esq", "bandas", "i_dir", "z_dir"];
+const LABELS = ["lbl_z_esq", "lbl_i_esq", "lbl_i_dir", "lbl_z_dir"];
+const BANDS = ["z_esq", "i_esq", "bandas", "i_dir", "z_dir", ...LABELS, ...LABELS.map((id) => "ld_" + id)];
 const ALL_PARTS = [...RING, "p_sa", "p_al", "p_lg", "p_gs", "atp", "p_atp", "adp", "pi", "p_adp", "p_pi", "comprimento", ...BANDS];
 const RING_PIPES = ["p_sa", "p_al", "p_lg", "p_gs"];
 const CAM = { preset: "hero", zoom: 1.0 };
@@ -47,9 +48,9 @@ const CAM_DESAFIO = { preset: "desafio", zoom: 0.8 };
 
 // Por etapa, o que é do Engine C: foco (todo nó desenhado ativo está no foco), câmera e alvo da chamada (só 1).
 const ENGINE_C = [
-  { focus: [...BANDS, "comprimento"], accents: { i_esq: "cobalt", i_dir: "cobalt", comprimento: "cobalt" }, target: "z_esq_bottom", place: "bottom" },
-  { focus: [...RING, ...RING_PIPES], accents: { ciclo_solta: "orange", ciclo_armada: "orange", ciclo_ligada: "orange", ciclo_golpe: "orange" }, target: "ciclo_armada_top", place: "top" },
-  { focus: ["atp", "p_atp", "ciclo_solta", "p_sa", "ciclo_armada"], accents: { atp: "gold", ciclo_solta: "orange", ciclo_armada: "orange" }, target: "atp_top", place: "top" },
+  { focus: [...BANDS, "comprimento"], accents: { i_esq: "cobalt", i_dir: "cobalt", comprimento: "cobalt" }, target: "z_esq_bottom", place: "left" },
+  { focus: [...RING, ...RING_PIPES], accents: { ciclo_solta: "orange", ciclo_armada: "orange", ciclo_ligada: "orange", ciclo_golpe: "orange" }, target: "ciclo_solta_top", place: "top" },
+  { focus: ["atp", "p_atp", "ciclo_solta", "p_sa", "ciclo_armada"], accents: { atp: "gold", ciclo_solta: "orange", ciclo_armada: "orange" }, target: "atp_top", place: "left" },
   { focus: ["ciclo_ligada", "ciclo_golpe", "p_lg", "p_gs", "adp", "pi", "p_adp", "p_pi"], accents: { ciclo_ligada: "orange", ciclo_golpe: "orange", adp: "gold", pi: "gold" }, target: "ciclo_golpe_bottom", place: "bottom" },
   { focus: [...RING, ...RING_PIPES, "atp", "p_atp", "comprimento"], accents: { ciclo_golpe: "orange", atp: "gold", comprimento: "cobalt" }, target: "ciclo_golpe_bottom", place: "bottom", camera: CAM_DESAFIO },
 ];
