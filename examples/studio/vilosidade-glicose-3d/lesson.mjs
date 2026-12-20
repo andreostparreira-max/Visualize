@@ -19,12 +19,18 @@ export const CONTROLS = [
 ];
 
 // Rótulos sem "Na⁺": a CSS do player põe o rótulo da telemetria em caixa alta (viraria "NA⁺").
-// Uma linha só no desktop, também em 1280×800 com a pílula de passos mais larga (sem "·" órfão no começo de linha):
-// cabem ~420 px, por isso só três itens curtos. O estado da bomba aparece no desenho e no sódio que sobe.
+// Conteúdo do spec (ruling R7): até 2 linhas em 1280 e 1440. O "·" órfão no começo da 2ª linha vem da CSS do
+// player e foi aceito. Estado com no máximo 12 caracteres, verdadeiro em todo nível e cenário.
 export const TELEMETRY = [
   { id: "naInMEq", label: "Sódio dentro", formatSrc: "(s) => `${Math.round(s.naInMEq)} mEq/L (modelo)`" },
-  { id: "lumenPct", label: "Lúmen", formatSrc: "(s) => `${Math.round(s.lumenPct)}%`" },
-  { id: "bloodPct", label: "Sangue", formatSrc: "(s) => `${Math.round(s.bloodPct)}%`" },
+  { id: "lumenPct", label: "Glicose no lúmen", formatSrc: "(s) => `${Math.round(s.lumenPct)}%`" },
+  { id: "bloodPct", label: "Glicose no sangue", formatSrc: "(s) => `${Math.round(s.bloodPct)}%`" },
+  {
+    id: "state",
+    label: "Estado",
+    formatSrc:
+      "(s) => s.state === 'lumen-vazio' ? 'lúmen vazio' : s.state === 'absorvendo' ? 'absorvendo' : 'bomba parada'",
+  },
 ];
 
 // Desafio: a bomba para depois de alguma glicose entrar e antes de o lúmen esvaziar → pumpLevel 1 ou 2.
