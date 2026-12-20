@@ -17,7 +17,8 @@ import { LIMITS } from "./model.mjs";
  * impressa: páginas do PDF). Linhas do fact-sheet entre parênteses.
  *   - Sarcômero = trecho entre duas linhas Z sucessivas (A8, p. 373).
  *   - Filamento de miosina ≈ 1,6 µm (A1, p. 385) → LIMITS.myosinUm; banda A desenhada com esse comprimento.
- *   - Sem cabeças numa região central de ≈ 0,2 µm (A2, p. 385–386) → BARE_HALF.
+ *   - Sem cabeças numa região central de ≈ 0,2 µm (A2, p. 385–386) → BARE_HALF: a base da 1ª cabeça
+ *     fica na borda dessa região (a ponta inclinada pode avançar sobre ela).
  *   - Filamento de actina ≈ 1 µm, com a base inserida na linha Z (A6, A7, p. 387) → LIMITS.actinUm.
  *   - Comprimento inicial do modelo 2,2 µm = ponto C da Fig. 6.9: a actina já cobre todas as pontes
  *     cruzadas (D4, p. 395); não é o "repouso" de D1. Encosto das linhas Z na miosina ≈ 1,65 µm,
@@ -67,7 +68,8 @@ const THIN = [
   { y: 0.9, z: BACK_Z },
 ];
 const THIN_Z_SHIFT = 0.05; // actinas das duas metades passam lado a lado quando se sobrepõem no centro
-const HEAD_X = [0.42, 0.71, 1.0, 1.29, 1.58, 1.87];
+// Bases das cabeças da borda da região sem cabeças (A2) até a ponta da miosina.
+const HEAD_X = Array.from({ length: 6 }, (_, k) => BARE_HALF + 0.02 + k * 0.32); // 0,27 … 1,87
 const HERO = { thick: 1, half: 1, side: 1, k: 2 }; // cabeça ampliada: grosso central, metade direita, lado de cima
 
 // Poses por fase do modelo: tilt 0 = perpendicular, 1 = inclinada; lift 1 = solta, 0 = ligada.
@@ -81,7 +83,7 @@ const RIGOR = { tilt: 1, lift: 0 }; // travado sem ATP: presa no fim do golpe
 
 const CAMERA_PRESETS = {
   geral: { position: [5.0, 3.0, 11.6], target: [0.1, -0.92, -0.3], zoom: 0.84 },
-  cabeca: { position: [1.6, 0.42, 3.7], target: [0.98, 0.22, -0.05], zoom: 1.0 },
+  cabeca: { position: [1.53, 0.42, 3.7], target: [0.91, 0.22, -0.05], zoom: 1.0 },
 };
 
 function mulberry32(seed) {
@@ -313,7 +315,7 @@ export function mount(canvas, ctx = {}) {
   const pool = [];
   while (pool.length < 26) {
     const p = new THREE.Vector3(-2.5 + rand() * 5, -1.5 + rand() * 3.1, 0.16 + rand() * 0.3);
-    if (p.distanceTo(new THREE.Vector3(1.0, 0.25, 0.3)) < 0.6) continue;
+    if (p.distanceTo(new THREE.Vector3(0.95, 0.3, 0.3)) < 0.95) continue;
     const g = nucleotideGlyph();
     g.group.position.copy(p);
     g.group.rotation.set(rand() * 6.28, rand() * 6.28, rand() * 6.28);
@@ -448,7 +450,7 @@ export function mount(canvas, ctx = {}) {
       setLength(shownUm);
 
       const locked = sim.state === "travado";
-      const phase = Number.isInteger(sim.cyclePhase) ? ((sim.cyclePhase % 4) + 4) % 4 : 0;
+      let phase = Number.isInteger(sim.cyclePhase) ? ((sim.cyclePhase % 4) + 4) % 4 : 0;
 
       const closeUp = step?.camera?.preset === "cabeca";
       for (const o of backLayer) o.visible = !closeUp;
@@ -464,7 +466,10 @@ export function mount(canvas, ctx = {}) {
       bulbInst.instanceMatrix.needsUpdate = true;
       neckInst.instanceMatrix.needsUpdate = true;
 
-      // Cabeça ampliada: exatamente a fase do modelo.
+      // Cabeça ampliada: a fase do modelo. Na etapa "Golpe de força" (índice 3) a cabeça ampliada é mostrada
+      // duas fases adiante, para que a entrada da etapa (≈1,4 s, fase 1 no modelo) já mostre a cabeça ligada
+      // e inclinada; o ciclo continua igual. A lição 2D usa o mesmo deslocamento.
+      if (!locked && step?.step === 3) phase = (phase + 2) % 4;
       const heroKey = locked ? -2 : phase;
       if (heroKey !== heroPhase) {
         heroPhase = heroKey;
@@ -507,15 +512,19 @@ export function mount(canvas, ctx = {}) {
         // golpe: depois da inclinação, ADP e Pi são liberados (Guyton, B11)
         nuc.rotation.set(0, 0, 0.5);
         freeP.position.x = 0.05 + 2 * 0.034 + 0.03;
-        const go = hero.tilt > 0.85 ? Math.min(1, Math.max(0, (tPh - 0.4) / 0.55)) : 0;
-        nuc.position.set(site.x - go * 0.12, site.y + go * 0.42, site.z + go * 0.3);
-        freeP.position.y = go * -0.5;
-        freeP.position.z = go * 0.2;
-        const fade = Math.max(0.001, 1 - Math.max(0, go - 0.6) / 0.4);
-        heroNuc.base.scale.setScalar(0.034 * fade);
-        heroNuc.ps[0].scale.setScalar(0.017 * fade);
-        heroNuc.ps[1].scale.setScalar(0.017 * fade);
-        freeP.scale.setScalar(0.017 * fade);
+        // Saídas defasadas (~0,2 s) para não sugerir "juntos" (R8); a narração não afirma a ordem.
+        const settled = hero.tilt > 0.85;
+        const goP = settled ? Math.min(1, Math.max(0, (tPh - 0.4) / 0.55)) : 0;
+        const goA = settled ? Math.min(1, Math.max(0, (tPh - 0.6) / 0.55)) : 0;
+        nuc.position.set(site.x - goA * 0.12, site.y + goA * 0.42, site.z + goA * 0.3);
+        freeP.position.y = goP * -0.5;
+        freeP.position.z = goP * 0.2;
+        const fadeA = Math.max(0.001, 1 - Math.max(0, goA - 0.6) / 0.4);
+        const fadeP = Math.max(0.001, 1 - Math.max(0, goP - 0.6) / 0.4);
+        heroNuc.base.scale.setScalar(0.034 * fadeA);
+        heroNuc.ps[0].scale.setScalar(0.017 * fadeA);
+        heroNuc.ps[1].scale.setScalar(0.017 * fadeA);
+        freeP.scale.setScalar(0.017 * fadeP);
       }
       if (phase !== 3) {
         heroNuc.base.scale.setScalar(0.034);

@@ -5,21 +5,15 @@
 export const TITLE = "Sarcômero: o ATP movendo a miosina";
 export const ABOUT = "Sarcômero em corte · ritmo do ciclo ilustrativo";
 
-// O player só passa o tempo t ao modelo quando simModel.length >= 3 (src/runtime/director.mjs, tick).
-// No model.mjs, `t = 0` tem valor padrão, então length = 2 e o encurtamento ficaria parado em t = 0.
-// Esta linha vai depois do texto do model.mjs, que continua idêntico no HTML (o selo procura esse texto).
-export const MODEL_TIME_SHIM = `
-Object.defineProperty(simModel, "length", { value: 3 });
-`;
-
 export const VARIANTS_UI = [
   { name: "com-atp", label: "Com ATP", defaults: { atpEnd: 3 } },
   { name: "sem-atp", label: "Sem ATP", defaults: { atpEnd: 0 } },
 ];
 
-// 4 níveis igualmente espaçados (armadilha 18): 0/3 = no início, 1/3, 2/3, 3/3 = até o fim do curso.
+// 4 níveis igualmente espaçados (armadilha 18), lidos como "ATP dura 0/3 … 3/3 do curso" (ruling R12):
+// 0/3 = acaba no início, 1/3, 2/3, 3/3 = dura o curso todo. A telemetria ATP mantém o texto do spec.
 export const CONTROLS = [
-  { id: "atpEnd", label: "Quando o ATP acaba", min: 0, max: 3, step: 1, unit: "/3 do curso" },
+  { id: "atpEnd", label: "ATP dura", min: 0, max: 3, step: 1, unit: "/3 do curso" },
 ];
 
 // Rótulos sem "Pi" nem "µm": a CSS do player põe o rótulo em caixa alta (armadilha de siglas).
@@ -42,7 +36,7 @@ export const TELEMETRY = [
 // finalState e atpEnd não dependem de t (ruling R4).
 export const CHALLENGE = {
   prompt:
-    "Em Ajustar, escolha quando o ATP acaba para que o sarcômero trave depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
+    "Em Ajustar, escolha quanto do curso o ATP dura para que o sarcômero trave depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
   checkSrc: "(sim) => sim.finalState === 'travado' && sim.atpEnd >= 1",
   successText:
     "Verificado: neste modelo, o ATP acabou no meio do curso, e o sarcômero travou depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
@@ -54,7 +48,7 @@ export const STEPS_TEXT = [
     tab: "Visão geral",
     title: "O sarcômero encurta por deslizamento",
     narration:
-      "O sarcômero é o trecho da miofibrila entre duas linhas Z. Os filamentos finos, de actina, saem das linhas Z; os grossos, de miosina, ficam no centro. Na contração, a actina desliza sobre a miosina e puxa as linhas Z em direção às pontas da miosina: a banda I se estreita, e a banda A, que tem o comprimento do filamento grosso, não muda. Neste modelo, o sarcômero começa com 2,2 micrômetros.",
+      "O sarcômero é o trecho da miofibrila entre duas linhas Z. Os filamentos finos, de actina, saem das linhas Z; os grossos, de miosina, ficam no centro. Na contração, a actina desliza sobre a miosina e puxa as linhas Z em direção às pontas da miosina: a banda I se estreita. A banda A tem o comprimento do filamento grosso; neste modelo, ela não muda, e o sarcômero começa com 2,2 micrômetros.",
     callouts: ["Linha Z", "Banda I se estreita"],
   },
   {
@@ -79,7 +73,7 @@ export const STEPS_TEXT = [
     narration:
       "A cabeça armada se liga a um sítio ativo da actina. A ligação muda a forma da cabeça, que se inclina em direção ao braço e puxa o filamento de actina. O ADP sai depois do golpe, e um novo ATP solta a cabeça para a próxima volta. Os dois livros divergem sobre o momento exato em que o Pi sai; veja Evidências.",
     variant: "com-atp",
-    callouts: ["Cabeça da miosina", "Actina puxada no golpe"],
+    callouts: ["Golpe de força", "Actina puxada no golpe"],
   },
   {
     tab: "Quando o ATP acaba",

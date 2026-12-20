@@ -20,7 +20,9 @@ const LABELS = ["acaba no início", "acaba a 1/3 do curso", "acaba a 2/3 do curs
 const round6 = (v) => Math.round(v * 1e6) / 1e6;
 const num = (v, d) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : d);
 
-export function simModel(params = {}, variant, t = 0) {
+// Sem valores padrão na assinatura: simModel.length === 3, e o player passa o tempo t (runtime tick).
+// params e t ausentes ou não finitos caem em {} e 0 pelo num().
+export function simModel(params, variant, t) {
   const preset = VARIANTS[variant]?.atpEnd ?? 3;
   const atpEnd = Math.max(0, Math.min(3, Math.round(num(params?.atpEnd, preset))));
   const time = Math.max(0, num(t, 0));

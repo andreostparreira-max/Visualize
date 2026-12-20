@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { studioPage } from "../../../src/studio/director.mjs";
 import { buildMode } from "../../../scripts/lib/presentation.mjs";
-import { ABOUT, CONTROLS, MODEL_TIME_SHIM, STEPS_TEXT, TELEMETRY, TITLE, VARIANTS_UI } from "./lesson.mjs";
+import { ABOUT, CONTROLS, STEPS_TEXT, TELEMETRY, TITLE, VARIANTS_UI } from "./lesson.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const manifest = new URL("../../../package.json", import.meta.url);
@@ -24,8 +24,7 @@ const VOICE = !process.argv.includes("--no-voice") && existsSync(voicePath) ? JS
 const evidencePath = join(HERE, "evidence.json");
 const evidence = existsSync(evidencePath) ? JSON.parse(readFileSync(evidencePath, "utf8")) : null;
 
-// model.mjs entra sem alteração (o selo procura esse texto no HTML); o shim só expõe t ao player.
-const modelSrc = readFileSync(join(HERE, "model.mjs"), "utf8") + MODEL_TIME_SHIM;
+const modelSrc = readFileSync(join(HERE, "model.mjs"), "utf8");
 
 const bundleRes = buildSync({
   entryPoints: [join(HERE, "scene.mjs")],

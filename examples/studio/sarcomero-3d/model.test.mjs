@@ -5,6 +5,12 @@ import { simModel, LIMITS, VARIANTS } from "./model.mjs";
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-5, `${a} != ${b}`);
 
 describe("sarcomero model", () => {
+  it("assinatura com 3 parâmetros (o player só passa t se length >= 3); t omitido = t 0", () => {
+    assert.equal(simModel.length, 3);
+    assert.deepEqual(simModel({ atpEnd: 2 }, "com-atp"), simModel({ atpEnd: 2 }, "com-atp", 0));
+    assert.deepEqual(simModel(undefined, "sem-atp"), simModel({}, "sem-atp", 0));
+    assert.deepEqual(simModel({ atpEnd: 3 }, "com-atp", NaN), simModel({ atpEnd: 3 }, "com-atp", 0));
+  });
   it("com ATP até o fim: de restUm a minUm, termina em linhas-z", () => {
     assert.equal(simModel({ atpEnd: 3 }, "com-atp", 0).sarcomereUm, LIMITS.restUm);
     const f = simModel({ atpEnd: 3 }, "com-atp", LIMITS.courseSeconds);
