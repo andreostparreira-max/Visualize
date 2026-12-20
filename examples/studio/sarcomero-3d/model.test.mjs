@@ -23,11 +23,12 @@ describe("sarcomero model", () => {
       const f = simModel({ atpEnd: n }, "com-atp", 1000);
       near(f.sarcomereUm, LIMITS.restUm - ((LIMITS.restUm - LIMITS.minUm) * n) / 3);
       assert.equal(f.state, "travado");
-      assert.equal(f.cyclePhase, 2);
+      assert.equal(f.cyclePhase, 3); // fim do golpe, sem ATP: rigor
     }
     const z = simModel({ atpEnd: 0 }, "sem-atp", 0);
     assert.equal(z.sarcomereUm, LIMITS.restUm);
     assert.equal(z.state, "travado");
+    assert.equal(z.cyclePhase, 3);
   });
   it("monotonia, banda A constante, banda I, lockUm/finalState independentes de t", () => {
     for (const n of [0, 1, 2, 3]) {

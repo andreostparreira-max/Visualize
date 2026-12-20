@@ -83,7 +83,7 @@ const RIGOR = { tilt: 1, lift: 0 }; // travado sem ATP: presa no fim do golpe
 
 const CAMERA_PRESETS = {
   geral: { position: [5.0, 3.0, 11.6], target: [0.1, -0.92, -0.3], zoom: 0.84 },
-  cabeca: { position: [1.53, 0.42, 3.7], target: [0.91, 0.22, -0.05], zoom: 1.0 },
+  cabeca: { position: [1.53, 0.28, 3.7], target: [0.91, 0.08, -0.05], zoom: 1.0 },
 };
 
 function mulberry32(seed) {
@@ -147,11 +147,12 @@ function thickRod() {
 }
 
 // Hélice dupla de subunidades de actina; dir = -1 (metade direita, cresce para -X a partir da linha Z) ou +1.
-function actinBeads(dir, zShift, back) {
+// outer: só os filamentos finos da borda da camada da frente (|y| > 1); false: os de dentro; undefined: todos.
+function actinBeads(dir, zShift, back, outer) {
   const geo = new THREE.SphereGeometry(1, 12, 9);
   const mat = createClayMaterial("clayLight", { roughness: 0.7 });
   const perStrand = Math.floor((ACTIN_LEN - 0.04) / 0.058);
-  const fils = THIN.filter((f) => (f.z === BACK_Z) === back);
+  const fils = THIN.filter((f) => (f.z === BACK_Z) === back && (outer === undefined || (Math.abs(f.y) > 1) === outer));
   const inst = new THREE.InstancedMesh(geo, mat, fils.length * perStrand * 2);
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -239,10 +240,15 @@ export function mount(canvas, ctx = {}) {
   const actinPart = new THREE.Group();
   actinPart.name = "part_actina";
   const actinLeft = new THREE.Group();
-  // Camada de trás à parte: some no close da cabeça para o plano do corte ficar legível.
+  // No close da cabeça só fica a unidade da cabeça ampliada: o filamento grosso central e as duas actinas
+  // vizinhas. A camada de trás e a borda da frente somem, para o plano do corte ficar legível e o topo da tela
+  // (título, etapas, telemetria) ficar sobre o fundo.
   const backLayer = [actinBeads(1, THIN_Z_SHIFT, true), actinBeads(-1, -THIN_Z_SHIFT, true)];
-  actinLeft.add(actinBeads(1, THIN_Z_SHIFT, false), backLayer[0]);
-  actinPart.add(actinBeads(-1, -THIN_Z_SHIFT, false), backLayer[1], actinLeft);
+  const outerL = actinBeads(1, THIN_Z_SHIFT, false, true);
+  const outerR = actinBeads(-1, -THIN_Z_SHIFT, false, true);
+  backLayer.push(outerL, outerR);
+  actinLeft.add(actinBeads(1, THIN_Z_SHIFT, false, false), outerL, backLayer[0]);
+  actinPart.add(actinBeads(-1, -THIN_Z_SHIFT, false, false), outerR, backLayer[1], actinLeft);
   stage.registerPart("actina", actinPart, { anchor: [-1.55, 0.45 + THIN_OUTER, 0.02], accent: "cobalt" });
 
   // 3. MIOSINA — filamentos grossos fixos + cabeças instanciadas (cada uma em sua fase).
@@ -252,7 +258,7 @@ export function mount(canvas, ctx = {}) {
     const rod = thickRod();
     rod.position.set(0, t.y, t.z);
     myoPart.add(rod);
-    if (t.z === BACK_Z) backLayer.push(rod);
+    if (t.z === BACK_Z || t.y !== 0) backLayer.push(rod);
   }
   const bulbGeo = headBulbGeometry();
   const neckGeo = new THREE.CylinderGeometry(1, 1, 1, 10);
@@ -461,7 +467,7 @@ export function mount(canvas, ctx = {}) {
         const pose = locked ? RIGOR : POSES[(phase + h.offset) % 4];
         h.tilt = ease(h.tilt, pose.tilt, 7, safeDt);
         h.lift = ease(h.lift, pose.lift, 7, safeDt);
-        composeHead(h, i, ORIGIN0, closeUp && h.z0 === BACK_Z);
+        composeHead(h, i, ORIGIN0, closeUp && (h.z0 === BACK_Z || h.y0 !== 0));
       }
       bulbInst.instanceMatrix.needsUpdate = true;
       neckInst.instanceMatrix.needsUpdate = true;
@@ -503,15 +509,12 @@ export function mount(canvas, ctx = {}) {
         nuc.position.set(site.x + (1 - s) * 0.55, site.y + (1 - s) * 0.45, site.z + (1 - s) * 0.35);
         nuc.rotation.set(0, 0, 0.5);
       } else if (phase === 1 || phase === 2) {
-        // clivado: ADP + Pi ainda ligados (o Pi se afasta um pouco do ADP)
+        // clivado: ADP + Pi continuam ligados à cabeça (o Pi fica encostado no ADP até a sua saída)
         nuc.position.copy(site);
         nuc.rotation.set(0, 0, 0.5);
-        const k = phase === 1 ? Math.min(1, tPh / 0.35) : 1;
-        freeP.position.x = 0.05 + 2 * 0.034 + 0.03 * k;
       } else {
         // golpe: depois da inclinação, ADP e Pi são liberados (Guyton, B11)
         nuc.rotation.set(0, 0, 0.5);
-        freeP.position.x = 0.05 + 2 * 0.034 + 0.03;
         // Saídas defasadas (~0,2 s) para não sugerir "juntos" (R8); a narração não afirma a ordem.
         const settled = hero.tilt > 0.85;
         const goP = settled ? Math.min(1, Math.max(0, (tPh - 0.4) / 0.55)) : 0;
@@ -540,6 +543,7 @@ export function mount(canvas, ctx = {}) {
           m.home.z,
         );
         m.g.group.rotation.z += safeDt * 0.4;
+        m.g.group.visible = !closeUp || Math.abs(m.home.y) < 0.55; // no close, só as moléculas junto da unidade
       }
 
       stage.render(safeDt);

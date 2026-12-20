@@ -37,7 +37,8 @@ export function simModel(params, variant, t) {
     bandaAUm: myosinUm,
     bandaIUm: round6(Math.max(0, sarcomereUm - myosinUm)),
     state,
-    cyclePhase: state === "travado" ? 2 : Math.floor(time / cycleSeconds) % 4,
+    // travado: fase 3, fim do golpe, sem ATP: rigor (a cabeça sem nucleotídeo fica presa depois do golpe).
+    cyclePhase: state === "travado" ? 3 : Math.floor(time / cycleSeconds) % 4,
     atpLabel: LABELS[atpEnd],
     atpEnd,
     lockUm,

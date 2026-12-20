@@ -4,6 +4,9 @@ import { createEditorialStage } from "../../../src/studio/engine-c.ts";
 // e o esquema de bandas (linha Z, banda I, banda A) que encurta. Lição irmã: examples/studio/sarcomero-3d.
 const CAMERA_PRESETS = {
   hero: { x: 500, y: 290, zoom: 1.0 },
+  // Passo do desafio: cena menor e deslocada para a direita, para o cartão do desafio (canto superior esquerdo,
+  // 24 + 332 px) não cobrir a linha Z esquerda em 1440×900 nem em 1280×800.
+  desafio: { x: 400, y: 290, zoom: 0.8 },
 };
 
 const RING = ["ciclo_solta", "ciclo_armada", "ciclo_ligada", "ciclo_golpe"];
@@ -58,12 +61,13 @@ export function mount(canvas, ctx = {}) {
       // Só desenha "ativo" o que está no foco da etapa (armadilha 19).
       const focus = Array.isArray(step?.focus) ? step.focus : null;
       const on = (id) => !focus || focus.includes(id);
-      const isOn = (i) => (locked ? i === 2 : phase === i);
+      // Travado: o modelo dá a fase 3 (fim do golpe, sem ATP: rigor), e o nó "Golpe de força" fica aceso.
+      const isOn = (i) => phase === i;
       const sub = [
         "cabeça solta da actina",
         "ADP e Pi na cabeça",
-        locked ? "presa, sem ATP" : "cabeça presa à actina",
-        "inclina e puxa a actina",
+        "cabeça presa à actina",
+        locked ? "presa no fim do golpe" : "inclina e puxa a actina",
       ];
       const val = ["ATP se liga", "Armada", "Ligada", "Golpe de força"];
       // Bandas em cima (leitura de cima para baixo; no celular a narração cobre a parte de baixo). Anel: 2 x 2, sentido horário (solta, armada, ligada, golpe).

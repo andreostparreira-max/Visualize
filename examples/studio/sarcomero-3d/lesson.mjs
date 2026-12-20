@@ -63,7 +63,7 @@ export const STEPS_TEXT = [
     tab: "O ATP solta e arma",
     title: "Um novo ATP solta a cabeça; a clivagem a arma",
     narration:
-      "Quando uma nova molécula de ATP se liga à cabeça, ela se desprende da actina. A cabeça então cliva o ATP, mas o ADP e o fosfato, o Pi, continuam ligados a ela. A energia volta a pôr a cabeça perpendicular, armada como uma mola, ainda sem se ligar à actina.",
+      "Quando uma nova molécula de ATP se liga à cabeça, ela se desprende da actina. A cabeça então cliva o ATP, mas o ADP e o fosfato, o Pi, continuam ligados a ela. A energia da clivagem muda a orientação da cabeça, que fica armada como uma mola. Segundo o Guyton, acredita-se que ela volte à posição perpendicular, ainda sem se ligar à actina.",
     variant: "com-atp",
     callouts: ["ATP, depois ADP + Pi", "Cabeça da miosina"],
   },

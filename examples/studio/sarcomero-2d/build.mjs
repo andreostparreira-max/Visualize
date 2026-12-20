@@ -43,6 +43,7 @@ const BANDS = ["z_esq", "i_esq", "bandas", "i_dir", "z_dir"];
 const ALL_PARTS = [...RING, "p_sa", "p_al", "p_lg", "p_gs", "atp", "p_atp", "adp", "pi", "p_adp", "p_pi", "comprimento", ...BANDS];
 const RING_PIPES = ["p_sa", "p_al", "p_lg", "p_gs"];
 const CAM = { preset: "hero", zoom: 1.0 };
+const CAM_DESAFIO = { preset: "desafio", zoom: 0.8 };
 
 // Por etapa, o que é do Engine C: foco (todo nó desenhado ativo está no foco), câmera e alvo da chamada (só 1).
 const ENGINE_C = [
@@ -50,7 +51,7 @@ const ENGINE_C = [
   { focus: [...RING, ...RING_PIPES], accents: { ciclo_solta: "orange", ciclo_armada: "orange", ciclo_ligada: "orange", ciclo_golpe: "orange" }, target: "ciclo_armada_top", place: "top" },
   { focus: ["atp", "p_atp", "ciclo_solta", "p_sa", "ciclo_armada"], accents: { atp: "gold", ciclo_solta: "orange", ciclo_armada: "orange" }, target: "atp_top", place: "top" },
   { focus: ["ciclo_ligada", "ciclo_golpe", "p_lg", "p_gs", "adp", "pi", "p_adp", "p_pi"], accents: { ciclo_ligada: "orange", ciclo_golpe: "orange", adp: "gold", pi: "gold" }, target: "ciclo_golpe_bottom", place: "bottom" },
-  { focus: [...RING, ...RING_PIPES, "atp", "p_atp", "comprimento"], accents: { ciclo_ligada: "orange", atp: "gold", comprimento: "cobalt" }, target: "ciclo_ligada_bottom", place: "bottom" },
+  { focus: [...RING, ...RING_PIPES, "atp", "p_atp", "comprimento"], accents: { ciclo_golpe: "orange", atp: "gold", comprimento: "cobalt" }, target: "ciclo_golpe_bottom", place: "bottom", camera: CAM_DESAFIO },
 ];
 
 const STEPS = STEPS_TEXT.map((s, i) => {
@@ -64,7 +65,7 @@ const STEPS = STEPS_TEXT.map((s, i) => {
     focus: c.focus,
     accents: c.accents,
     reveal: ALL_PARTS,
-    camera: CAM,
+    camera: c.camera ?? CAM,
     callouts: [{ target: c.target, label: s.callouts[0], place: c.place }],
     tryOut: s.tryOut ?? null,
   };
