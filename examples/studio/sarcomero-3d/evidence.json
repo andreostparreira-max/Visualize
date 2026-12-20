@@ -110,6 +110,7 @@
   "limits": [
     "O modelo supõe os sítios ativos da actina já descobertos: a regulação pelo cálcio (Ca²⁺ e o complexo troponina-tropomiosina) não está representada.",
     "O relaxamento não é mostrado: o sarcômero só encurta ou trava, e não volta ao comprimento inicial.",
+    "Trocar o cenário ou o quanto o ATP dura recalcula o curso desde o início: o desenho salta para o comprimento desse nível, que pode ser maior que o mostrado antes. Esse salto não é o sarcômero se alongando.",
     "Ritmo ilustrativo: 1 s por fase da cabeça e 12 s para o curso inteiro, em velocidade constante; o modelo não tem carga nem força.",
     "Proporções exageradas no 3D: cabeça ampliada e amplitude do golpe, diâmetro dos filamentos e distância entre eles (cerca de 6×), número de filamentos (5 grossos e 7 finos por metade, em duas camadas) e de cabeças (24 por filamento grosso, só no plano do corte); só os comprimentos ao longo do eixo seguem as medidas citadas.",
     "No 3D, perto de metade das cabeças aparece ligada à actina a cada momento, porque as fases das cabeças foram espalhadas pelas quatro fases do ciclo; no músculo, segundo o Lehninger, provavelmente só 1 a 3% estão ligadas a cada momento.",

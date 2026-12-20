@@ -454,11 +454,12 @@ export function mount(canvas, ctx = {}) {
       elapsed += safeDt;
 
       // Comprimento: segue o modelo; encurtar desliza, voltar ao início (troca de etapa/cenário) salta.
+      // Travado sem ATP também salta: o desenho não pode encurtar sem ATP quando o controle muda depois do travamento.
+      const locked = sim.state === "travado";
       const um = Number.isFinite(sim.sarcomereUm) ? sim.sarcomereUm : LIMITS.restUm;
-      shownUm = um > shownUm ? um : ease(shownUm, um, 6, safeDt);
+      shownUm = locked || um > shownUm ? um : ease(shownUm, um, 6, safeDt);
       setLength(shownUm);
 
-      const locked = sim.state === "travado";
       let phase = Number.isInteger(sim.cyclePhase) ? ((sim.cyclePhase % 4) + 4) % 4 : 0;
 
       const closeUp = step?.camera?.preset === "cabeca";

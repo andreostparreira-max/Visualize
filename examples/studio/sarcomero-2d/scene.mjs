@@ -20,6 +20,7 @@ export function mount(canvas, ctx = {}) {
     cameraPresets: CAMERA_PRESETS,
     initialCamera: "hero",
   });
+  let lastUm = null, lastStep = null; // para achar o salto de comprimento com o sarcômero travado
 
   return {
     engineKind: "C",
@@ -127,24 +128,32 @@ export function mount(canvas, ctx = {}) {
       // No passo 0 a chamada «Linha Z» já nomeia a linha Z esquerda, e o rótulo dela fica oculto.
       const LW = 84, LH = 26, LY = 122, GAP = 6;
       const bandIds = [];
-      const label = (id, cxLabel, value, from, accent, visible = true) => {
+      // Cada linha desce reta do meio da sua forma (x fixo): nunca passa sob a forma vizinha nem cruza outra linha.
+      // O afastamento é de no máximo LW/2, então o rótulo sempre fica sob esse x.
+      const label = (id, cxLabel, value, fromX, accent, visible = true) => {
         stage.stageNode(id, { x: cxLabel - LW / 2, y: LY, w: LW, h: LH, value, state: "idle", accent, visible });
-        stage.flowPipe("ld_" + id, { from, to: [cxLabel, LY], active: false, arrowhead: false, accent, visible });
+        stage.flowPipe("ld_" + id, { from: [fromX, y + h + 1], to: [fromX, LY], active: false, arrowhead: false, accent, visible });
         bandIds.push(id, "ld_" + id);
       };
-      const iMidL = (xL + aL) / 2, iMidR = (aR + xR) / 2;
+      const iMidL = (xL + wZ / 2 + aL) / 2, iMidR = (aR + xR - wZ / 2) / 2; // meio da faixa I visível (fora da barra Z)
       const push = Math.max(0, (LW + GAP - (xR - iMidR)) / 2); // metade do que falta entre os centros dos dois rótulos
       const zLeftShown = step?.step !== 0;
-      label("lbl_z_esq", xL - push, "Linha Z", [xL, y + h + 1], "gold", zLeftShown);
-      label("lbl_i_esq", zLeftShown ? iMidL + push : iMidL, "Banda I", [iMidL, y + h + 1], "cobalt");
-      label("lbl_i_dir", iMidR - push, "Banda I", [iMidR, y + h + 1], "cobalt");
-      label("lbl_z_dir", xR + push, "Linha Z", [xR, y + h + 1], "gold");
+      label("lbl_z_esq", xL - push, "Linha Z", xL, "gold", zLeftShown);
+      label("lbl_i_esq", zLeftShown ? iMidL + push : iMidL, "Banda I", iMidL, "cobalt");
+      label("lbl_i_dir", iMidR - push, "Banda I", iMidR, "cobalt");
+      label("lbl_z_dir", xR + push, "Linha Z", xR, "gold");
 
       stage.removeMissing([
         ...RING, "p_sa", "p_al", "p_lg", "p_gs", "atp", "p_atp", "adp", "pi", "p_adp", "p_pi",
         "comprimento", "z_esq", "i_esq", "bandas", "i_dir", "z_dir", ...bandIds,
       ]);
       stage.render(safeDt);
+      // Travado sem ATP, o comprimento salta (controle trocado depois do travamento): o Engine C anima a posição x
+      // com mola, e quadros extras a assentam já, para o desenho não encurtar sem ATP. Troca de etapa fica de fora.
+      const jump = locked && step?.step === lastStep && lastUm !== null && Math.abs(L - lastUm) > 0.01;
+      if (jump) for (let i = 0; i < 10; i++) stage.render(0.1);
+      lastUm = L;
+      lastStep = step?.step;
     },
   };
 }

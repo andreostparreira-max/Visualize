@@ -103,6 +103,7 @@
   "limits": [
     "O modelo supõe os sítios ativos da actina já descobertos: a regulação pelo cálcio (Ca²⁺ e o complexo troponina-tropomiosina) não está representada.",
     "O relaxamento não é mostrado: o sarcômero só encurta ou trava, e não volta ao comprimento inicial.",
+    "Trocar o cenário ou o quanto o ATP dura recalcula o curso desde o início: o desenho salta para o comprimento desse nível, que pode ser maior que o mostrado antes. Esse salto não é o sarcômero se alongando.",
     "Ritmo ilustrativo: 1 s por fase da cabeça e 12 s para o curso inteiro, em velocidade constante; o modelo não tem carga nem força.",
     "No 2D, o esquema de bandas segue os comprimentos do modelo na mesma escala, mas a linha Z é uma barra de espessura ilustrativa que cobre a ponta da banda I; perto de 1,65 µm, a banda I fica escondida sob ela. A cabeça aparece como um anel de quatro estados, uma simplificação do ciclo.",
     "Os comprimentos vêm do Guyton com escopos diferentes: 2,2 e 1,65 µm são do diagrama comprimento-tensão da Fig. 6.9, modificado de um trabalho com fibras isoladas de músculo estriado de vertebrado. O ponto de partida de 2,2 µm é escolha do modelo, não o comprimento de repouso, e os comprimentos dos níveis 1/3 e 2/3 são interpolação.",

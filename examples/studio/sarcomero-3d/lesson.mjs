@@ -39,7 +39,7 @@ export const CHALLENGE = {
     "Em Ajustar, escolha quanto do curso o ATP dura para que o sarcômero trave depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
   checkSrc: "(sim) => sim.finalState === 'travado' && sim.atpEnd >= 1",
   successText:
-    "Verificado: neste modelo, o ATP acabou antes do fim do curso, mas não no início, e o sarcômero travou depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
+    "Verificado: neste modelo, com o ATP durando 1/3 ou 2/3 do curso, o sarcômero trava depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
 };
 
 // callouts: rótulos na ordem de prioridade; cada build escolhe os alvos (o Engine C usa só 1).
