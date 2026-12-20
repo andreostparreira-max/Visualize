@@ -18,10 +18,10 @@ const NODES = [
 ];
 const PIPES = ["p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_atp", "p_na", "p_k"];
 
-// Curva do curso inteiro (0–20 s) por nível da bomba, do próprio modelo: % da glicose inicial que já está no sangue.
+// Curva do curso inteiro (0–40 s: o curso de 30 s e a cauda do GLUT2) por nível da bomba, do próprio modelo: % da glicose inicial que já está no sangue.
 // O curso não depende do relógio da cena, então a curva é a mesma nas fotos e na aula.
 const CURVES = [0, 1, 2, 3].map((pumpLevel) =>
-  Array.from({ length: 41 }, (_, i) => [i / 2, simModel({ pumpLevel }, null, i / 2).bloodPct]),
+  Array.from({ length: 81 }, (_, i) => [i / 2, simModel({ pumpLevel }, null, i / 2).bloodPct]),
 );
 
 const num = (v, d) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : d);
@@ -134,9 +134,9 @@ export function mount(canvas, ctx = {}) {
         x: 80, y: 300, w: 360, h: 75,
         // No nível 3 a tracejada coincide com a sólida: só aparece (e só é citada) abaixo dele.
         eyebrow: level < 3 ? "Modelo ilustrativo · tracejado: bomba funciona o curso todo" : "Modelo ilustrativo",
-        xDomain: [0, 20], yDomain: [0, 100],
-        xTicks: [0, 4, 8, 12, 16, 20], yTicks: [0, 50, 100],
-        xLabel: "tempo (s) · 4, 8, 12 = 1/3, 2/3, 3/3 do curso", yLabel: "Glicose no sangue (%)",
+        xDomain: [0, 40], yDomain: [0, 100],
+        xTicks: [0, 10, 20, 30, 40], yTicks: [0, 50, 100],
+        xLabel: "tempo (s) · 10, 20, 30 = 1/3, 2/3, 3/3 do curso", yLabel: "Glicose no sangue (%)",
         series: [
           ...(level < 3 ? [{ id: "referencia", points: CURVES[3], style: "ghost" }] : []),
           { id: "absorvida", points: traced, accent: "ember" },

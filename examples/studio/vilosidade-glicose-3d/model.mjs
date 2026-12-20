@@ -5,8 +5,8 @@
 export const LIMITS = {
   naOutMEq: 142,       // Na⁺ no quimo: Guyton, fact-sheet G8 ("cerca de 142")
   naInPumpMEq: 50,     // Na⁺ dentro da célula com a bomba ativa: Guyton, fact-sheet G8 ("cerca de 50")
-  courseSeconds: 12,   // duração do curso completo: ilustrativo
-  naRiseSeconds: 2,    // constante de tempo da subida do Na⁺ intracelular após a parada: ilustrativo (< 4 s, senão o nível 2 esvazia o lúmen)
+  courseSeconds: 30,   // duração do curso completo: ilustrativo (longo o bastante para as fotos do check-studio caírem com o lúmen ainda cheio)
+  naRiseSeconds: 5,    // constante de tempo da subida do Na⁺ intracelular após a parada: ilustrativo (< courseSeconds/3 = 10 s, senão o nível 2 esvazia o lúmen; razão 1/6 mantida)
 };
 
 const GLUT2_PER_SECOND = 0.5; // fração do conteúdo da célula que sai por GLUT2 a cada s: ilustrativo
@@ -52,8 +52,11 @@ export function simModel(params, variant, t) {
     if (time > tStop) {
       const b = k - 1 / tau; // ponto de partida e^(tStop/tau - k t) · ∫ e^(b s) ds
       const s2 = Math.min(time, tEmpty);
-      const integral = Math.abs(b) < 1e-9 ? s2 - tStop : (Math.exp(b * s2) - Math.exp(b * tStop)) / b;
-      cellPct += A * Math.exp(tStop / tau - k * time) * integral;
+      // Expoentes somados antes do exp: com b > 0 (tau > 1/k), e^(b s) sozinho estoura para t grande (NaN).
+      const e0 = tStop / tau - k * time;
+      cellPct += Math.abs(b) < 1e-9
+        ? A * Math.exp(e0) * (s2 - tStop)
+        : (A * (Math.exp(e0 + b * s2) - Math.exp(e0 + b * tStop))) / b;
     }
   }
   const bloodPct = Math.max(0, 100 - lumenPct - cellPct);

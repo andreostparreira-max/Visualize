@@ -492,9 +492,9 @@ export function mount(canvas, ctx = {}) {
       const pumpOn = sim.pumpOn !== false;
       // Passo "GLUT2" (índice 4): o curso recomeça vazio a cada passo, e a foto cai ~1,4 s depois da entrada, com a
       // célula ainda quase sem glicose. Enquanto a glicose entra, o passo mostra a célula no patamar que o modelo
-      // alcança em poucos segundos (taxa de entrada / taxa do GLUT2 = (100/12)/0,5 ≈ 16,7%). Só o desenho; o modelo
+      // alcança em poucos segundos (taxa de entrada / taxa do GLUT2 = (100/courseSeconds)/0,5 ≈ 6,7% com o curso de 30 s). Só o desenho; o modelo
       // e a telemetria seguem iguais (deslocamento de fase da armadilha 24).
-      const cellShown = step?.step === 4 && sim.state === "absorvendo" ? Math.max(cellPct, 16.7) : cellPct;
+      const cellShown = step?.step === 4 && sim.state === "absorvendo" ? Math.max(cellPct, 100 / LIMITS.courseSeconds / 0.5) : cellPct;
 
       // Densidades: lúmen de glicose segue lumenPct; Na⁺ de dentro segue naInMEq (16 = Na⁺ do quimo);
       // glicose na célula segue cellPct (ilustrativo: ~0,45 partícula por ponto percentual).
