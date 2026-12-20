@@ -24,8 +24,8 @@ import { LIMITS } from "./model.mjs";
  *     basolateral mantém o Na⁺ de dentro baixo (G8, p. 3645–3646; G10, p. 3647).
  *   - Bomba: 3 Na⁺ para fora e 2 K⁺ para dentro por ciclo (Guyton cap. 4, G21–G22, p. 287–288; Lehninger
  *     Fig. 11-43, L6, p. 417). As partículas da bomba saem em grupos de 3 Na⁺ e 2 K⁺.
- *   - Na⁺ por glicose no SGLT1: Guyton 1:1 (G3, G25), Lehninger 2:1 (L2, L6). Divergência (ruling R2): as
- *     correntes de Na⁺ e de glicose no SGLT1 têm ritmos próprios e sorteados, sem pares nem contagem fixa.
+ *   - Na⁺ por glicose no SGLT1: Guyton 1:1 (G3, G25), Lehninger 2:1 (L2, L6). Divergência (ruling R2): o
+ *     desenho não fixa a contagem (ver a linha do SGLT1 abaixo).
  *   - A bomba não move glicose: nenhuma partícula de glicose passa por ela (G6; Lehninger L1, L5).
  *   - Vilosidade: vaso linfático lácteo central e sistema vascular para o sangue portal (G28, p. 3641). O texto não
  *     localiza os capilares sanguíneos; o desenho segue a Fig. 66.6 (lácteo no centro, capilares em volta).
