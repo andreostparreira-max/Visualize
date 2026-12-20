@@ -6,63 +6,63 @@
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 373",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "b1dc852cb12b9050b63a02f7149db4366858957de5a4703b8884003dc962c2bf"
+      "sha256": "b9e61cb5a62a9f9bca1d59d2288a7ee4f123e7344600722c120ef41ee303df7d"
     },
     {
       "id": "guyton-cap6-filamentos-deslizantes",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 381–382 (Fig. 6.5 e texto)",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "875229da36b32881f89f4fd6a58337e0da577725bdb25aba5b80ee0df552968c"
+      "sha256": "1a02d39efe9a80ca5c0e088c8cccefb09c7d48bfc614f89c2b182a2a2bf29e99"
     },
     {
       "id": "guyton-cap6-filamento-miosina",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 385–386",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "ca5c29d5154a9070c7f6b30f62711fe3bb902fe20329eea5b49a5308c083a33b"
+      "sha256": "74d4caa0a8c3af2d17007d45ac5ff71b6db4acee4b639df03829bbbfb68347fe"
     },
     {
       "id": "guyton-cap6-filamento-actina",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 387",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "dc710c5d9852e651b7ed069b26211f6ed5a6572f4d79e1a3048e8aefb9e2a7b4"
+      "sha256": "30aaad20c6f6149aae26ac5995b96de0ad6f4f3c8129deb1438e0d0eeffd847d"
     },
     {
       "id": "guyton-cap6-catraca",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 390–392 (teoria da catraca)",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "3a14f68a6b67be692a01fedffc39978bf6c8c95e3b2fe81792271c910b2d38a8"
+      "sha256": "f0ad7a9f21aa117f1455f920caa8225d481460591a780df4f2d515f9e50db27f"
     },
     {
       "id": "guyton-cap6-ciclo-atp",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 392–395 (eventos químicos do movimento das cabeças, passos 1–6)",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "d39f05c354ef0eaa1a939750d70a1e3250cbd7a7d51bcca974161356831cde38"
+      "sha256": "7733257f1e39172eac7cfb5779b0f535aeead6caa11617a4e6d77c0fa4d6809d"
     },
     {
       "id": "guyton-cap6-comprimento-tensao",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 395–397 (Fig. 6.9, diagrama comprimento-tensão)",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "9aaeeefd2bc339fdf80da61ff70a3abde91a55a19db27e457d078c2c1b1cf7a5"
+      "sha256": "605c401183d4970394b6196cce7b969dbc44eb4d7280c1d26b6ad676abc9e74b"
     },
     {
       "id": "guyton-cap6-comprimento-repouso",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 398 (Fig. 6.10)",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "6860d12f462f4935f193c96d037a45938b9a1a41d5ee37119e05272e2dbd6090"
+      "sha256": "c6efd9b79d83ce1339617e6edf790caec076d76932028a0e2e74159363ae2aea"
     },
     {
       "id": "guyton-cap6-rigor",
       "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
       "location": "Cap. 6, PDF p. 427 (rigidez cadavérica)",
       "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
-      "sha256": "5167258aa531a03a353a556ca27df2602d15dac0383ddba4e1f83c5eb325714d"
+      "sha256": "a73f5a311c53b0e20540c91b9e85009f64cefdbe430fef0c6b6b69aded5ccadd"
     },
     {
       "id": "lehninger-sarcomero-bandas",
@@ -98,7 +98,7 @@
     "O relaxamento não é mostrado: o sarcômero só encurta ou trava, e não volta ao comprimento inicial.",
     "Ritmo ilustrativo: 1 s por fase da cabeça e 12 s para o curso inteiro, em velocidade constante; o modelo não tem carga nem força.",
     "Proporções exageradas no 3D: cabeça ampliada e amplitude do golpe, diâmetro dos filamentos e distância entre eles (cerca de 6×), número de filamentos (5 grossos e 7 finos por metade, em duas camadas) e de cabeças (24 por filamento grosso, só no plano do corte); só os comprimentos ao longo do eixo seguem as medidas citadas.",
-    "Os comprimentos vêm do Guyton com escopos diferentes: 2,2 e 1,65 µm são do diagrama comprimento-tensão de fibras isoladas de vertebrado (Fig. 6.9), não de músculo humano. O ponto de partida de 2,2 µm é escolha do modelo, não o comprimento de repouso, e os comprimentos dos níveis 1/3 e 2/3 são interpolação.",
+    "Os comprimentos vêm do Guyton com escopos diferentes: 2,2 e 1,65 µm são do diagrama comprimento-tensão da Fig. 6.9, modificado de um trabalho com fibras isoladas de músculo estriado de vertebrado. O ponto de partida de 2,2 µm é escolha do modelo, não o comprimento de repouso, e os comprimentos dos níveis 1/3 e 2/3 são interpolação.",
     "O travamento no meio do curso quando o ATP acaba é extrapolação do modelo a partir de «sem ATP, a cabeça não se solta»; as fontes descrevem a rigidez sem ATP no rigor mortis, não um sarcômero travando no meio do encurtamento.",
     "O modelo mostra um sarcômero só e não inclui as vias que regeneram o ATP.",
     "Os livros divergem sobre quando o Pi sai (Guyton: depois da inclinação; Lehninger: antes, desencadeando o golpe); o desenho segue o Guyton e não afirma a ordem.",
@@ -146,7 +146,7 @@
         1
       ],
       "text": "A actina forma os filamentos finos, e a miosina, os grossos.",
-      "basis": "Lehninger, legenda da Fig. 5-31 (p. 183): as cabeças de miosina deslizam ao longo dos filamentos de actina, movendo o conjunto de filamentos grossos para dentro do conjunto de filamentos finos; e p. 182: a miosina se liga à actina F «ao longo do filamento fino». A correspondência fino = actina, grosso = miosina vem desses dois trechos juntos.",
+      "basis": "Lehninger, legenda da Fig. 5-31 (p. 183): as cabeças de miosina deslizam ao longo dos filamentos de actina, movendo o conjunto de filamentos grossos para dentro do conjunto de filamentos finos; e p. 182: a miosina se liga à actina F «ao longo do filamento fino». A correspondência fino = actina, grosso = miosina vem desses dois trechos lidos em conjunto.",
       "sources": [
         "lehninger-figura-5-31",
         "lehninger-actina-miosina"
@@ -274,7 +274,7 @@
         1
       ],
       "text": "No centro do filamento de miosina, numa região de cerca de 0,2 micrômetro, não há cabeças das pontes cruzadas.",
-      "basis": "Guyton, PDF p. 385–386. O livro não chama essa região de «zona H», e a lição também não. No 3D, a primeira cabeça de cada lado começa na borda dessa região.",
+      "basis": "Guyton, PDF p. 385–386. No 3D, a primeira cabeça de cada lado começa na borda dessa região.",
       "sources": [
         "guyton-cap6-filamento-miosina"
       ],
@@ -330,7 +330,7 @@
         3
       ],
       "text": "Quando uma nova molécula de ATP se liga à cabeça da miosina, a cabeça se desprende da actina.",
-      "basis": "Os dois livros concordam: Guyton, passo 4 (PDF p. 394), e Lehninger, etapa 1 (p. 182). O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn. O Lehninger descreve a mesma etapa sem ressalva.",
+      "basis": "Os dois livros concordam: Guyton, passo 4 (PDF p. 394), e Lehninger, etapa 1 (p. 182). O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger dá o mesmo passo sem ressalva.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-actina-miosina"
@@ -347,12 +347,14 @@
         2
       ],
       "text": "Depois que a cabeça se separa da actina, o novo ATP é clivado para iniciar o próximo ciclo.",
-      "basis": "Guyton, passo 5 (PDF p. 394). Apoia o «então» da narração (a clivagem vem depois do desprendimento). O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "basis": "Guyton, passo 5 (PDF p. 394), e Lehninger, etapas 1 e 2 (p. 182): o ATP se liga e libera a actina, e então é hidrolisado. Apoia o «então» da narração (a clivagem vem depois do desprendimento). O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger dá o mesmo passo sem ressalva.",
       "sources": [
-        "guyton-cap6-ciclo-atp"
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina"
       ],
       "passages": {
-        "guyton-cap6-ciclo-atp": "Depois que a cabeça se separa da actina, a nova molécula de ATP é clivada para iniciar o próximo ciclo, levando a um novo movimento de força."
+        "guyton-cap6-ciclo-atp": "Depois que a cabeça se separa da actina, a nova molécula de ATP é clivada para iniciar o próximo ciclo, levando a um novo movimento de força.",
+        "lehninger-actina-miosina": "Na etapa ➊, o ATP liga-se à miosina e uma fenda se abre na molécula, rompendo a interação actina-miosina e liberando a actina. Na etapa ➋, o ATP é hidrolisado"
       }
     },
     {
@@ -362,7 +364,7 @@
         2
       ],
       "text": "A cabeça cliva o ATP, mas o ADP e o fosfato (Pi) continuam ligados a ela; nesse estado, ela fica perpendicular, estendida em direção à actina, mas ainda não ligada.",
-      "basis": "Guyton, passo 1 (PDF p. 393), e Lehninger, etapa 2 da Fig. 5-31 (p. 183): ADP e Pi permanecem associados à cabeça. «Íon fosfato» no Guyton = «Pi» no Lehninger. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "basis": "Guyton, passo 1 (PDF p. 393), e Lehninger, etapa 2 da Fig. 5-31 (p. 183): ADP e Pi permanecem associados à cabeça. «Íon fosfato» no Guyton = «Pi» no Lehninger. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger dá o mesmo passo sem ressalva.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-figura-5-31"
@@ -379,7 +381,7 @@
         2
       ],
       "text": "A energia da clivagem volta a pôr a cabeça na posição perpendicular, pronta para o novo ciclo.",
-      "basis": "Guyton, passo 5 (PDF p. 394). O Lehninger (etapa 2, p. 182) descreve o mesmo rearme com outras palavras: a hidrólise leva a proteína a um estado de «alta energia» que move a cabeça e muda sua orientação. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "basis": "Guyton, passo 5 (PDF p. 394). O Lehninger (etapa 2, p. 182) descreve o mesmo rearme com outras palavras: a hidrólise leva a proteína a um estado de «alta energia» que move a cabeça e muda sua orientação. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger descreve o rearme sem ressalva, e a posição perpendicular é detalhe do Guyton.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-actina-miosina"
@@ -396,13 +398,15 @@
         2,
         3
       ],
-      "text": "A energia do golpe é a energia armazenada na cabeça, como numa mola armada, quando o ATP foi clivado.",
-      "basis": "Guyton, passo 3 (PDF p. 393–394); a imagem da mola armada é do próprio livro. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "text": "Com a clivagem do ATP, a cabeça passa a um estado de «alta energia»; o Guyton compara essa energia armazenada, que depois move o golpe, a uma mola armada.",
+      "basis": "Guyton, passo 3 (PDF p. 393–394), de onde vem a imagem da mola armada; Lehninger, etapa 2 (p. 182): a hidrólise leva a proteína a um estado de «alta energia». O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger descreve sem ressalva o estado de «alta energia» criado pela hidrólise.",
       "sources": [
-        "guyton-cap6-ciclo-atp"
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina"
       ],
       "passages": {
-        "guyton-cap6-ciclo-atp": "A energia que ativa a força de deslocamento é a energia já armazenada, como uma mola armada, pela mudança conformacional que ocorreu na cabeça quando a molécula de ATP foi clivada anteriormente."
+        "guyton-cap6-ciclo-atp": "A energia que ativa a força de deslocamento é a energia já armazenada, como uma mola armada, pela mudança conformacional que ocorreu na cabeça quando a molécula de ATP foi clivada anteriormente.",
+        "lehninger-actina-miosina": "o ATP é hidrolisado, causando, na proteína, uma mudança conformacional para um estado de “alta energia”"
       }
     },
     {
@@ -411,13 +415,15 @@
       "steps": [
         3
       ],
-      "text": "Com os sítios ativos da actina descobertos, as cabeças da miosina se ligam a eles.",
-      "basis": "Guyton, passo 2 (PDF p. 393). A lição supõe os sítios já descobertos (claim sitios-supostos); a cabeça que se liga é a armada do passo anterior. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "text": "Com os sítios ativos da actina descobertos, as cabeças da miosina se ligam a eles; no Lehninger, depois da hidrólise, a miosina se liga a uma subunidade de actina F mais próxima do disco Z.",
+      "basis": "Guyton, passo 2 (PDF p. 393), e Lehninger, logo depois da etapa 2 (p. 182), que diz que essa primeira ligação é fraca (a saída do Pi a fortalece, ver pi-momento). A lição supõe os sítios já descobertos (claim sitios-supostos); a cabeça que se liga é a armada do passo anterior. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger dá o mesmo passo sem ressalva.",
       "sources": [
-        "guyton-cap6-ciclo-atp"
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina"
       ],
       "passages": {
-        "guyton-cap6-ciclo-atp": "Quando o complexo troponina-tropomiosina se liga aos íons cálcio, os sítios ativos no filamento de actina são descobertos e as cabeças da miosina então se ligam a esses locais"
+        "guyton-cap6-ciclo-atp": "Quando o complexo troponina-tropomiosina se liga aos íons cálcio, os sítios ativos no filamento de actina são descobertos e as cabeças da miosina então se ligam a esses locais",
+        "lehninger-actina-miosina": "A miosina então se liga fracamente a uma subunidade de actina F mais próxima do disco Z em comparação com a que foi liberada imediatamente antes."
       }
     },
     {
@@ -427,7 +433,7 @@
         3
       ],
       "text": "Ligada à actina, a cabeça muda de conformação e puxa: segundo o Guyton, a própria ligação faz a cabeça inclinar-se em direção ao braço da ponte cruzada e puxar o filamento de actina; no Lehninger, no «movimento de força» a cabeça muda de orientação e puxa a cauda da miosina em direção ao disco Z.",
-      "basis": "Guyton, passo 3 (PDF p. 393) e Lehninger, etapa 4 (p. 182). Os dois concordam que a cabeça ligada muda de conformação e puxa; divergem sobre o gatilho (claim pi-momento). Por isso a narração atribui ao Guyton a frase «a ligação muda a forma da cabeça». O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "basis": "Guyton, passo 3 (PDF p. 393) e Lehninger, etapa 4 (p. 182). Os dois concordam que a cabeça ligada muda de conformação e puxa; divergem sobre o gatilho (claim pi-momento). Por isso a narração atribui ao Guyton a frase «a ligação muda a forma da cabeça». O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger descreve o movimento de força sem ressalva.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-actina-miosina"
@@ -444,7 +450,7 @@
         3
       ],
       "text": "O ADP sai depois do golpe de força.",
-      "basis": "Os dois livros concordam: no Guyton (passo 4, PDF p. 394) a liberação do ADP e do fosfato é permitida depois que a cabeça se inclina; no Lehninger (p. 182) o ADP é liberado depois do «movimento de força», para completar o ciclo. O Guyton não diz que ADP e fosfato saem juntos nem em que ordem; a narração não usa «juntos». O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "basis": "Os dois livros concordam: no Guyton (passo 4, PDF p. 394) a liberação do ADP e do fosfato é permitida depois que a cabeça se inclina; no Lehninger (p. 182) o ADP é liberado depois do «movimento de força», para completar o ciclo. O Guyton não dá a ordem entre a saída do ADP e a do fosfato. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o Lehninger dá o mesmo passo sem ressalva.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-actina-miosina"
@@ -460,8 +466,8 @@
       "steps": [
         3
       ],
-      "text": "Os livros divergem sobre o momento em que o Pi sai: no Guyton, o ADP e o fosfato são liberados depois que a cabeça se inclina; no Lehninger, a saída do Pi vem antes do golpe, fortalece a ligação actina-miosina e desencadeia o «movimento de força», e o ADP sai depois.",
-      "basis": "Guyton, passo 4 (PDF p. 394) contra Lehninger, etapa 3 (p. 182) e Fig. 5-31 (p. 183). O desenho segue o Guyton: ADP e Pi saem depois da inclinação; no 3D as duas saídas são defasadas em cerca de 0,2 s só para não sugerir que saem juntas, sem afirmar ordem. A narração não diz quando o Pi sai em relação ao golpe; manda o aluno às Evidências.",
+      "text": "Os livros divergem sobre o momento em que o Pi sai: no Guyton, a liberação do ADP e do fosfato é permitida depois que a cabeça se inclina; no Lehninger, a saída do Pi vem antes do golpe, fortalece a ligação actina-miosina e desencadeia o «movimento de força», e o ADP sai depois.",
+      "basis": "Guyton, passo 4 (PDF p. 394) contra Lehninger, etapa 3 (p. 182) e Fig. 5-31 (p. 183). O desenho segue o Guyton: ADP e Pi saem depois da inclinação; no 3D as duas saídas são defasadas em cerca de 0,2 s, sem afirmar ordem entre elas. A narração não diz quando o Pi sai em relação ao golpe; manda o aluno às Evidências.",
       "sources": [
         "guyton-cap6-ciclo-atp",
         "lehninger-actina-miosina",
@@ -495,13 +501,13 @@
         4
       ],
       "text": "No rigor mortis, a rigidez dos músculos após a morte resulta da perda de todo o ATP, necessário para separar as pontes cruzadas da actina durante o relaxamento.",
-      "basis": "Guyton, PDF p. 427: «Essa rigidez» é a rigidez cadavérica (rigor mortis), que começa algumas horas após a morte em todos os músculos do corpo. No snapshot, «lamentos» = «filamentos» (o PDF não tem o glifo da ligadura «fi»; conferido na imagem da página). Lehninger, problema 13 (enunciado de exercício, apoio secundário). Nenhuma das fontes descreve um sarcômero travando no meio do encurtamento; isso é do modelo (claim travamento).",
+      "basis": "Guyton, PDF p. 427: «Essa rigidez» é a rigidez cadavérica (rigor mortis), que começa algumas horas após a morte em todos os músculos do corpo. No snapshot, a ligadura «fi» de «filamentos» foi restaurada (o PDF não tem esse glifo neste parágrafo; conferido na imagem da página). Lehninger, problema 13 (enunciado de exercício, apoio secundário). Nenhuma das fontes descreve um sarcômero travando no meio do encurtamento; isso é do modelo (claim travamento).",
       "sources": [
         "guyton-cap6-rigor",
         "lehninger-problema-13-rigor"
       ],
       "passages": {
-        "guyton-cap6-rigor": "Essa rigidez resulta da perda de todo o ATP, que é necessário para causar a separação das pontes cruzadas dos lamentos de actina durante o processo de relaxamento.",
+        "guyton-cap6-rigor": "Essa rigidez resulta da perda de todo o ATP, que é necessário para causar a separação das pontes cruzadas dos filamentos de actina durante o processo de relaxamento.",
         "lehninger-problema-13-rigor": "Quando um vertebrado morre, seus músculos enrijecem, pois são privados de ATP, estado chamado rigor mortis."
       }
     },
@@ -521,12 +527,14 @@
         4
       ],
       "text": "O ciclo se repete até os filamentos de actina puxarem as linhas Z contra as pontas dos filamentos de miosina, ou até a carga ficar grande demais para mais tração.",
-      "basis": "Guyton, fim do passo 6 (PDF p. 394–395); «membrana Z» aqui = «linhas Z» nas outras páginas. Por isso a narração diz «com ATP até o fim, e sem uma carga grande demais para a tração». O modelo não tem carga. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "basis": "Guyton, fim do passo 6 (PDF p. 394–395); «membrana Z» aqui = «linhas Z» nas outras páginas. Por isso a narração diz «com ATP até o fim, e sem uma carga grande demais para a tração». O modelo não tem carga. O Guyton apresenta os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito ocorra»; o mesmo ponto final aparece sem ressalva na descrição do estado contraído da Fig. 6.5 (PDF p. 381–382).",
       "sources": [
-        "guyton-cap6-ciclo-atp"
+        "guyton-cap6-ciclo-atp",
+        "guyton-cap6-filamentos-deslizantes"
       ],
       "passages": {
-        "guyton-cap6-ciclo-atp": "Assim, o processo prossegue repetidas vezes até que os filamentos de actina puxem a membrana Z contra as extremidades dos filamentos de miosina ou até que a carga no músculo se torne grande demais para que ocorra mais tração."
+        "guyton-cap6-ciclo-atp": "Assim, o processo prossegue repetidas vezes até que os filamentos de actina puxem a membrana Z contra as extremidades dos filamentos de miosina ou até que a carga no músculo se torne grande demais para que ocorra mais tração.",
+        "guyton-cap6-filamentos-deslizantes": "as linhas Z foram puxadas pelos filamentos de actina até as extremidades dos filamentos de miosina."
       }
     },
     {
@@ -536,7 +544,7 @@
         4
       ],
       "text": "No diagrama comprimento-tensão do Guyton, as linhas Z encostam nas pontas dos filamentos de miosina quando o sarcômero chega a cerca de 1,65 micrômetro (ponto A).",
-      "basis": "Guyton, PDF p. 396. A Fig. 6.9 é modificada de Gordon, Huxley & Julian (1964), fibras isoladas de músculo estriado de vertebrado, não músculo humano. O modelo usa 1,65 µm como fim do curso (LIMITS.minUm) e mostra esse valor na telemetria quando as linhas Z encostam.",
+      "basis": "Guyton, PDF p. 396. A Fig. 6.9 é modificada de Gordon, Huxley & Julian (1964), cujo título fala de fibras isoladas de músculo estriado de vertebrado («single vertebrate striated muscle fibers»). O modelo usa 1,65 µm como fim do curso (LIMITS.minUm) e mostra esse valor na telemetria quando as linhas Z encostam.",
       "sources": [
         "guyton-cap6-comprimento-tensao"
       ],
@@ -1084,6 +1092,94 @@
         {
           "field": "bandaAUm",
           "eq": 1.6
+        }
+      ]
+    },
+    {
+      "id": "fim-sem-0",
+      "claim": "travamento",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 0
+      },
+      "time": 20,
+      "accepted": false,
+      "basis": "Mesmo cálculo de fim-0 no cenário Sem ATP: o nível escolhido no controle substitui o do cenário. t = 20 s: lockUm = 2,2 − 0,55·0/3.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 2.2
+        },
+        {
+          "field": "state",
+          "eq": "travado"
+        }
+      ]
+    },
+    {
+      "id": "fim-sem-1",
+      "claim": "travamento",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 1
+      },
+      "time": 20,
+      "accepted": true,
+      "basis": "Mesmo cálculo de fim-1 no cenário Sem ATP: o nível escolhido no controle substitui o do cenário. t = 20 s: lockUm = 2,2 − 0,55·1/3.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 2.016667
+        },
+        {
+          "field": "state",
+          "eq": "travado"
+        }
+      ]
+    },
+    {
+      "id": "fim-sem-2",
+      "claim": "travamento",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 2
+      },
+      "time": 20,
+      "accepted": true,
+      "basis": "Mesmo cálculo de fim-2 no cenário Sem ATP: o nível escolhido no controle substitui o do cenário. t = 20 s: lockUm = 2,2 − 0,55·2/3.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 1.833333
+        },
+        {
+          "field": "state",
+          "eq": "travado"
+        }
+      ]
+    },
+    {
+      "id": "fim-sem-3",
+      "claim": "desafio",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 3
+      },
+      "time": 20,
+      "accepted": false,
+      "basis": "Mesmo cálculo de fim-3 no cenário Sem ATP: o nível escolhido no controle substitui o do cenário. t = 20 s: lockUm = 2,2 − 0,55·3/3.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 1.65
+        },
+        {
+          "field": "state",
+          "eq": "linhas-z"
         }
       ]
     },

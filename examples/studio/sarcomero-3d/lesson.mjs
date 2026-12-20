@@ -39,7 +39,7 @@ export const CHALLENGE = {
     "Em Ajustar, escolha quanto do curso o ATP dura para que o sarcômero trave depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
   checkSrc: "(sim) => sim.finalState === 'travado' && sim.atpEnd >= 1",
   successText:
-    "Verificado: neste modelo, o ATP acabou no meio do curso, e o sarcômero travou depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
+    "Verificado: neste modelo, o ATP acabou antes do fim do curso, mas não no início, e o sarcômero travou depois de começar a encurtar e antes de as linhas Z encostarem na miosina.",
 };
 
 // callouts: rótulos na ordem de prioridade; cada build escolhe os alvos (o Engine C usa só 1).
@@ -48,7 +48,7 @@ export const STEPS_TEXT = [
     tab: "Visão geral",
     title: "O sarcômero encurta por deslizamento",
     narration:
-      "O sarcômero é o trecho da miofibrila entre duas linhas Z. Os filamentos finos, de actina, saem das linhas Z; os grossos, de miosina, ficam no centro. Na contração, a actina desliza entre os filamentos de miosina e puxa as linhas Z em direção às pontas da miosina: a banda I se estreita. A banda A tem o comprimento do filamento grosso; neste modelo, ela não muda, e o sarcômero começa com 2,2 micrômetros.",
+      "O sarcômero é o trecho da miofibrila entre duas linhas Z sucessivas. Os filamentos finos, de actina, saem das linhas Z; os grossos, de miosina, ficam no centro. Na contração, a actina desliza entre os filamentos de miosina e puxa as linhas Z em direção às pontas da miosina: a banda I se estreita. A banda A tem o comprimento do filamento grosso; neste modelo, ela não muda, e o sarcômero começa com 2,2 micrômetros.",
     callouts: ["Linha Z", "Banda I se estreita"],
   },
   {
