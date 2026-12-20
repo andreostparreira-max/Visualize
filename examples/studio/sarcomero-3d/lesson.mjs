@@ -48,14 +48,14 @@ export const STEPS_TEXT = [
     tab: "Visão geral",
     title: "O sarcômero encurta por deslizamento",
     narration:
-      "O sarcômero é o trecho da miofibrila entre duas linhas Z. Os filamentos finos, de actina, saem das linhas Z; os grossos, de miosina, ficam no centro. Na contração, a actina desliza sobre a miosina e puxa as linhas Z em direção às pontas da miosina: a banda I se estreita. A banda A tem o comprimento do filamento grosso; neste modelo, ela não muda, e o sarcômero começa com 2,2 micrômetros.",
+      "O sarcômero é o trecho da miofibrila entre duas linhas Z. Os filamentos finos, de actina, saem das linhas Z; os grossos, de miosina, ficam no centro. Na contração, a actina desliza entre os filamentos de miosina e puxa as linhas Z em direção às pontas da miosina: a banda I se estreita. A banda A tem o comprimento do filamento grosso; neste modelo, ela não muda, e o sarcômero começa com 2,2 micrômetros.",
     callouts: ["Linha Z", "Banda I se estreita"],
   },
   {
     tab: "Onde a força nasce",
     title: "A cabeça da miosina, diante da actina",
     narration:
-      "O filamento grosso tem cabeças que se projetam para a actina, menos numa região central de cerca de 0,2 micrômetro. A cabeça da miosina cliva o ATP e usa essa energia para a contração. A câmera desce até uma cabeça, desenhada maior que o real. Esta lição supõe os sítios ativos da actina já descobertos; o papel do cálcio fica para outra lição.",
+      "As pontes cruzadas do filamento grosso, de miosina, interagem com a actina; no centro do filamento, numa região de cerca de 0,2 micrômetro, não há cabeças das pontes cruzadas. A cabeça da miosina cliva o ATP e usa essa energia para a contração. O desenho não está em escala. Esta lição supõe os sítios ativos da actina já descobertos; o papel do cálcio fica para outra lição.",
     variant: "com-atp",
     callouts: ["Cabeça da miosina", "Actina (filamento fino)"],
   },
@@ -71,7 +71,7 @@ export const STEPS_TEXT = [
     tab: "Golpe de força",
     title: "Ligada à actina, a cabeça inclina e puxa",
     narration:
-      "A cabeça armada se liga a um sítio ativo da actina. A ligação muda a forma da cabeça, que se inclina em direção ao braço e puxa o filamento de actina. O ADP sai depois do golpe, e um novo ATP solta a cabeça para a próxima volta. Os dois livros divergem sobre o momento exato em que o Pi sai; veja Evidências.",
+      "A cabeça armada se liga a um sítio ativo da actina. Segundo o Guyton, a ligação muda a forma da cabeça, que se inclina em direção ao braço e puxa o filamento de actina. O ADP sai depois do golpe, e um novo ATP solta a cabeça para a próxima volta. Os dois livros divergem sobre o momento exato em que o Pi sai; veja Evidências.",
     variant: "com-atp",
     callouts: ["Golpe de força", "Actina puxada no golpe"],
   },
@@ -79,7 +79,7 @@ export const STEPS_TEXT = [
     tab: "Quando o ATP acaba",
     title: "Sem ATP, a cabeça não se solta",
     narration:
-      "Sem ATP ligado, a cabeça fica presa à actina. É a rigidez do rigor mortis, que resulta da perda de todo o ATP, necessário para separar as pontes cruzadas. Neste modelo, quando o ATP acaba, nenhuma cabeça se solta e o sarcômero trava no comprimento em que estava. Com ATP até o fim, ele encurta até as linhas Z encostarem nos filamentos de miosina.",
+      "Sem ATP ligado, a cabeça fica presa à actina. No rigor mortis, a rigidez dos músculos após a morte resulta da perda de todo o ATP, necessário para separar as pontes cruzadas da actina no relaxamento. Neste modelo, quando o ATP acaba, nenhuma cabeça se solta e o sarcômero trava no comprimento em que estava. Com ATP até o fim, e sem uma carga grande demais para a tração, ele encurta até as linhas Z encostarem nos filamentos de miosina.",
     variant: "sem-atp",
     callouts: ["Cabeças presas à actina", "Linha Z"],
     tryOut: CHALLENGE,

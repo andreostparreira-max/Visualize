@@ -1,0 +1,1075 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "guyton-cap6-sarcomero-2um",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 373",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "b1dc852cb12b9050b63a02f7149db4366858957de5a4703b8884003dc962c2bf"
+    },
+    {
+      "id": "guyton-cap6-filamentos-deslizantes",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 381–382 (Fig. 6.5 e texto)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "875229da36b32881f89f4fd6a58337e0da577725bdb25aba5b80ee0df552968c"
+    },
+    {
+      "id": "guyton-cap6-filamento-miosina",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 385–386",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "ca5c29d5154a9070c7f6b30f62711fe3bb902fe20329eea5b49a5308c083a33b"
+    },
+    {
+      "id": "guyton-cap6-filamento-actina",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 387",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "dc710c5d9852e651b7ed069b26211f6ed5a6572f4d79e1a3048e8aefb9e2a7b4"
+    },
+    {
+      "id": "guyton-cap6-ciclo-atp",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 392–395 (eventos químicos do movimento das cabeças, passos 1–6)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "d39f05c354ef0eaa1a939750d70a1e3250cbd7a7d51bcca974161356831cde38"
+    },
+    {
+      "id": "guyton-cap6-comprimento-tensao",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 395–397 (Fig. 6.9, diagrama comprimento-tensão)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "9aaeeefd2bc339fdf80da61ff70a3abde91a55a19db27e457d078c2c1b1cf7a5"
+    },
+    {
+      "id": "guyton-cap6-comprimento-repouso",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 398 (Fig. 6.10)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "6860d12f462f4935f193c96d037a45938b9a1a41d5ee37119e05272e2dbd6090"
+    },
+    {
+      "id": "guyton-cap6-rigor",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 6, PDF p. 427 (rigidez cadavérica)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "5167258aa531a03a353a556ca27df2602d15dac0383ddba4e1f83c5eb325714d"
+    },
+    {
+      "id": "lehninger-sarcomero-bandas",
+      "title": "Nelson & Cox · Princípios de Bioquímica de Lehninger, 6ª ed. (Artmed, 2014)",
+      "location": "Cap. 5, seção 5.3, p. 181 (PDF p. 211), texto e legenda da Fig. 5-29",
+      "revision": "6ª edição em português, Artmed, 2014",
+      "sha256": "e9c5db6722cb9c09e373d81dce2257c1971c009c05707e2d644be5160cd4ff29"
+    },
+    {
+      "id": "lehninger-actina-miosina",
+      "title": "Nelson & Cox · Princípios de Bioquímica de Lehninger, 6ª ed. (Artmed, 2014)",
+      "location": "Cap. 5, seção 5.3, p. 182 (PDF p. 212)",
+      "revision": "6ª edição em português, Artmed, 2014",
+      "sha256": "5ec677a733908be20e00f209640a02c982feb50618795edd547a17f474db9868"
+    },
+    {
+      "id": "lehninger-figura-5-31",
+      "title": "Nelson & Cox · Princípios de Bioquímica de Lehninger, 6ª ed. (Artmed, 2014)",
+      "location": "Cap. 5, seção 5.3, Fig. 5-31, p. 183 (PDF p. 213)",
+      "revision": "6ª edição em português, Artmed, 2014",
+      "sha256": "f28caa946de2a6f549f68379a5208bc1c4fd275905753378a6267aa6dff19af1"
+    },
+    {
+      "id": "lehninger-problema-13-rigor",
+      "title": "Nelson & Cox · Princípios de Bioquímica de Lehninger, 6ª ed. (Artmed, 2014)",
+      "location": "Cap. 5, Problemas, problema 13, p. 185–186 (PDF p. 215–216)",
+      "revision": "6ª edição em português, Artmed, 2014",
+      "sha256": "f8bc794853f0401895eaeb1bc7be9a8fa32f2d37b129bfb777f01bb998c1c94f"
+    }
+  ],
+  "limits": [
+    "O modelo supõe os sítios ativos da actina já descobertos: a regulação pelo cálcio (Ca²⁺ e o complexo troponina-tropomiosina) não está representada.",
+    "O relaxamento não é mostrado: o sarcômero só encurta ou trava, e não volta ao comprimento inicial.",
+    "Ritmo ilustrativo: 1 s por fase da cabeça e 12 s para o curso inteiro, em velocidade constante; o modelo não tem carga nem força.",
+    "No 2D, as larguras das bandas são ilustrativas (a banda I acompanha o modelo, fora de escala), e a cabeça aparece como um anel de quatro estados, uma simplificação do ciclo.",
+    "Os comprimentos vêm do Guyton com escopos diferentes: 2,2 e 1,65 µm são do diagrama comprimento-tensão de fibras isoladas de vertebrado (Fig. 6.9), não de músculo humano. O ponto de partida de 2,2 µm é escolha do modelo, não o comprimento de repouso, e os comprimentos dos níveis 1/3 e 2/3 são interpolação.",
+    "O travamento no meio do curso quando o ATP acaba é extrapolação do modelo a partir de «sem ATP, a cabeça não se solta»; as fontes descrevem a rigidez sem ATP no rigor mortis, não um sarcômero travando no meio do encurtamento.",
+    "O modelo mostra um sarcômero só e não inclui as vias que regeneram o ATP.",
+    "Os livros divergem sobre quando o Pi sai (Guyton: depois da inclinação; Lehninger: antes, desencadeando o golpe); o desenho segue o Guyton e não afirma a ordem.",
+    "Material educativo sobre o mecanismo; não é guia de treino, de dose ou de conduta."
+  ],
+  "claims": [
+    {
+      "id": "sarcomero",
+      "kind": "sourced",
+      "steps": [
+        0,
+        4
+      ],
+      "text": "O sarcômero é o trecho da miofibrila entre duas linhas Z sucessivas.",
+      "basis": "Definição do Guyton (cap. 6, PDF p. 373). Apoia a primeira frase da narração e o rótulo «Linha Z».",
+      "sources": [
+        "guyton-cap6-sarcomero-2um"
+      ],
+      "passages": {
+        "guyton-cap6-sarcomero-2um": "A porção da miofibrila (ou de toda a fibra muscular) que fica entre duas linhas Z sucessivas é chamada de sarcômero."
+      }
+    },
+    {
+      "id": "filamentos",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "Os filamentos de actina têm a base inserida nas linhas Z e se projetam para os espaços entre os de miosina; o sarcômero tem os filamentos grossos no meio, intercalados nas duas extremidades com os finos.",
+      "basis": "Guyton (PDF p. 387): bases da actina inseridas nas linhas Z, pontas entre as moléculas de miosina. Lehninger (p. 181): o sarcômero consiste em feixes de filamentos grossos intercalados nas duas extremidades com feixes de filamentos finos. A narração resume como «saem das linhas Z» e «ficam no centro».",
+      "sources": [
+        "guyton-cap6-filamento-actina",
+        "lehninger-sarcomero-bandas"
+      ],
+      "passages": {
+        "guyton-cap6-filamento-actina": "As bases dos filamentos de actina são fortemente inseridas nas linhas Z; as extremidades dos filamentos projetam-se em ambas as direções para ficar nos espaços entre as moléculas de miosina",
+        "lehninger-sarcomero-bandas": "A unidade contrátil completa, que consiste em feixes de filamentos grossos intercalados nas duas extremidades com feixes de filamentos finos, é chamada de sarcômero."
+      }
+    },
+    {
+      "id": "fino-grosso",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "A actina forma os filamentos finos, e a miosina, os grossos.",
+      "basis": "Lehninger, legenda da Fig. 5-31 (p. 183): as cabeças de miosina deslizam ao longo dos filamentos de actina, movendo o conjunto de filamentos grossos para dentro do conjunto de filamentos finos; e p. 182: a miosina se liga à actina F «ao longo do filamento fino». A correspondência fino = actina, grosso = miosina vem desses dois trechos juntos.",
+      "sources": [
+        "lehninger-figura-5-31",
+        "lehninger-actina-miosina"
+      ],
+      "passages": {
+        "lehninger-figura-5-31": "as cabeças de miosina deslizam ao longo dos filamentos de actina, movendo o conjunto de filamentos grossos para dentro do conjunto de filamentos finos",
+        "lehninger-actina-miosina": "a miosina libera a subunidade de actina F e se liga a outra subunidade mais distante ao longo do filamento fino"
+      }
+    },
+    {
+      "id": "comprimentos",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "Cada filamento de miosina mede quase exatamente 1,6 micrômetro, e cada filamento de actina, cerca de 1 micrômetro.",
+      "basis": "Guyton, PDF p. 385 (miosina) e p. 387 (actina); músculo esquelético, sem espécie declarada. O modelo usa 1,6 µm para a banda A e, no 2D, mostra 1,60 µm no rótulo da banda A.",
+      "sources": [
+        "guyton-cap6-filamento-miosina",
+        "guyton-cap6-filamento-actina"
+      ],
+      "passages": {
+        "guyton-cap6-filamento-miosina": "O comprimento total de cada filamento de miosina é uniforme, quase exatamente 1,6 micrômetro.",
+        "guyton-cap6-filamento-actina": "Cada filamento de actina tem cerca de 1 micrômetro de comprimento."
+      }
+    },
+    {
+      "id": "deslizamento",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "Na contração, os filamentos de actina são puxados para dentro, entre os de miosina, e puxam as linhas Z em direção às pontas dos filamentos de miosina; esse deslizamento encurta o sarcômero.",
+      "basis": "Guyton (PDF p. 381–382), estado contraído da Fig. 6.5: actina puxada para dentro entre a miosina e linhas Z puxadas até as extremidades da miosina. A narração do passo 0 diz só «em direção às pontas»; o encosto completo está no passo 4 (claim curso-z). Lehninger (p. 181): o deslizamento dos filamentos causa o encurtamento progressivo dos sarcômeros.",
+      "sources": [
+        "guyton-cap6-filamentos-deslizantes",
+        "lehninger-sarcomero-bandas"
+      ],
+      "passages": {
+        "guyton-cap6-filamentos-deslizantes": "no estado contraído, esses filamentos de actina foram puxados para dentro entre os filamentos de miosina, de modo que suas extremidades se sobrepõem ao máximo. Além disso, as linhas Z foram puxadas pelos filamentos de actina até as extremidades dos filamentos de miosina.",
+        "lehninger-sarcomero-bandas": "A organização dos feixes intercalados permite o deslizamento dos filamentos entre si (pelo mecanismo descrito a seguir), o que causa o encurtamento progressivo dos sarcômeros"
+      }
+    },
+    {
+      "id": "banda-i",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "Quando o músculo se contrai, a banda I se estreita e as linhas Z (discos Z) se aproximam.",
+      "basis": "Lehninger, final da legenda da Fig. 5-29 (p. 181), que compara micrografias de músculo relaxado e contraído. «Disco Z» no Lehninger = «linha Z» no Guyton.",
+      "sources": [
+        "lehninger-sarcomero-bandas"
+      ],
+      "passages": {
+        "lehninger-sarcomero-bandas": "Quando o músculo se contrai, as bandas I estreitam-se e os discos Z aproximam-se"
+      }
+    },
+    {
+      "id": "banda-a",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "A banda A se estende pelo comprimento do filamento grosso.",
+      "basis": "Lehninger, p. 181. O trecho continua: a banda A inclui a região de sobreposição dos filamentos grossos e finos.",
+      "sources": [
+        "lehninger-sarcomero-bandas"
+      ],
+      "passages": {
+        "lehninger-sarcomero-bandas": "A banda A, mais escura, estende-se pelo comprimento do filamento grosso e inclui a região de sobreposição dos filamentos grossos e finos."
+      }
+    },
+    {
+      "id": "banda-a-modelo",
+      "kind": "derived",
+      "steps": [
+        0
+      ],
+      "text": "Neste modelo, a banda A não muda: tem sempre o comprimento do filamento de miosina, 1,6 µm, enquanto o sarcômero encurta e a banda I se estreita.",
+      "basis": "Inferência, não frase das fontes: a banda A tem o comprimento do filamento grosso (Lehninger, p. 181) e o filamento de miosina tem comprimento uniforme, quase exatamente 1,6 µm (Guyton, PDF p. 385); no deslizamento os filamentos não mudam de comprimento, então a banda A fica constante. Nenhuma das fontes diz literalmente que a banda A não muda. model.mjs: bandaAUm = LIMITS.myosinUm = 1,6 para qualquer tempo e nível de ATP; bandaIUm = sarcomereUm − 1,6 (as duas meias bandas I do sarcômero somadas).",
+      "checks": [
+        {
+          "field": "bandaAUm",
+          "eq": 1.6
+        }
+      ]
+    },
+    {
+      "id": "inicio-22",
+      "kind": "illustrative",
+      "steps": [
+        0
+      ],
+      "text": "Neste modelo, o sarcômero começa com 2,2 micrômetros. É uma escolha do modelo: no diagrama comprimento-tensão do Guyton, cerca de 2,2 µm é o comprimento em que a actina já se sobrepõe a todas as pontes cruzadas (ponto C); não é o comprimento de repouso, que o Guyton dá como cerca de 2 µm.",
+      "basis": "O valor 2,2 vem do Guyton (PDF p. 395, ponto C da Fig. 6.9, fibra isolada de vertebrado), mas usá-lo como ponto de partida é escolha do modelo, para que o deslizamento até 1,65 µm fique visível com comprimentos da fonte. O Guyton não dá número para um sarcômero «relaxado» maior que 2 µm; o repouso de cerca de 2 µm (PDF p. 398) é de músculo inteiro (Fig. 6.10). model.mjs: LIMITS.restUm = 2,2; em t = 0, sarcomereUm = 2,2 em todos os níveis.",
+      "sources": [
+        "guyton-cap6-comprimento-tensao",
+        "guyton-cap6-comprimento-repouso"
+      ],
+      "passages": {
+        "guyton-cap6-comprimento-tensao": "a tensão aumenta progressivamente até que o comprimento do sarcômero diminui para cerca de 2,2 micrômetros. Nesse ponto, o filamento de actina já se sobrepôs a todas as pontes cruzadas do filamento de miosina",
+        "guyton-cap6-comprimento-repouso": "quando o músculo está em seu comprimento normal de repouso, com um comprimento de sarcômero de cerca de 2 micrômetros, ele se contrai na ativação com a força máxima aproximada de contração."
+      }
+    },
+    {
+      "id": "pontes-actina",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "As pontes cruzadas dos filamentos de miosina interagem com os filamentos de actina, e dessa interação vêm as forças que fazem a actina deslizar.",
+      "basis": "Guyton, PDF p. 382, logo após a Fig. 6.5 («Essa ação» = o deslizamento da actina entre a miosina).",
+      "sources": [
+        "guyton-cap6-filamentos-deslizantes"
+      ],
+      "passages": {
+        "guyton-cap6-filamentos-deslizantes": "Essa ação é causada por forças geradas pela interação das pontes cruzadas dos filamentos de miosina com os filamentos de actina."
+      }
+    },
+    {
+      "id": "zona-sem-cabecas",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "No centro do filamento de miosina, numa região de cerca de 0,2 micrômetro, não há cabeças das pontes cruzadas.",
+      "basis": "Guyton, PDF p. 385–386. O livro não chama essa região de «zona H», e a lição também não. O 2D não desenha essa região.",
+      "sources": [
+        "guyton-cap6-filamento-miosina"
+      ],
+      "passages": {
+        "guyton-cap6-filamento-miosina": "não há cabeças das pontes cruzadas no centro do filamento de miosina, a uma distância de cerca de 0,2 micrômetro, porque os braços articulados se estendem para longe do centro."
+      }
+    },
+    {
+      "id": "atpase",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "A cabeça da miosina é uma ATPase: cliva o ATP e usa a energia da ligação fosfato de alta energia para energizar a contração.",
+      "basis": "Guyton, PDF p. 386, parágrafo «Atividade de ATPase da cabeça da miosina».",
+      "sources": [
+        "guyton-cap6-filamento-miosina"
+      ],
+      "passages": {
+        "guyton-cap6-filamento-miosina": "essa propriedade permite que a cabeça clive o ATP e use a energia derivada da ligação fosfato de alta energia do ATP para energizar o processo de contração."
+      }
+    },
+    {
+      "id": "sitios-supostos",
+      "kind": "illustrative",
+      "steps": [
+        1,
+        3
+      ],
+      "text": "Esta lição supõe os sítios ativos da actina já descobertos. No Guyton, eles são descobertos quando o complexo troponina-tropomiosina se liga aos íons cálcio; esse controle não está no modelo.",
+      "basis": "Escolha de escopo: o gatilho pelo cálcio (Guyton, passo 2, PDF p. 393) fica para outra lição; o modelo começa com os sítios já expostos e não tem cálcio, troponina nem tropomiosina.",
+      "sources": [
+        "guyton-cap6-ciclo-atp"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "Quando o complexo troponina-tropomiosina se liga aos íons cálcio, os sítios ativos no filamento de actina são descobertos e as cabeças da miosina então se ligam a esses locais"
+      }
+    },
+    {
+      "id": "escala",
+      "kind": "illustrative",
+      "steps": [
+        1
+      ],
+      "text": "O desenho 2D não está em escala: as larguras das bandas são ilustrativas, e a cabeça aparece como um anel de quatro estados, não como forma.",
+      "basis": "scene.mjs: largura da banda I = 70 + (bandaIUm/2)·240 px, banda A fixa em 300 px; os valores em µm aparecem só nos rótulos."
+    },
+    {
+      "id": "novo-atp",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "Quando uma nova molécula de ATP se liga à cabeça da miosina, a cabeça se desprende da actina.",
+      "basis": "Os dois livros concordam: Guyton, passo 4 (PDF p. 394), e Lehninger, etapa 1 (p. 182). O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn. O Lehninger descreve a mesma etapa sem ressalva.",
+      "sources": [
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "No local de liberação do ADP, uma nova molécula de ATP se liga. Essa ligação do novo ATP causa o desprendimento entre a cabeça e a actina.",
+        "lehninger-actina-miosina": "o ATP liga-se à miosina e uma fenda se abre na molécula, rompendo a interação actina-miosina e liberando a actina."
+      }
+    },
+    {
+      "id": "clivagem-apos-soltar",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "Depois que a cabeça se separa da actina, o novo ATP é clivado para iniciar o próximo ciclo.",
+      "basis": "Guyton, passo 5 (PDF p. 394). Apoia o «então» da narração (a clivagem vem depois do desprendimento). O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "Depois que a cabeça se separa da actina, a nova molécula de ATP é clivada para iniciar o próximo ciclo, levando a um novo movimento de força."
+      }
+    },
+    {
+      "id": "armada",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "A cabeça cliva o ATP, mas o ADP e o fosfato (Pi) continuam ligados a ela; nesse estado, ela fica perpendicular, estendida em direção à actina, mas ainda não ligada.",
+      "basis": "Guyton, passo 1 (PDF p. 393), e Lehninger, etapa 2 da Fig. 5-31 (p. 183): ADP e Pi permanecem associados à cabeça. «Íon fosfato» no Guyton = «Pi» no Lehninger. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp",
+        "lehninger-figura-5-31"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "A atividade ATPase da cabeça da miosina imediatamente cliva o ATP, mas deixa os produtos de clivagem, o ADP mais o íon fosfato, ligados à cabeça. Nesse estado, a conformação da cabeça é tal que ela se estende perpendicularmente em direção ao filamento de actina, mas ainda não está ligada à actina.",
+        "lehninger-figura-5-31": "Com a hidrólise do ATP, ocorre mudança conformacional. ADP e Pi permanecem associados com a cabeça de miosina."
+      }
+    },
+    {
+      "id": "rearme",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "A energia da clivagem volta a pôr a cabeça na posição perpendicular, pronta para o novo ciclo.",
+      "basis": "Guyton, passo 5 (PDF p. 394). O Lehninger (etapa 2, p. 182) descreve o mesmo rearme com outras palavras: a hidrólise leva a proteína a um estado de «alta energia» que move a cabeça e muda sua orientação. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "Ou seja, a energia volta a inclinar a cabeça novamente à sua condição perpendicular, pronta para iniciar o novo ciclo de força de deslocamento.",
+        "lehninger-actina-miosina": "o ATP é hidrolisado, causando, na proteína, uma mudança conformacional para um estado de “alta energia” que move a cabeça de miosina e muda sua orientação em relação ao filamento fino."
+      }
+    },
+    {
+      "id": "mola",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "A energia do golpe é a energia armazenada na cabeça, como numa mola armada, quando o ATP foi clivado.",
+      "basis": "Guyton, passo 3 (PDF p. 393–394); a imagem da mola armada é do próprio livro. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "A energia que ativa a força de deslocamento é a energia já armazenada, como uma mola armada, pela mudança conformacional que ocorreu na cabeça quando a molécula de ATP foi clivada anteriormente."
+      }
+    },
+    {
+      "id": "ligacao",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "Com os sítios ativos da actina descobertos, as cabeças da miosina se ligam a eles.",
+      "basis": "Guyton, passo 2 (PDF p. 393). A lição supõe os sítios já descobertos (claim sitios-supostos); a cabeça que se liga é a armada do passo anterior. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "Quando o complexo troponina-tropomiosina se liga aos íons cálcio, os sítios ativos no filamento de actina são descobertos e as cabeças da miosina então se ligam a esses locais"
+      }
+    },
+    {
+      "id": "golpe",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "Ligada à actina, a cabeça muda de conformação e puxa: segundo o Guyton, a própria ligação faz a cabeça inclinar-se em direção ao braço da ponte cruzada e puxar o filamento de actina; no Lehninger, no «movimento de força» a cabeça muda de orientação e puxa a cauda da miosina em direção ao disco Z.",
+      "basis": "Guyton, passo 3 (PDF p. 393) e Lehninger, etapa 4 (p. 182). Os dois concordam que a cabeça ligada muda de conformação e puxa; divergem sobre o gatilho (claim pi-momento). Por isso a narração atribui ao Guyton a frase «a ligação muda a forma da cabeça». O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "A ligação entre a cabeça da ponte cruzada e o sítio ativo do filamento de actina causa uma mudança conformacional na cabeça, levando a cabeça a inclinar-se em direção ao braço da ponte cruzada e fornecendo a força necessária para puxar o filamento de actina.",
+        "lehninger-actina-miosina": "Isto é seguido rapidamente pela etapa ➍, “movimento de força” durante o qual a conformação da cabeça de miosina retorna ao estado de repouso original, mudando sua orientação relativa à actina de forma a puxar sua cauda na direção do disco Z. O ADP é então liberado para completar o ciclo."
+      }
+    },
+    {
+      "id": "adp-depois",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "O ADP sai depois do golpe de força.",
+      "basis": "Os dois livros concordam: no Guyton (passo 4, PDF p. 394) a liberação do ADP e do fosfato é permitida depois que a cabeça se inclina; no Lehninger (p. 182) o ADP é liberado depois do «movimento de força», para completar o ciclo. O Guyton não diz que ADP e fosfato saem juntos nem em que ordem; a narração não usa «juntos». O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "Uma vez que a cabeça da ponte cruzada se inclina, a liberação do ADP e do íon fosfato que estavam previamente ligados à cabeça é permitida.",
+        "lehninger-actina-miosina": "Isto é seguido rapidamente pela etapa ➍, “movimento de força” durante o qual a conformação da cabeça de miosina retorna ao estado de repouso original, mudando sua orientação relativa à actina de forma a puxar sua cauda na direção do disco Z. O ADP é então liberado para completar o ciclo."
+      }
+    },
+    {
+      "id": "pi-momento",
+      "kind": "disputed",
+      "steps": [
+        3
+      ],
+      "text": "Os livros divergem sobre o momento em que o Pi sai: no Guyton, o ADP e o fosfato são liberados depois que a cabeça se inclina; no Lehninger, a saída do Pi vem antes do golpe, fortalece a ligação actina-miosina e desencadeia o «movimento de força», e o ADP sai depois.",
+      "basis": "Guyton, passo 4 (PDF p. 394) contra Lehninger, etapa 3 (p. 182) e Fig. 5-31 (p. 183). O desenho segue o Guyton: ADP e Pi saem depois da inclinação; no 2D os dois caminhos de saída acendem na fase do golpe, sem afirmar ordem entre eles. A narração não diz quando o Pi sai em relação ao golpe; manda o aluno às Evidências.",
+      "sources": [
+        "guyton-cap6-ciclo-atp",
+        "lehninger-actina-miosina",
+        "lehninger-figura-5-31"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "Uma vez que a cabeça da ponte cruzada se inclina, a liberação do ADP e do íon fosfato que estavam previamente ligados à cabeça é permitida.",
+        "lehninger-actina-miosina": "Assim que o fosfato produzido na hidrólise do ATP é liberado da miosina na etapa ➌, ocorre outra mudança de conformação na qual a fenda na miosina se fecha, fortalecendo a ligação actina-miosina.",
+        "lehninger-figura-5-31": "A liberação de Pi desencadeia um “movimento de força”, mudança de conformação na cabeça de miosina que move os filamentos de actina e miosina um em relação ao outro. ADP é liberado no processo."
+      }
+    },
+    {
+      "id": "presa",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "Quando o ATP não está ligado à miosina, a cabeça se liga firmemente à actina.",
+      "basis": "Lehninger, p. 182; é o melhor apoio direto para «sem ATP ligado, a cabeça fica presa à actina». O Lehninger diz «uma face da cabeça».",
+      "sources": [
+        "lehninger-actina-miosina"
+      ],
+      "passages": {
+        "lehninger-actina-miosina": "Quando o ATP não está ligado à miosina, uma face da cabeça se liga firmemente à actina (Figura 5-31)."
+      }
+    },
+    {
+      "id": "rigor",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "No rigor mortis, a rigidez dos músculos após a morte resulta da perda de todo o ATP, necessário para separar as pontes cruzadas da actina durante o relaxamento.",
+      "basis": "Guyton, PDF p. 427: «Essa rigidez» é a rigidez cadavérica (rigor mortis), que começa algumas horas após a morte em todos os músculos do corpo. No snapshot, «lamentos» = «filamentos» (o PDF não tem o glifo da ligadura «fi»; conferido na imagem da página). Lehninger, problema 13 (enunciado de exercício, apoio secundário). Nenhuma das fontes descreve um sarcômero travando no meio do encurtamento; isso é do modelo (claim travamento).",
+      "sources": [
+        "guyton-cap6-rigor",
+        "lehninger-problema-13-rigor"
+      ],
+      "passages": {
+        "guyton-cap6-rigor": "Essa rigidez resulta da perda de todo o ATP, que é necessário para causar a separação das pontes cruzadas dos lamentos de actina durante o processo de relaxamento.",
+        "lehninger-problema-13-rigor": "Quando um vertebrado morre, seus músculos enrijecem, pois são privados de ATP, estado chamado rigor mortis."
+      }
+    },
+    {
+      "id": "travamento",
+      "kind": "derived",
+      "steps": [
+        4
+      ],
+      "text": "Neste modelo, quando o ATP acaba, nenhuma cabeça se solta e o sarcômero trava no comprimento em que estava: acabando a 1/3 ou a 2/3 do curso, ele para em cerca de 2,02 ou 1,83 µm; acabando no início, fica em 2,2 µm.",
+      "basis": "Extrapolação do modelo, não descrita nas fontes: sem ATP a cabeça não se solta (Lehninger p. 182; Guyton PDF p. 394 e p. 427), então o modelo congela o comprimento no instante em que o ATP acaba. model.mjs: o ATP acaba em t = 12·atpEnd/3 s; lockUm = 2,2 − 0,55·atpEnd/3: atpEnd 0 → 2,2; 1 → 2,2 − 0,183333 = 2,016667; 2 → 2,2 − 0,366667 = 1,833333 µm. Depois disso, state = travado e cyclePhase = 2 (cabeça ligada)."
+    },
+    {
+      "id": "curso-z",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "O ciclo se repete até os filamentos de actina puxarem as linhas Z contra as pontas dos filamentos de miosina, ou até a carga ficar grande demais para mais tração.",
+      "basis": "Guyton, fim do passo 6 (PDF p. 394–395); «membrana Z» aqui = «linhas Z» nas outras páginas. Por isso a narração diz «com ATP até o fim, e sem uma carga grande demais para a tração». O modelo não tem carga. O Guyton introduz os passos 1–6 com «Acredita-se que a seguinte sequência de eventos seja o meio pelo qual esse efeito [Fenn] ocorra»; a ressalva é sobre a sequência explicar o efeito Fenn.",
+      "sources": [
+        "guyton-cap6-ciclo-atp"
+      ],
+      "passages": {
+        "guyton-cap6-ciclo-atp": "Assim, o processo prossegue repetidas vezes até que os filamentos de actina puxem a membrana Z contra as extremidades dos filamentos de miosina ou até que a carga no músculo se torne grande demais para que ocorra mais tração."
+      }
+    },
+    {
+      "id": "encosto-165",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "No diagrama comprimento-tensão do Guyton, as linhas Z encostam nas pontas dos filamentos de miosina quando o sarcômero chega a cerca de 1,65 micrômetro (ponto A).",
+      "basis": "Guyton, PDF p. 396. A Fig. 6.9 é modificada de Gordon, Huxley & Julian (1964), fibras isoladas de músculo estriado de vertebrado, não músculo humano. O modelo usa 1,65 µm como fim do curso (LIMITS.minUm) e mostra esse valor na telemetria quando as linhas Z encostam.",
+      "sources": [
+        "guyton-cap6-comprimento-tensao"
+      ],
+      "passages": {
+        "guyton-cap6-comprimento-tensao": "À medida que o comprimento do sarcômero diminui de 2 micrômetros para cerca de 1,65 micrômetro no ponto A, a força de contração diminui rapidamente. Nesse ponto, as duas linhas Z do sarcômero encostam nas extremidades dos filamentos de miosina."
+      }
+    },
+    {
+      "id": "preset-com-atp",
+      "kind": "simulated",
+      "steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "No cenário Com ATP, o ATP dura até o fim: no modelo, o sarcômero encurta de 2,2 até 1,65 µm e para quando as linhas Z encostam na miosina.",
+      "basis": "simModel com atpEnd = 3: lockUm = 2,2 − 0,55·3/3 = 1,65 µm, finalState = linhas-z, rótulo «até o fim». Os passos 1–3 abrem neste cenário.",
+      "when": "preset",
+      "variant": "com-atp",
+      "checks": [
+        {
+          "field": "atpEnd",
+          "eq": 3
+        },
+        {
+          "field": "finalState",
+          "eq": "linhas-z"
+        },
+        {
+          "field": "lockUm",
+          "eq": 1.65
+        },
+        {
+          "field": "atpLabel",
+          "eq": "até o fim"
+        }
+      ]
+    },
+    {
+      "id": "preset-sem-atp",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "No cenário Sem ATP, o ATP acaba no início: no modelo, o sarcômero fica travado em 2,2 µm, sem encurtar, com as cabeças presas à actina.",
+      "basis": "simModel com atpEnd = 0: o ATP acaba em t = 0; lockUm = 2,2 − 0 = 2,2 µm, finalState = travado, rótulo «acaba no início». O passo 4 abre neste cenário.",
+      "when": "preset",
+      "variant": "sem-atp",
+      "checks": [
+        {
+          "field": "atpEnd",
+          "eq": 0
+        },
+        {
+          "field": "finalState",
+          "eq": "travado"
+        },
+        {
+          "field": "lockUm",
+          "eq": 2.2
+        },
+        {
+          "field": "atpLabel",
+          "eq": "acaba no início"
+        }
+      ]
+    },
+    {
+      "id": "niveis",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "O controle «ATP dura» tem quatro níveis igualmente espaçados (o ATP acaba no início, a 1/3 ou a 2/3 do curso, ou dura até o fim); é uma escolha do modelo, e os comprimentos intermediários são interpolação linear entre 2,2 e 1,65 µm, não números das fontes.",
+      "basis": "model.mjs: atpEnd de 0 a 3, passo 1; o curso tem 0,55 µm (2,2 − 1,65); níveis 1 e 2 travam em 2,016667 e 1,833333 µm."
+    },
+    {
+      "id": "ritmo",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "O ritmo do ciclo (1 s por fase da cabeça) e a velocidade de encurtamento (o curso de 2,2 a 1,65 µm em 12 s, em ritmo constante) são ilustrativos; nenhuma fonte dá esses tempos.",
+      "basis": "model.mjs: LIMITS.cycleSeconds = 1, LIMITS.courseSeconds = 12; sarcomereUm = 2,2 − 0,55·t/12 até o ATP acabar ou chegar a 1,65 µm. Exemplo: com ATP até o fim, em t = 6 s, 2,2 − 0,275 = 1,925 µm."
+    },
+    {
+      "id": "desafio",
+      "kind": "derived",
+      "steps": [
+        4
+      ],
+      "text": "Neste modelo, o sarcômero trava depois de começar a encurtar e antes de as linhas Z encostarem na miosina só quando o ATP dura 1/3 ou 2/3 do curso: trava em cerca de 2,02 ou 1,83 µm, entre 2,2 e 1,65 µm.",
+      "basis": "lockUm = 2,2 − 0,55·atpEnd/3. atpEnd 1 → 2,016667 e atpEnd 2 → 1,833333: travado, menor que 2,2 (já encurtou) e maior que 1,65 (as linhas Z não encostaram). Vizinhos rejeitados: atpEnd 0 → 2,2 (travado sem ter encurtado) e atpEnd 3 → 1,65 com finalState = linhas-z (não trava). O desafio aceita finalState = travado e atpEnd ≥ 1, o mesmo conjunto {1, 2}.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "atpEnd",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "field": "finalState",
+          "eq": "travado"
+        },
+        {
+          "field": "lockUm",
+          "min": 1.66,
+          "max": 2.19
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "deslizamento"
+      ],
+      "narration": [
+        "sarcomero",
+        "filamentos",
+        "fino-grosso",
+        "deslizamento",
+        "banda-i",
+        "banda-a",
+        "banda-a-modelo",
+        "comprimentos",
+        "inicio-22"
+      ],
+      "callout.0": [
+        "sarcomero"
+      ]
+    },
+    {
+      "title": [
+        "pontes-actina"
+      ],
+      "narration": [
+        "pontes-actina",
+        "fino-grosso",
+        "zona-sem-cabecas",
+        "atpase",
+        "escala",
+        "sitios-supostos"
+      ],
+      "callout.0": [
+        "atpase"
+      ]
+    },
+    {
+      "title": [
+        "novo-atp",
+        "rearme",
+        "mola"
+      ],
+      "narration": [
+        "novo-atp",
+        "clivagem-apos-soltar",
+        "armada",
+        "rearme",
+        "mola"
+      ],
+      "callout.0": [
+        "armada",
+        "clivagem-apos-soltar"
+      ]
+    },
+    {
+      "title": [
+        "golpe"
+      ],
+      "narration": [
+        "ligacao",
+        "sitios-supostos",
+        "golpe",
+        "mola",
+        "adp-depois",
+        "novo-atp",
+        "pi-momento"
+      ],
+      "callout.0": [
+        "golpe"
+      ]
+    },
+    {
+      "title": [
+        "presa",
+        "rigor"
+      ],
+      "narration": [
+        "presa",
+        "rigor",
+        "travamento",
+        "preset-sem-atp",
+        "curso-z",
+        "encosto-165",
+        "preset-com-atp"
+      ],
+      "callout.0": [
+        "presa",
+        "travamento",
+        "preset-sem-atp"
+      ],
+      "prompt": [
+        "desafio",
+        "niveis"
+      ],
+      "success": [
+        "desafio"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "desafio-0",
+      "claim": "desafio",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 0
+      },
+      "accepted": false,
+      "basis": "Vizinho rejeitado. atpEnd 0: o ATP acaba em t = 0; lockUm = 2,2 − 0,55·0/3 = 2,2 µm, igual ao inicial: travou sem encurtar.",
+      "checks": [
+        {
+          "field": "atpEnd",
+          "eq": 0
+        },
+        {
+          "field": "finalState",
+          "eq": "travado"
+        },
+        {
+          "field": "lockUm",
+          "eq": 2.2
+        },
+        {
+          "field": "atpLabel",
+          "eq": "acaba no início"
+        }
+      ]
+    },
+    {
+      "id": "desafio-1",
+      "claim": "desafio",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 1
+      },
+      "accepted": true,
+      "basis": "atpEnd 1: lockUm = 2,2 − 0,55/3 = 2,2 − 0,183333 = 2,016667 µm (entre 1,65 e 2,2); travado.",
+      "checks": [
+        {
+          "field": "atpEnd",
+          "eq": 1
+        },
+        {
+          "field": "finalState",
+          "eq": "travado"
+        },
+        {
+          "field": "lockUm",
+          "eq": 2.016667
+        },
+        {
+          "field": "atpLabel",
+          "eq": "acaba a 1/3 do curso"
+        }
+      ]
+    },
+    {
+      "id": "desafio-2",
+      "claim": "desafio",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 2
+      },
+      "accepted": true,
+      "basis": "atpEnd 2: lockUm = 2,2 − 0,55·2/3 = 2,2 − 0,366667 = 1,833333 µm (entre 1,65 e 2,2); travado.",
+      "checks": [
+        {
+          "field": "atpEnd",
+          "eq": 2
+        },
+        {
+          "field": "finalState",
+          "eq": "travado"
+        },
+        {
+          "field": "lockUm",
+          "eq": 1.833333
+        },
+        {
+          "field": "atpLabel",
+          "eq": "acaba a 2/3 do curso"
+        }
+      ]
+    },
+    {
+      "id": "desafio-3",
+      "claim": "desafio",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 3
+      },
+      "accepted": false,
+      "basis": "Vizinho rejeitado. atpEnd 3: o ATP dura o curso todo; lockUm = 2,2 − 0,55 = 1,65 µm e finalState = linhas-z: não trava, as linhas Z encostam.",
+      "checks": [
+        {
+          "field": "atpEnd",
+          "eq": 3
+        },
+        {
+          "field": "finalState",
+          "eq": "linhas-z"
+        },
+        {
+          "field": "lockUm",
+          "eq": 1.65
+        },
+        {
+          "field": "atpLabel",
+          "eq": "até o fim"
+        }
+      ]
+    },
+    {
+      "id": "preset-sem",
+      "claim": "preset-sem-atp",
+      "step": 4,
+      "variant": "sem-atp",
+      "params": {
+        "atpEnd": 0
+      },
+      "accepted": false,
+      "basis": "Preset Sem ATP (atpEnd 0): lockUm = 2,2 µm, travado, rótulo «acaba no início».",
+      "checks": [
+        {
+          "field": "lockUm",
+          "eq": 2.2
+        },
+        {
+          "field": "finalState",
+          "eq": "travado"
+        },
+        {
+          "field": "atpLabel",
+          "eq": "acaba no início"
+        }
+      ]
+    },
+    {
+      "id": "preset-com",
+      "claim": "preset-com-atp",
+      "step": 4,
+      "variant": "com-atp",
+      "params": {
+        "atpEnd": 3
+      },
+      "accepted": false,
+      "basis": "Preset Com ATP (atpEnd 3): lockUm = 2,2 − 0,55 = 1,65 µm, finalState = linhas-z, rótulo «até o fim».",
+      "checks": [
+        {
+          "field": "lockUm",
+          "eq": 1.65
+        },
+        {
+          "field": "finalState",
+          "eq": "linhas-z"
+        },
+        {
+          "field": "atpLabel",
+          "eq": "até o fim"
+        }
+      ]
+    },
+    {
+      "id": "banda-a",
+      "claim": "banda-a-modelo",
+      "step": 0,
+      "variant": "com-atp",
+      "params": {
+        "atpEnd": 3
+      },
+      "basis": "bandaAUm = comprimento do filamento de miosina = 1,6 µm, sem depender do tempo nem do ATP.",
+      "checks": [
+        {
+          "field": "bandaAUm",
+          "eq": 1.6
+        }
+      ]
+    },
+    {
+      "id": "fim-0",
+      "claim": "travamento",
+      "step": 4,
+      "variant": "com-atp",
+      "params": {
+        "atpEnd": 0
+      },
+      "time": 20,
+      "accepted": false,
+      "basis": "t = 20 s, depois do curso (12 s). atpEnd 0: travado desde t = 0 em 2,2 µm; banda I = 2,2 − 1,6 = 0,6 µm; banda A 1,6.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 2.2
+        },
+        {
+          "field": "state",
+          "eq": "travado"
+        },
+        {
+          "field": "bandaIUm",
+          "eq": 0.6
+        },
+        {
+          "field": "bandaAUm",
+          "eq": 1.6
+        }
+      ]
+    },
+    {
+      "id": "fim-1",
+      "claim": "travamento",
+      "step": 4,
+      "variant": "com-atp",
+      "params": {
+        "atpEnd": 1
+      },
+      "time": 20,
+      "accepted": true,
+      "basis": "t = 20 s. atpEnd 1: o ATP acaba em t = 12/3 = 4 s, quando o sarcômero tem 2,2 − 0,55·4/12 = 2,016667 µm; fica travado aí. Banda I = 2,016667 − 1,6 = 0,416667 µm.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 2.016667
+        },
+        {
+          "field": "state",
+          "eq": "travado"
+        },
+        {
+          "field": "bandaIUm",
+          "eq": 0.416667
+        },
+        {
+          "field": "bandaAUm",
+          "eq": 1.6
+        }
+      ]
+    },
+    {
+      "id": "fim-2",
+      "claim": "travamento",
+      "step": 4,
+      "variant": "com-atp",
+      "params": {
+        "atpEnd": 2
+      },
+      "time": 20,
+      "accepted": true,
+      "basis": "t = 20 s. atpEnd 2: o ATP acaba em t = 8 s, com 2,2 − 0,55·8/12 = 1,833333 µm; travado. Banda I = 0,233333 µm.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 1.833333
+        },
+        {
+          "field": "state",
+          "eq": "travado"
+        },
+        {
+          "field": "bandaIUm",
+          "eq": 0.233333
+        },
+        {
+          "field": "bandaAUm",
+          "eq": 1.6
+        }
+      ]
+    },
+    {
+      "id": "fim-3",
+      "claim": "preset-com-atp",
+      "step": 4,
+      "variant": "com-atp",
+      "params": {
+        "atpEnd": 3
+      },
+      "time": 20,
+      "accepted": false,
+      "basis": "t = 20 s. atpEnd 3: o curso termina em t = 12 s, em 2,2 − 0,55 = 1,65 µm; state = linhas-z. Banda I = 1,65 − 1,6 = 0,05 µm.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 1.65
+        },
+        {
+          "field": "state",
+          "eq": "linhas-z"
+        },
+        {
+          "field": "bandaIUm",
+          "eq": 0.05
+        },
+        {
+          "field": "bandaAUm",
+          "eq": 1.6
+        }
+      ]
+    },
+    {
+      "id": "meio-curso",
+      "claim": "ritmo",
+      "step": 4,
+      "variant": "com-atp",
+      "params": {
+        "atpEnd": 3
+      },
+      "time": 6,
+      "accepted": false,
+      "basis": "t = 6 s, ATP até o fim: 2,2 − 0,55·6/12 = 2,2 − 0,275 = 1,925 µm, ainda encurtando.",
+      "checks": [
+        {
+          "field": "sarcomereUm",
+          "eq": 1.925
+        },
+        {
+          "field": "state",
+          "eq": "encurtando"
+        }
+      ]
+    }
+  ]
+}
