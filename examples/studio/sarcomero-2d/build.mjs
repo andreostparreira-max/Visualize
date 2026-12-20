@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { studioPage } from "../../../src/studio/director.mjs";
 import { buildMode } from "../../../scripts/lib/presentation.mjs";
-import { ABOUT, CONTROLS, STEPS_TEXT, TELEMETRY, TITLE, VARIANTS_UI } from "../sarcomero-3d/lesson.mjs";
+import { CONTROLS, STEPS_TEXT, TELEMETRY, TITLE, VARIANTS_UI } from "../sarcomero-3d/lesson.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const manifest = new URL("../../../package.json", import.meta.url);
@@ -72,7 +72,8 @@ const STEPS = STEPS_TEXT.map((s, i) => {
 
 const html = studioPage({
   title: (evidence?.draft === true ? "Draft · " : "") + TITLE,
-  about: ABOUT,
+  about: "Ciclo da ponte cruzada · ritmo ilustrativo",
+  hint: "",
   sceneId: "sarcomero-2d",
   engine: "C",
   mode: buildMode(process.argv, "studio"),

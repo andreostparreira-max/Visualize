@@ -51,9 +51,9 @@ export function mount(canvas, ctx = {}) {
       const safeDt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.1)) : 0.016;
       const locked = sim.state === "travado";
       let phase = Number.isInteger(sim.cyclePhase) ? ((sim.cyclePhase % 4) + 4) % 4 : 0;
-      // Como na lição 3D, na etapa "Golpe de força" (índice 3) o destaque vai duas fases adiante do modelo,
-      // para que a entrada da etapa já mostre a cabeça ligada/inclinada; o ciclo continua igual.
-      if (!locked && step?.step === 3) phase = (phase + 2) % 4;
+      // Etapa "Golpe de força" (índice 3): o destaque vai três fases adiante do modelo (a 3D usa dois, para a cabeça
+      // ampliada), para que a entrada da etapa (fase 0 do modelo) já acenda o nó "golpe", como diz o título; o ciclo continua igual.
+      if (!locked && step?.step === 3) phase = (phase + 3) % 4;
 
       // Só desenha "ativo" o que está no foco da etapa (armadilha 19).
       const focus = Array.isArray(step?.focus) ? step.focus : null;
@@ -61,7 +61,7 @@ export function mount(canvas, ctx = {}) {
       const isOn = (i) => (locked ? i === 2 : phase === i);
       const sub = [
         "cabeça solta da actina",
-        locked ? "ADP e Pi na cabeça" : "ADP e Pi na cabeça",
+        "ADP e Pi na cabeça",
         locked ? "presa, sem ATP" : "cabeça presa à actina",
         "inclina e puxa a actina",
       ];
@@ -110,7 +110,7 @@ export function mount(canvas, ctx = {}) {
         stage.stageNode(id, { x, y, w, h: 56, value, sublabel, state: active && on(id) ? "active" : "idle", accent });
       tile("z_esq", x0, wZ, "Linha Z", undefined, "gold", false);
       tile("i_esq", x0 + wZ, wI, "Banda I", undefined, "cobalt", true);
-      tile("bandas", x0 + wZ + wI, wA, "Banda A", `${um(sim.bandaAUm ?? 1.6)} · não muda`, "cobalt", false);
+      tile("bandas", x0 + wZ + wI, wA, "Banda A", `${um(sim.bandaAUm ?? 1.6)} · fixa neste modelo`, "cobalt", false);
       tile("i_dir", x0 + wZ + wI + wA, wI, "Banda I", undefined, "cobalt", true);
       tile("z_dir", x0 + wZ + 2 * wI + wA, wZ, "Linha Z", undefined, "gold", false);
 
