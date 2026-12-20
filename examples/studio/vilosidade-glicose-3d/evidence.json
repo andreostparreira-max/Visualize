@@ -1,0 +1,1334 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "guyton-cap66-area-vilosidades",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 66, PDF p. 3639–3641 (dobras de Kerckring, vilosidades, borda em escova; Fig. 66.6)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "87b3e00a67957ed539bb52450eed02d6b5393a77c44cb7b92d8c38b00d385ce3"
+    },
+    {
+      "id": "guyton-cap66-sodio-gradiente",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 66, PDF p. 3644–3647 (absorção de íons: sódio)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "0d428bdd89a3880219ec0514cba043c2bb2975fd9f828ce3170516f9889c2943"
+    },
+    {
+      "id": "guyton-cap66-cotransporte-glicose",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 66, PDF p. 3653–3656 (absorção de carboidratos; Fig. 66.9)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "795fedd320cd30c91304cbd25781d931f76a73a5b8e5fac3a9e56b866e153d15"
+    },
+    {
+      "id": "guyton-cap4-bomba-na-k",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 4, PDF p. 284–288 (transporte ativo primário; bomba de sódio-potássio, Fig. 4.12)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "c7bb663dacd72a9e30479d751f8014d2f7d873ab00486b8ccf75dfb0d3d792f8"
+    },
+    {
+      "id": "guyton-cap4-cotransporte",
+      "title": "Hall & Hall · Guyton & Hall Tratado de Fisiologia Médica, 14ª ed.",
+      "location": "Cap. 4, PDF p. 293–295 (transporte ativo secundário; cotransporte de sódio-glicose, Fig. 4.13)",
+      "revision": "14ª edição em português (e-book; PDF convertido de EPUB, sem paginação impressa: citado pela página do PDF)",
+      "sha256": "53176d5f98aa72c82b84eddd7db4af915cfd8683f60851338d0cc90d882eaf5e"
+    },
+    {
+      "id": "lehninger-cap11-na-k-atpase",
+      "title": "Nelson & Cox · Princípios de Bioquímica de Lehninger, 6ª ed. (Artmed, 2014)",
+      "location": "Cap. 11, seção 11.3, p. 411–412 (PDF p. 441–442), Na⁺K⁺-ATPase e legenda da Fig. 11-38",
+      "revision": "6ª edição em português, Artmed, 2014",
+      "sha256": "156a54c432b0a845a8ada81c0ffba225f3e16cda70e02e9b743f1949c20fbc92"
+    },
+    {
+      "id": "lehninger-cap11-simporte-intestino",
+      "title": "Nelson & Cox · Princípios de Bioquímica de Lehninger, 6ª ed. (Artmed, 2014)",
+      "location": "Cap. 11, seção 11.3, p. 417–418 (PDF p. 447–448), simporte Na⁺-glicose no epitélio intestinal e legenda da Fig. 11-43",
+      "revision": "6ª edição em português, Artmed, 2014",
+      "sha256": "46b7b7da2856cf6c3f7da9831ccf03d76716e6e82436ef62442c063d08e7fea3"
+    }
+  ],
+  "limits": [
+    "Ritmo ilustrativo: com a bomba funcionando, o curso inteiro dura 60 s, e depois que a bomba para o sódio de dentro sobe com constante de tempo de 10 s; não são medidas.",
+    "As porcentagens de glicose (no lúmen, na célula e no sangue) são quantidades do modelo, em % da glicose que estava no lúmen no começo do curso, e não medidas.",
+    "Os valores de sódio (cerca de 50 mEq/L na célula e normalmente cerca de 142 mEq/L no quimo) vêm do Guyton; o modelo usa esses números como exatos.",
+    "Com a bomba funcionando 0/3 do curso, ela já está parada no começo, com o sódio de dentro igual ao do quimo: o gradiente já está desfeito e nenhuma glicose entra.",
+    "A bomba parando no meio do curso é extrapolação do modelo a partir de «sem transporte de sódio, praticamente nenhuma glicose é absorvida»; o modelo não diz por que a bomba para. Depois da parada, a entrada de glicose decai com o gradiente e fica abaixo de 1% do ritmo inicial cerca de 46 s depois.",
+    "O modelo supõe que, depois que a bomba para, a glicose que já está na célula continua saindo pelo GLUT2 como antes, porque a difusão facilitada não usa o sódio; as fontes não descrevem esse cenário.",
+    "O Guyton e o Lehninger divergem sobre quantos íons sódio o SGLT1 leva por glicose (no Guyton, um sítio para o sódio e outro para a glicose; no Lehninger, dois Na⁺ por glicose); o desenho não mostra essa proporção.",
+    "O modelo ignora frutose e GLUT5, galactose em detalhe, aminoácidos, água e cloreto, as junções entre as células e a regulação hormonal; ignora também o potencial de membrana, que no Lehninger é a segunda fonte de energia do simporte, ao lado da diferença de concentração de Na⁺.",
+    "Não representa o tempo real de absorção, quanto de glicose se absorve numa refeição nem a variação entre pessoas.",
+    "Trocar o cenário ou o controle recalcula o curso desde o início do passo.",
+    "Proporções exageradas no 3D: o enterócito aparece ampliado ao lado da vilosidade, fora de escala com ela; os transportadores são muito maiores que proteínas reais; há 36 microvilosidades no corte, em vez de até 1.000 por célula; o SGLT1 aparece na membrana apical, entre as microvilosidades; a espessura das membranas é exagerada; o número, o tamanho e a velocidade das partículas são ilustrativos.",
+    "No 3D, o número de partículas de Na⁺ dentro da célula acompanha o valor de sódio do modelo, e cada glicose que passa pelo SGLT1 leva 1 ou 2 Na⁺ sorteados, sem proporção fixa.",
+    "No 3D, os capilares fazem uma alça em volta do lácteo central e um vaso aparece sob a célula, encostado nela; o texto do Guyton não localiza os capilares, e essas posições são do desenho.",
+    "No passo GLUT2 do 3D, enquanto a glicose entra, o desenho mostra a célula já no patamar de glicose que o modelo alcança em poucos segundos (cerca de 3,3% da glicose inicial); a telemetria segue o valor do instante.",
+    "No celular (360×640), no passo «Quando a bomba para», o cartão do desafio e a legenda cobrem parte da cena.",
+    "Material educativo sobre o mecanismo; não é recomendação de suplementação, dose ou conduta."
+  ],
+  "claims": [
+    {
+      "id": "vilosidade-1mm",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "Na superfície epitelial do intestino delgado, até a válvula ileocecal, há milhões de pequenas vilosidades, que se projetam cerca de 1 milímetro da superfície da mucosa.",
+      "basis": "Guyton, cap. 66, PDF p. 3640, com a ressalva «cerca de». Apoia a primeira frase da narração do passo 0. O desenho não segue essa medida: no 3D, a vilosidade e o enterócito ampliado estão em escalas diferentes, e o 2D não desenha a vilosidade (claim escala).",
+      "sources": [
+        "guyton-cap66-area-vilosidades"
+      ],
+      "passages": {
+        "guyton-cap66-area-vilosidades": "Também localizados na superfície epitelial do intestino delgado até a válvula ileocecal estão milhões de pequenas vilosidades. Essas vilosidades projetam-se cerca de 1 milímetro da superfície da mucosa"
+      }
+    },
+    {
+      "id": "vilosidade-area",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "A presença de vilosidades na superfície da mucosa aumenta a área de absorção total em mais de 10 vezes.",
+      "basis": "Guyton, cap. 66, PDF p. 3640, com a ressalva «mais de». A narração diz «aumentam a área de absorção em mais de 10 vezes». No mesmo parágrafo o Guyton dá as dobras de Kerckring (cerca de três vezes) e a borda em escova (pelo menos mais 20 vezes, claim borda-area); a lição não usa o total combinado.",
+      "sources": [
+        "guyton-cap66-area-vilosidades"
+      ],
+      "passages": {
+        "guyton-cap66-area-vilosidades": "A presença de vilosidades na superfície da mucosa aumenta a área de absorção total em mais de 10 vezes."
+      }
+    },
+    {
+      "id": "vasos",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "Na organização geral das vilosidades (Figura 66.6 A do Guyton), há um sistema vascular para a absorção de líquido e de material dissolvido no sangue portal e um vaso linfático lácteo central para a absorção na linfa.",
+      "basis": "Guyton, cap. 66, PDF p. 3641, descrevendo a Fig. 66.6 A. «Central» qualifica só o lácteo; o texto não diz onde ficam os capilares sanguíneos na vilosidade, e a lição não afirma essa posição (claim capilar-desenho). Apoia o título do passo 0, a terceira frase da narração e as chamadas «Lácteo central (linfa)» e «Capilares sanguíneos»; nesta, «capilares» nomeia os vasos do sistema vascular desenhados na cena.",
+      "sources": [
+        "guyton-cap66-area-vilosidades"
+      ],
+      "passages": {
+        "guyton-cap66-area-vilosidades": "A Figura 66.6 A mostra, em seção transversa, a organização geral das vilosidades, enfatizando (1) o arranjo vantajoso do sistema vascular para absorção de líquido e material dissolvido no sangue portal e (2) o arranjo do vaso linfático lácteo central para absorção na linfa."
+      }
+    },
+    {
+      "id": "enterocitos",
+      "kind": "derived",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Os enterócitos são as células epiteliais intestinais que cobrem a vilosidade: o Guyton descreve cada célula epitelial intestinal de cada vilosidade e, ao comentar a Figura 66.7, a micrografia das microvilosidades dessas células, fala da «membrana de enterócitos».",
+      "basis": "Inferência de duas frases do Guyton, cap. 66: «cada célula epitelial intestinal em cada vilosidade é caracterizada por uma borda em escova» (PDF p. 3640, claim microvilosidades), seguida de «Essas microvilosidades são mostradas na micrografia eletrônica da Figura 66.7», e a frase citada aqui (PDF p. 3641), em que a Fig. 66.7 mostra porções da «membrana de enterócitos». O Guyton não escreve literalmente «enterócito = célula epitelial intestinal»; a equivalência é da lição. Apoia «Cada vilosidade é coberta de enterócitos, as células epiteliais intestinais» (passo 0) e «a membrana apical do enterócito» (passo 1).",
+      "sources": [
+        "guyton-cap66-area-vilosidades"
+      ],
+      "passages": {
+        "guyton-cap66-area-vilosidades": "A Figura 66.6 B mostra uma seção transversa da vilosidade, e a Figura 66.7 mostra muitas pequenas vesículas pinocíticas, que são porções pinocíticas da membrana de enterócitos dobrada formando vesículas de líquidos absorvidos que foram presos."
+      }
+    },
+    {
+      "id": "microvilosidades",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Cada célula epitelial intestinal de cada vilosidade tem uma borda em escova de até 1.000 microvilosidades, com 1 micrômetro de comprimento e 0,1 micrômetro de diâmetro, que se projetam para o quimo intestinal; no Lehninger, a superfície apical da célula epitelial intestinal é coberta de microvilosidades, projeções finas e longas da membrana plasmática.",
+      "basis": "Guyton, cap. 66, PDF p. 3640, e Lehninger, p. 417 (PDF p. 447). «Até» é um teto, não uma média: em outra página (PDF p. 3630) o Guyton fala em «centenas de microvilosidades» por célula, e a lição mantém o «até». «Membrana apical» e «voltada para o lúmen» na narração vêm da superfície apical coberta de microvilosidades (Lehninger) e das microvilosidades que se projetam para o quimo (Guyton). Apoia a chamada «Microvilosidades: 1 µm × 0,1 µm» e a chamada «Membrana apical»; no passo 0, apoia que há células epiteliais intestinais em cada vilosidade. O desenho mostra bem menos microvilosidades (claim escala).",
+      "sources": [
+        "guyton-cap66-area-vilosidades",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-area-vilosidades": "cada célula epitelial intestinal em cada vilosidade é caracterizada por uma borda em escova, consistindo em até 1.000 microvilosidades com 1 micrômetro de comprimento e 0,1 micrômetro de diâmetro e que se projetam para o quimo intestinal.",
+        "lehninger-cap11-simporte-intestino": "A superfície apical da célula epitelial intestinal é coberta com microvilosidades, projeções finas e longas da membrana plasmática que aumentam muito a área da superfície exposta ao conteúdo intestinal."
+      }
+    },
+    {
+      "id": "borda-area",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "A borda em escova aumenta a área de superfície exposta aos materiais intestinais em pelo menos mais 20 vezes; no Lehninger, as microvilosidades aumentam muito a área da superfície exposta ao conteúdo intestinal.",
+      "basis": "Guyton, cap. 66, PDF p. 3640, com a ressalva «pelo menos»; Lehninger, p. 417 (PDF p. 447), sem número. A narração diz «aumenta a área exposta ao conteúdo intestinal em pelo menos mais 20 vezes». Apoia o título do passo 1.",
+      "sources": [
+        "guyton-cap66-area-vilosidades",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-area-vilosidades": "Essa borda em escova aumenta a área de superfície exposta aos materiais intestinais em pelo menos mais 20 vezes.",
+        "lehninger-cap11-simporte-intestino": "A superfície apical da célula epitelial intestinal é coberta com microvilosidades, projeções finas e longas da membrana plasmática que aumentam muito a área da superfície exposta ao conteúdo intestinal."
+      }
+    },
+    {
+      "id": "bomba-basolateral",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "No epitélio intestinal, os cotransportadores de sódio da borda em escova, entre eles o SGLT1, fornecem uma absorção ativa secundária de glicose e aminoácidos, alimentados pela bomba ativa de sódio-potássio, a Na⁺/K⁺ ATPase da membrana basolateral.",
+      "basis": "Guyton, cap. 66, PDF p. 3647. «Eles», no trecho, são os transportadores da borda em escova listados na frase anterior: o SGLT1, os cotransportadores de aminoácidos de sódio e o trocador Na⁺/H⁺. Apoia «Na membrana basolateral, a bomba de sódio e potássio, a Na⁺/K⁺-ATPase» (passo 2) e «a energia vem do gradiente de sódio criado pela bomba» (passo 3).",
+      "sources": [
+        "guyton-cap66-sodio-gradiente"
+      ],
+      "passages": {
+        "guyton-cap66-sodio-gradiente": "Ao mesmo tempo, eles também fornecem uma absorção ativa secundária de glicose e aminoácidos, alimentados pela bomba ativa de sódio-potássio Na+/K+ ATPase na membrana basolateral."
+      }
+    },
+    {
+      "id": "bomba-na-k",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "A bomba de sódio-potássio (Na⁺/K⁺) é um transportador que bombeia íons sódio para fora através da membrana celular de todas as células e, ao mesmo tempo, bombeia íons potássio de fora para dentro.",
+      "basis": "Guyton, cap. 4, PDF p. 286, no trecho sobre transporte ativo primário. Apoia «tira sódio da célula e põe potássio».",
+      "sources": [
+        "guyton-cap4-bomba-na-k"
+      ],
+      "passages": {
+        "guyton-cap4-bomba-na-k": "O mecanismo de transporte ativo que foi estudado em maiores detalhes é a bomba de sódio-potássio (Na+/K+), um transportador que bombeia íons sódio para fora através da membrana celular de todas as células e, ao mesmo tempo, bombeia íons potássio de fora para dentro."
+      }
+    },
+    {
+      "id": "bomba-atp",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "Na bomba de sódio-potássio, quando dois íons potássio se ligam no exterior da proteína transportadora e três íons sódio se ligam no interior, a função ATPase da proteína é ativada e cliva uma molécula de ATP em difosfato de adenosina (ADP), liberando energia de uma ligação fosfato de alta energia.",
+      "basis": "Guyton, cap. 4, PDF p. 287, texto sem ressalva sob a Fig. 4.12, cuja legenda diz «Mecanismo postulado da bomba de sódio-potássio». A frase seguinte do Guyton (cap. 4, PDF p. 287) diz que «acredita-se» que a energia liberada pela clivagem do ATP mude a conformação da proteína, «expulsando três íons sódio para fora e dois íons potássio para dentro»; por causa dessa ressalva, a direção e a contagem por ATP ficam apoiadas no Lehninger (claim bomba-lehninger), sem ressalva. Apoia que a bomba gasta ATP.",
+      "sources": [
+        "guyton-cap4-bomba-na-k"
+      ],
+      "passages": {
+        "guyton-cap4-bomba-na-k": "Quando dois íons potássio se ligam no exterior da proteína transportadora e três íons sódio se ligam no interior, a função ATPase da proteína é ativada. A ativação da função ATPase leva à clivagem de uma molécula de ATP, dividindo-a em difosfato de adenosina (ADP) e liberando energia de uma ligação fosfato de alta energia."
+      }
+    },
+    {
+      "id": "bomba-lehninger",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "No Lehninger, a Na⁺K⁺-ATPase mantém baixa a concentração de Na⁺ e alta a de K⁺ na célula, em relação ao fluido extracelular: para cada molécula de ATP convertida em ADP e Pi, o transportador desloca dois íons K⁺ para dentro e três íons Na⁺ para fora através da membrana plasmática.",
+      "basis": "Lehninger, cap. 11, p. 411–412 (PDF p. 441–442), texto expositivo sem ressalva, sobre células animais em geral; a Fig. 11-43 (p. 417) põe a Na⁺K⁺-ATPase na superfície basal da célula epitelial intestinal. A segunda frase atravessa a quebra de página («o trans-» na p. 411, «portador» na p. 412): no snapshot ela foi religada e os blocos de figura que a extração punha no meio foram movidos para o fim do arquivo, rotulados «[BLOCO REALOCADO]»; o trecho citado não inclui nenhum desses blocos. A legenda da Fig. 11-38 (p. 412) repete: três Na⁺ para fora para cada dois K⁺ para dentro. A chamada «Bomba: 3 Na⁺ saem, 2 K⁺ entram» diz o mesmo em algarismos (3 Na⁺ para fora e 2 K⁺ para dentro por ATP). No 3D, as partículas da bomba saem em grupos de 3 Na⁺ e entram em grupos de 2 K⁺ a cada ciclo. Apoia o título do passo 2 e a chamada «Na⁺ baixo dentro da célula».",
+      "sources": [
+        "lehninger-cap11-na-k-atpase"
+      ],
+      "passages": {
+        "lehninger-cap11-na-k-atpase": "A Na⁺K⁺-ATPase é responsável por manter baixa a concentração de Na⁺ e alta a de K⁺ na célula, em relação ao fluido extracelular (Figura 11-38). Para cada molécula de ATP convertida a ADP e Pi, o transportador desloca dois íons K⁺ para dentro e três íons Na⁺ para fora através da membrana plasmática."
+      }
+    },
+    {
+      "id": "sodio-50-142",
+      "kind": "sourced",
+      "steps": [
+        2,
+        5
+      ],
+      "text": "O transporte ativo de sódio através das membranas basolaterais reduz a concentração de sódio dentro da célula epitelial intestinal a um valor baixo, cerca de 50 mEq/L; a concentração de sódio no quimo é normalmente de cerca de 142 mEq/L, quase igual à do plasma.",
+      "basis": "Guyton, cap. 66, PDF p. 3645–3646 (absorção de sódio pelo epitélio intestinal; «mEq/ℓ» no original). Os dois valores são aproximados («cerca de»), e o do quimo vale «normalmente»; a narração mantém as duas ressalvas. O Lehninger usa outros valores, 12 mM dentro e 145 mM fora, só como dados de um problema resolvido (p. 417); a lição não os usa. O modelo usa 50 e 142 como exatos (claim modelo-sodio).",
+      "sources": [
+        "guyton-cap66-sodio-gradiente"
+      ],
+      "passages": {
+        "guyton-cap66-sodio-gradiente": "O transporte ativo de sódio através das membranas basolaterais da célula reduz a concentração de sódio dentro da célula a um valor baixo (cerca de 50 mEq/ℓ). Como a concentração de sódio no quimo é normalmente de cerca de 142 mEq/ℓ (ou seja, quase igual à do plasma)"
+      }
+    },
+    {
+      "id": "modelo-sodio",
+      "kind": "derived",
+      "steps": [
+        2,
+        5
+      ],
+      "text": "Neste modelo, os valores aproximados do Guyton viram números exatos: o sódio do quimo fica sempre em 142 mEq/L, e o de dentro da célula fica em 50 mEq/L enquanto a bomba funciona.",
+      "basis": "model.mjs: LIMITS.naOutMEq = 142 e LIMITS.naInPumpMEq = 50; naInMEq = 142 − (142 − 50)·gradiente = 142 − 92·gradiente. Com a bomba funcionando, gradiente = 1 e naInMEq = 142 − 92 = 50; com a bomba parada desde o início, gradiente = 0 e naInMEq = 142. A telemetria mostra «Sódio dentro: … mEq/L (modelo)».",
+      "sources": [
+        "guyton-cap66-sodio-gradiente"
+      ],
+      "passages": {
+        "guyton-cap66-sodio-gradiente": "O transporte ativo de sódio através das membranas basolaterais da célula reduz a concentração de sódio dentro da célula a um valor baixo (cerca de 50 mEq/ℓ). Como a concentração de sódio no quimo é normalmente de cerca de 142 mEq/ℓ (ou seja, quase igual à do plasma)"
+      },
+      "checks": [
+        {
+          "field": "naOutMEq",
+          "eq": 142
+        }
+      ]
+    },
+    {
+      "id": "forca-da-bomba",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "Segundo o Guyton, é o transporte ativo inicial de sódio através das membranas basolaterais das células epiteliais intestinais que fornece a força para mover a glicose também através das membranas; no Lehninger, a Na⁺K⁺-ATPase continua a bombear Na⁺ para fora para manter o gradiente de Na⁺ que impulsiona a captação de glicose.",
+      "basis": "Guyton, cap. 66, PDF p. 3655 (o original diz «a força eventual», isto é, a força que, no fim, move a glicose), e Lehninger, legenda da Fig. 11-43 (p. 417). Apoia «ela cria o gradiente de sódio» (passo 2) e «a energia vem do gradiente de sódio criado pela bomba» (passo 3).",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Para resumir, é o transporte ativo inicial de sódio através das membranas basolaterais das células epiteliais intestinais que fornece a força eventual para mover a glicose também através das membranas.",
+        "lehninger-cap11-simporte-intestino": "Ela se desloca ao longo da célula para a superfície basal, onde passa para o sangue via GLUT2, um uniportador passivo de glicose. A Na⁺K⁺-ATPase continua a bombear Na⁺ para fora para manter o gradiente de Na⁺ que impulsiona a captação de glicose."
+      }
+    },
+    {
+      "id": "bomba-sem-glicose",
+      "kind": "derived",
+      "steps": [
+        2,
+        4
+      ],
+      "text": "A bomba não move glicose: nas duas fontes, ela bombeia sódio (e potássio) e mantém o gradiente de sódio, e a glicose atravessa as membranas por outros transportadores, o SGLT1 na borda em escova e o GLUT2 na membrana basolateral.",
+      "basis": "Inferência, não frase das fontes. O Guyton (cap. 66, PDF p. 3655) diz que o transporte ativo de sódio pelas membranas basolaterais fornece a força para mover a glicose, e descreve a glicose entrando pelo SGLT1 e saindo pelo GLUT2 (PDF p. 3654–3655). O Lehninger (legenda da Fig. 11-43, p. 417) diz que a glicose passa para o sangue via GLUT2 e que a Na⁺K⁺-ATPase bombeia Na⁺ para manter o gradiente que impulsiona a captação de glicose. Nenhuma das fontes diz literalmente «a bomba não move glicose». No desenho, nenhuma partícula nem tubo de glicose passa pela bomba. Apoia «A bomba não move glicose» (passo 2) e «A glicose sai por ele, e não pela bomba» (passo 4).",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Para resumir, é o transporte ativo inicial de sódio através das membranas basolaterais das células epiteliais intestinais que fornece a força eventual para mover a glicose também através das membranas.",
+        "lehninger-cap11-simporte-intestino": "Ela se desloca ao longo da célula para a superfície basal, onde passa para o sangue via GLUT2, um uniportador passivo de glicose. A Na⁺K⁺-ATPase continua a bombear Na⁺ para fora para manter o gradiente de Na⁺ que impulsiona a captação de glicose."
+      }
+    },
+    {
+      "id": "cotransporte",
+      "kind": "sourced",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "A glicose é transportada por um mecanismo de cotransporte com o sódio; no Lehninger, simportadores Na⁺-glicose na membrana plasmática apical captam a glicose do intestino num processo impulsionado pelo fluxo «morro abaixo» do Na⁺.",
+      "basis": "Guyton, cap. 66, PDF p. 3654, e Lehninger, p. 417 (PDF p. 447); o trecho do Lehninger para antes da equação do simporte, que está no claim sodio-por-glicose. Apoia a entrada da glicose do lúmen na célula («a glicose vai do lúmen até o sangue», passo 0) e a chamada «Glicose no lúmen» (passo 3).",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "A glicose é transportada por um mecanismo de cotransporte com o sódio.",
+        "lehninger-cap11-simporte-intestino": "Simportadores Na⁺-glicose na membrana plasmática apical captam a glicose do intestino em um processo impulsionado pelo fluxo “morro abaixo” do Na⁺"
+      }
+    },
+    {
+      "id": "sglt1-juntos",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "Segundo o Guyton, o sódio se combina com o SGLT1, que não transporta sódio para o interior da célula até também se combinar com a glicose; a glicose intestinal se combina ao mesmo tempo com o SGLT1, e o sódio e a glicose são transportados juntos para o interior da célula.",
+      "basis": "Guyton, cap. 66, PDF p. 3654. O trecho diz «um íon sódio»; a contagem de sódio por glicose fica no claim sodio-por-glicose, porque os livros divergem. Apoia o título do passo 3, «o sódio se liga ao SGLT1, que só o leva para dentro quando também se liga à glicose; os dois entram juntos» e a chamada «SGLT1: Na⁺ e glicose juntos».",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Ou seja, um íon sódio se combina com uma proteína de transporte, o SGLT1, que não transportará sódio para o interior da célula até que o SGLT1 também se combine com a glicose. A glicose intestinal também se combina simultaneamente com o SGLT1, e tanto o íon sódio quanto a molécula de glicose são transportados juntos para o interior da célula."
+      }
+    },
+    {
+      "id": "a-favor",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "Como o sódio no quimo é normalmente de cerca de 142 mEq/L, o sódio desce um gradiente eletroquímico acentuado do quimo, pela borda em escova da célula epitelial, até o citoplasma; no Lehninger, nas células epiteliais do intestino, a glicose é acumulada por simporte com Na⁺, a favor do gradiente de Na⁺ estabelecido pela Na⁺K⁺-ATPase da membrana plasmática.",
+      "basis": "Guyton, cap. 66, PDF p. 3646 («esse gradiente», no original, é o de cerca de 142 mEq/L no quimo contra cerca de 50 mEq/L na célula, claim sodio-50-142), e Lehninger, p. 417 (PDF p. 447). Apoia «a favor do gradiente de sódio».",
+      "sources": [
+        "guyton-cap66-sodio-gradiente",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-sodio-gradiente": "Como a concentração de sódio no quimo é normalmente de cerca de 142 mEq/ℓ (ou seja, quase igual à do plasma), o sódio desce esse gradiente eletroquímico acentuado do quimo pela borda em escova da célula epitelial para o citoplasma da célula epitelial.",
+        "lehninger-cap11-simporte-intestino": "Em células epiteliais do intestino, a glicose e certos aminoácidos são acumulados por simporte com Na⁺, a favor do gradiente de Na⁺ estabelecido pela Na⁺K⁺-ATPase da membrana plasmática (Figura 11-43)."
+      }
+    },
+    {
+      "id": "secundario",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "A diminuição do sódio dentro das células faz o sódio do lúmen intestinal entrar pela borda em escova das células epiteliais por um processo de transporte ativo secundário; e o cotransporte, em que, sob condições apropriadas, a energia de difusão do sódio puxa outras substâncias junto com ele através da membrana, é uma forma de transporte ativo secundário.",
+      "basis": "Guyton, cap. 66, PDF p. 3654 (segunda etapa do transporte de sódio e glicose), e cap. 4, PDF p. 293 (definição de cotransporte, com a condição «sob condições apropriadas» mantida no texto). Apoia «Na borda em escova» e «É um transporte ativo secundário».",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose",
+        "guyton-cap4-cotransporte"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Segundo, uma diminuição do sódio dentro das células faz com que o sódio do lúmen intestinal se mova através da borda em escova das células epiteliais para o interior das células por um processo de transporte ativo secundário.",
+        "guyton-cap4-cotransporte": "Sob condições apropriadas, essa energia de difusão do sódio pode puxar outras substâncias junto com o sódio através da membrana celular. Esse fenômeno, denominado cotransporte, é uma forma de transporte ativo secundário."
+      }
+    },
+    {
+      "id": "sodio-por-glicose",
+      "kind": "disputed",
+      "steps": [
+        3
+      ],
+      "text": "Os livros divergem sobre quantos íons sódio entram com cada glicose. No Guyton, a proteína transportadora de sódio-glicose tem dois sítios de ligação no lado externo, um para o sódio e outro para a glicose, ou seja, um sódio por glicose. No Lehninger, o simporte Na⁺-glicose do intestino é 2Na⁺fora + glicosefora → 2Na⁺dentro + glicosedentro, ou seja, dois sódios por glicose.",
+      "basis": "Guyton, cap. 4, PDF p. 294 (Fig. 4.13, cotransportador de sódio-glicose; na p. 295 o Guyton diz que esses cotransportadores são especialmente importantes nas células epiteliais renais e intestinais); no cap. 66 (PDF p. 3654), «um íon sódio se combina» com o SGLT1. O Guyton não escreve um número para a razão: «um sódio por glicose» é a leitura de um sítio para cada um. Lehninger, p. 417 (PDF p. 447), equação do simporte no texto expositivo; o problema resolvido 11-3 (p. 418) usa «dois íons Na⁺ … para cada glicose». A narração só diz que os livros divergem e manda o aluno às Evidências, sem dar o número. O desenho não fixa a proporção (claim sglt1-desenho).",
+      "sources": [
+        "guyton-cap4-cotransporte",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap4-cotransporte": "Observe que a proteína transportadora tem dois sítios de ligação em seu lado externo, um para o sódio e outro para a glicose.",
+        "lehninger-cap11-simporte-intestino": "Simportadores Na⁺-glicose na membrana plasmática apical captam a glicose do intestino em um processo impulsionado pelo fluxo “morro abaixo” do Na⁺: 2Na⁺fora + glicosefora → 2Na⁺dentro + glicosedentro"
+      }
+    },
+    {
+      "id": "glut2",
+      "kind": "sourced",
+      "steps": [
+        0,
+        4
+      ],
+      "text": "Dentro da célula epitelial, outra proteína de transporte, o transportador de glicose 2 (GLUT2), facilita a difusão da glicose através da membrana basolateral da célula para o espaço paracelular e, então, para o sangue; no Lehninger, a glicose é transferida da célula para o sangue por transporte passivo, pelo GLUT2 da superfície basal.",
+      "basis": "Guyton, cap. 66, PDF p. 3654–3655, e Lehninger, p. 418 (PDF p. 448). Apoia o título do passo 4, a primeira frase da narração, as chamadas «GLUT2» e «Membrana basolateral» e, no passo 0, a saída da glicose para o sangue («a glicose vai do lúmen até o sangue»).",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Uma vez dentro da célula epitelial, outra proteína de transporte, o transportador de glicose 2 (GLUT2) facilita a difusão da glicose através da membrana basolateral da célula para o espaço paracelular e, então, para o sangue",
+        "lehninger-cap11-simporte-intestino": "ela é simultaneamente transferida da célula para o sangue por transporte passivo por meio do transportador de glicose (GLUT2) na superfície basal (Figura 11-43)."
+      }
+    },
+    {
+      "id": "glut2-uniporte",
+      "kind": "derived",
+      "steps": [
+        4
+      ],
+      "text": "O GLUT2 é um uniportador passivo de glicose: leva só a glicose, sem o sódio, e não gasta ATP.",
+      "basis": "O Lehninger (legenda da Fig. 11-43, p. 417) chama o GLUT2 de «uniportador passivo de glicose», e o Guyton (cap. 66, PDF p. 3654) diz que o GLUT2 facilita a difusão da glicose (claim glut2). «Não leva sódio» e «não gasta ATP» são a leitura de «uniportador» (transporta um só soluto) e de «passivo»: no Guyton (cap. 4, PDF p. 285), a proteína do transporte ativo difere da proteína da difusão facilitada por transmitir energia à substância transportada. Nenhuma das fontes escreve literalmente «não gasta ATP».",
+      "sources": [
+        "lehninger-cap11-simporte-intestino",
+        "guyton-cap4-bomba-na-k"
+      ],
+      "passages": {
+        "lehninger-cap11-simporte-intestino": "Ela se desloca ao longo da célula para a superfície basal, onde passa para o sangue via GLUT2, um uniportador passivo de glicose. A Na⁺K⁺-ATPase continua a bombear Na⁺ para fora para manter o gradiente de Na⁺ que impulsiona a captação de glicose.",
+        "guyton-cap4-bomba-na-k": "No entanto, no transporte ativo, a proteína transportadora funciona de maneira diferente do transportador na difusão facilitada porque ela é capaz de transmitir energia à substância transportada para movê-la contra o gradiente eletroquímico."
+      }
+    },
+    {
+      "id": "sem-sodio",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "Na ausência de transporte de sódio através da membrana intestinal, praticamente nenhuma glicose pode ser absorvida, porque a absorção de glicose ocorre num modo de cotransporte com transporte ativo de sódio.",
+      "basis": "Guyton, cap. 66, PDF p. 3654, com o «praticamente» mantido na narração («Segundo o Guyton, sem transporte de sódio praticamente nenhuma glicose pode ser absorvida»). A parada da bomba no meio do curso é extrapolação do modelo a partir desta frase (claim parada-modelo).",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Na ausência de transporte de sódio através da membrana intestinal, praticamente nenhuma glicose pode ser absorvida, porque a absorção de glicose ocorre em um modo de cotransporte com transporte ativo de sódio"
+      }
+    },
+    {
+      "id": "parada-modelo",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "Neste modelo, quando a bomba para, o gradiente de sódio decai com constante de tempo de 10 s: o sódio de dentro sobe de 50 em direção aos 142 mEq/L do quimo, e a entrada de glicose, proporcional ao gradiente, cai até perto de zero, com glicose ainda no lúmen. Com a bomba parada desde o início, o gradiente já é zero e nenhuma glicose entra.",
+      "basis": "Extrapolação do modelo, não descrita nas fontes: o Guyton diz que sem transporte de sódio praticamente nenhuma glicose é absorvida, e o Lehninger, que a Na⁺K⁺-ATPase continua a bombear Na⁺ para manter o gradiente que impulsiona a captação de glicose; nenhum dos dois descreve a bomba parando. model.mjs: a bomba para em tStop = (nível/3)·60 s (nível 3: nunca para); depois, gradiente = e^(−(t − tStop)/10) e naInMEq = 142 − 92·gradiente; a entrada é (100/60)·gradiente em % por s. Nível 1 (tStop = 20 s): em t = 40 s, gradiente = e^(−2) = 0,1353, naInMEq = 142 − 92·0,1353 = 129,55 e lúmen = 100 − (100/60)·(20 + 10·(1 − 0,1353)) = 52,26%; no fim, entra (100/60)·(20 + 10) = 50% e o lúmen fica com 50%. Nível 2 (tStop = 40 s): entra (100/60)·(40 + 10) = 83,33% e o lúmen fica com 16,67%. Um minuto depois da parada, o gradiente é e^(−6) ≈ 0,0025 do inicial: «cai até zero», na narração, é esse decaimento. Nível 0: gradiente = 0 e naInMEq = 142 desde t = 0.",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Na ausência de transporte de sódio através da membrana intestinal, praticamente nenhuma glicose pode ser absorvida, porque a absorção de glicose ocorre em um modo de cotransporte com transporte ativo de sódio",
+        "lehninger-cap11-simporte-intestino": "Ela se desloca ao longo da célula para a superfície basal, onde passa para o sangue via GLUT2, um uniportador passivo de glicose. A Na⁺K⁺-ATPase continua a bombear Na⁺ para fora para manter o gradiente de Na⁺ que impulsiona a captação de glicose."
+      }
+    },
+    {
+      "id": "glut2-continua",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "Neste modelo, depois que a bomba para, a glicose que já está na célula continua saindo pelo GLUT2 para o sangue, porque o GLUT2 faz difusão facilitada, sem o sódio; no fim, toda a glicose que entrou na célula chega ao sangue.",
+      "basis": "Inferência a partir da difusão facilitada pelo GLUT2 (Guyton, cap. 66, PDF p. 3654–3655) e do transporte passivo pelo GLUT2 (Lehninger, p. 418); as fontes não descrevem o que acontece depois que a bomba para. model.mjs: a célula perde 0,5 do seu conteúdo por segundo pelo GLUT2 (GLUT2_PER_SECOND, ilustrativo), com ou sem bomba; sangue = 100 − lúmen − célula. Nível 1: em t = 20 s, quando a bomba para, célula = (100/60)/0,5·(1 − e^(−10)) = 3,333% e sangue = 100 − 66,667 − 3,333 = 30,00%; em t = 30 s, célula = 1,527% e sangue = 42,34%; em t = 80 s, célula = 0,010% e sangue = 49,95%, perto dos 50% finais (finalBloodPct = glicose que entrou).",
+      "sources": [
+        "guyton-cap66-cotransporte-glicose",
+        "lehninger-cap11-simporte-intestino"
+      ],
+      "passages": {
+        "guyton-cap66-cotransporte-glicose": "Uma vez dentro da célula epitelial, outra proteína de transporte, o transportador de glicose 2 (GLUT2) facilita a difusão da glicose através da membrana basolateral da célula para o espaço paracelular e, então, para o sangue",
+        "lehninger-cap11-simporte-intestino": "ela é simultaneamente transferida da célula para o sangue por transporte passivo por meio do transportador de glicose (GLUT2) na superfície basal (Figura 11-43)."
+      }
+    },
+    {
+      "id": "preset-bomba-ativa",
+      "kind": "simulated",
+      "steps": [
+        2,
+        3,
+        4
+      ],
+      "text": "No cenário Bomba ativa, a bomba funciona o curso todo: no modelo, o sódio de dentro fica em 50 mEq/L, o lúmen esvazia e toda a glicose chega ao sangue (100%).",
+      "basis": "simModel com pumpLevel = 3: a bomba nunca para (tStop = ∞), gradiente = 1, naInMEq = 142 − 92 = 50; o lúmen esvazia em t = 60 s; finalBloodPct = 100, finalState = lumen-vazio, rótulo «Bomba funciona o curso todo». Os passos 2 a 4 abrem neste cenário.",
+      "when": "preset",
+      "variant": "bomba-ativa",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 3
+        },
+        {
+          "field": "naInMEq",
+          "eq": 50
+        },
+        {
+          "field": "finalState",
+          "eq": "lumen-vazio"
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 100
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba funciona o curso todo"
+        }
+      ]
+    },
+    {
+      "id": "preset-bomba-parada",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "No cenário Bomba parada, a bomba já está parada no começo: no modelo, o sódio de dentro está em 142 mEq/L, igual ao do quimo, o gradiente é zero e nenhuma glicose entra (0% no sangue).",
+      "basis": "simModel com pumpLevel = 0: tStop = 0, gradiente = 0 desde t = 0, naInMEq = 142 − 92·0 = 142; a entrada acumulada é 0, então finalBloodPct = 0 e finalState = parada; rótulo «Bomba parada desde o início». O passo 5 abre neste cenário.",
+      "when": "preset",
+      "variant": "bomba-parada",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 0
+        },
+        {
+          "field": "naInMEq",
+          "eq": 142
+        },
+        {
+          "field": "gradient",
+          "eq": 0
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 0
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba parada desde o início"
+        }
+      ]
+    },
+    {
+      "id": "desafio",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "Neste modelo, a bomba para depois de alguma glicose entrar na célula e antes de o lúmen esvaziar só quando funciona 1/3 ou 2/3 do curso: então chegam ao sangue 50% ou cerca de 83% da glicose, e o resto fica no lúmen.",
+      "basis": "Entrada final = (100/60)·(tStop + 10), com tStop = 20 s no nível 1 e 40 s no nível 2: 50 e 83,33% (menos de 100, então o lúmen não esvazia, e mais de 0, então alguma glicose entrou; toda a que entra chega ao sangue, claim glut2-continua). Vizinhos rejeitados: nível 0 → a bomba já está parada no começo e nenhuma glicose entra (finalBloodPct = 0); nível 3 → a bomba nunca para e o lúmen esvazia (finalState = lumen-vazio, finalBloodPct = 100). O desafio aceita finalState = parada e finalBloodPct > 0, o mesmo conjunto {1, 2}.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "finalBloodPct",
+          "min": 1,
+          "max": 99
+        }
+      ]
+    },
+    {
+      "id": "niveis",
+      "kind": "illustrative",
+      "steps": [
+        5
+      ],
+      "text": "O controle «Bomba funciona» tem quatro níveis igualmente espaçados: 0/3 (parada desde o início), 1/3 e 2/3 do curso (a bomba para em 20 ou 40 s) e 3/3 (funciona o curso todo, sem parar). O curso é o tempo que o lúmen leva para esvaziar com a bomba funcionando; os níveis são escolha do modelo.",
+      "basis": "model.mjs: pumpLevel de 0 a 3, passo 1; tStop = (pumpLevel/3)·60 s para os níveis 0 a 2 (0, 20 e 40 s) e nenhum tStop no nível 3. Rótulos: «Bomba parada desde o início», «Bomba para a 1/3 do curso», «Bomba para a 2/3 do curso», «Bomba funciona o curso todo»."
+    },
+    {
+      "id": "percentuais",
+      "kind": "illustrative",
+      "steps": [
+        3,
+        4,
+        5
+      ],
+      "text": "As porcentagens de glicose no lúmen, na célula e no sangue são quantidades do modelo, em % da glicose que estava no lúmen no começo do curso; não são medidas e não dizem quanto de glicose se absorve numa refeição.",
+      "basis": "model.mjs: lumenPct + cellPct + bloodPct = 100 em todo instante; as taxas (entrada de 100/60 % por s com gradiente 1, saída pelo GLUT2 de 0,5 do conteúdo da célula por s) são ilustrativas. A telemetria mostra «Glicose no lúmen» e «Glicose no sangue» em %."
+    },
+    {
+      "id": "ritmo",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "O ritmo no tempo é ilustrativo: com a bomba funcionando, o curso inteiro dura 60 s, e depois que a bomba para o sódio de dentro sobe com constante de tempo de 10 s. Nenhuma fonte dá esses tempos.",
+      "basis": "model.mjs: LIMITS.courseSeconds = 60 e LIMITS.naRiseSeconds = 10. Exemplo: com a bomba funcionando o curso todo, em t = 30 s o lúmen tem 100 − 100·30/60 = 50% e o sódio de dentro, 50 mEq/L; em t = 60 s o lúmen esvazia."
+    },
+    {
+      "id": "escala",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "O desenho 3D não está em escala: o enterócito aparece ampliado ao lado da vilosidade, fora de escala com ela; os transportadores são muito maiores que proteínas reais; há 36 microvilosidades no corte, em vez de até 1.000 por célula; o SGLT1 aparece na membrana apical, entre as microvilosidades; a espessura das membranas é exagerada; e o número, o tamanho e a velocidade das partículas são ilustrativos.",
+      "basis": "scene.mjs (cabeçalho VERIFIED_ARCHITECTURE): enterócito ampliado ao lado da vilosidade, porque as duas escalas não cabem numa cena; 36 microvilosidades com a razão 10:1 entre comprimento e diâmetro (1 µm × 0,1 µm no Guyton); membranas com espessura exagerada. O número de partículas de Na⁺ na célula acompanha o valor de sódio do modelo (16 partículas = 142 mEq/L). Apoia «O desenho mostra um enterócito fora de escala» (passo 0) e «O desenho mostra bem menos microvilosidades» (passo 1)."
+    },
+    {
+      "id": "capilar-desenho",
+      "kind": "illustrative",
+      "steps": [
+        0
+      ],
+      "text": "No 3D, a posição dos capilares sanguíneos é do desenho: na vilosidade eles fazem uma alça em volta do lácteo central, e sob o enterócito ampliado aparece um vaso encostado na célula. O texto do Guyton fala só de um sistema vascular para o sangue portal e não diz onde ficam os capilares.",
+      "basis": "scene.mjs: partes «vilosidade» (lácteo no eixo) e «capilar» (alça em volta do lácteo e vaso sob a célula). A alça segue o desenho da Fig. 66.6 do Guyton, mas o texto citado (claim vasos) só localiza o lácteo («central»); por isso nenhuma frase da lição diz onde ficam os capilares."
+    },
+    {
+      "id": "sglt1-desenho",
+      "kind": "illustrative",
+      "steps": [
+        3
+      ],
+      "text": "No 3D, cada glicose que passa pelo SGLT1 leva junto 1 ou 2 Na⁺ sorteados, sempre na mesma passagem: o desenho mostra que os dois entram juntos sem fixar uma proporção, porque os livros divergem.",
+      "basis": "scene.mjs: a cada glicose que entra pelo SGLT1, 1 ou 2 Na⁺ (sorteio com chance de 1/2) passam numa janela de até 0,3 s em torno dela; nunca passa Na⁺ sem glicose (Guyton: o SGLT1 não transporta sódio sem a glicose). O ritmo das passagens segue o gradiente do modelo e para com o lúmen vazio."
+    },
+    {
+      "id": "glut2-patamar",
+      "kind": "illustrative",
+      "steps": [
+        4
+      ],
+      "text": "No passo GLUT2 do 3D, enquanto a glicose entra, o desenho mostra a célula já no patamar de glicose que o modelo alcança em poucos segundos (cerca de 3,3% da glicose inicial), para que a saída pelo GLUT2 apareça logo; a telemetria e o modelo seguem o valor do instante.",
+      "basis": "scene.mjs: no passo 4, com o estado «absorvendo», o desenho usa max(cellPct, patamar), com patamar = (100/60)/0,5 = 3,33% (entrada com gradiente 1 dividida pela saída do GLUT2). O curso recomeça vazio a cada passo, e a foto do check-studio cai pouco depois da entrada no passo, com a célula ainda quase sem glicose. Só o desenho muda, não o modelo (armadilha 24)."
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "vasos"
+      ],
+      "narration": [
+        "vilosidade-1mm",
+        "vilosidade-area",
+        "enterocitos",
+        "microvilosidades",
+        "vasos",
+        "escala",
+        "cotransporte",
+        "glut2"
+      ],
+      "callout.0": [
+        "vasos"
+      ],
+      "callout.1": [
+        "vasos",
+        "capilar-desenho"
+      ]
+    },
+    {
+      "title": [
+        "borda-area"
+      ],
+      "narration": [
+        "enterocitos",
+        "microvilosidades",
+        "borda-area",
+        "escala"
+      ],
+      "callout.0": [
+        "microvilosidades"
+      ],
+      "callout.1": [
+        "microvilosidades"
+      ]
+    },
+    {
+      "title": [
+        "bomba-lehninger",
+        "sodio-50-142"
+      ],
+      "narration": [
+        "bomba-basolateral",
+        "bomba-na-k",
+        "bomba-atp",
+        "bomba-lehninger",
+        "sodio-50-142",
+        "modelo-sodio",
+        "preset-bomba-ativa",
+        "bomba-sem-glicose",
+        "forca-da-bomba"
+      ],
+      "callout.0": [
+        "bomba-lehninger"
+      ],
+      "callout.1": [
+        "bomba-lehninger",
+        "sodio-50-142"
+      ]
+    },
+    {
+      "title": [
+        "sglt1-juntos"
+      ],
+      "narration": [
+        "secundario",
+        "sglt1-juntos",
+        "a-favor",
+        "forca-da-bomba",
+        "bomba-basolateral",
+        "sodio-por-glicose",
+        "sglt1-desenho"
+      ],
+      "callout.0": [
+        "sglt1-juntos"
+      ],
+      "callout.1": [
+        "cotransporte"
+      ]
+    },
+    {
+      "title": [
+        "glut2"
+      ],
+      "narration": [
+        "glut2",
+        "glut2-uniporte",
+        "bomba-sem-glicose",
+        "glut2-patamar"
+      ],
+      "callout.0": [
+        "glut2"
+      ],
+      "callout.1": [
+        "glut2"
+      ]
+    },
+    {
+      "title": [
+        "parada-modelo",
+        "sem-sodio"
+      ],
+      "narration": [
+        "sem-sodio",
+        "parada-modelo",
+        "sodio-50-142",
+        "modelo-sodio",
+        "preset-bomba-parada",
+        "glut2-continua",
+        "ritmo",
+        "percentuais"
+      ],
+      "callout.0": [
+        "parada-modelo"
+      ],
+      "callout.1": [
+        "parada-modelo",
+        "sem-sodio"
+      ],
+      "prompt": [
+        "desafio",
+        "niveis"
+      ],
+      "success": [
+        "desafio"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "desafio-parada-0",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 0
+      },
+      "accepted": false,
+      "basis": "Vizinho rejeitado. Nível 0 no cenário Bomba parada (o nível escolhido no controle substitui o do cenário): a bomba já está parada no começo (tStop = 0) e o gradiente é 0 desde t = 0: a entrada acumulada é 0, então finalBloodPct = 0; o lúmen não esvazia, finalState = parada. Nada entrou: rejeitado.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 0
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 0
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba parada desde o início"
+        }
+      ]
+    },
+    {
+      "id": "desafio-parada-1",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 1
+      },
+      "accepted": true,
+      "basis": "Nível 1 no cenário Bomba parada (o nível escolhido no controle substitui o do cenário): tStop = 60/3 = 20 s; entrada final = (100/60)·(20 + 10) = 1,6667·30 = 50%, que toda chega ao sangue: finalBloodPct = 50; 50 < 100, o lúmen não esvazia, finalState = parada. Aceito.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 1
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "finalBloodPct",
+          "min": 49.999,
+          "max": 50.001
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba para a 1/3 do curso"
+        }
+      ]
+    },
+    {
+      "id": "desafio-parada-2",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 2
+      },
+      "accepted": true,
+      "basis": "Nível 2 no cenário Bomba parada (o nível escolhido no controle substitui o do cenário): tStop = 2·60/3 = 40 s; entrada final = (100/60)·(40 + 10) = 1,6667·50 = 83,333%: finalBloodPct = 83,333; menor que 100, o lúmen fica com 16,667% e finalState = parada. Aceito.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 2
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "finalBloodPct",
+          "min": 83.333,
+          "max": 83.334
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba para a 2/3 do curso"
+        }
+      ]
+    },
+    {
+      "id": "desafio-parada-3",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 3
+      },
+      "accepted": false,
+      "basis": "Vizinho rejeitado. Nível 3 no cenário Bomba parada (o nível escolhido no controle substitui o do cenário): a bomba nunca para (tStop = ∞) e o lúmen esvazia em t = 60 s: finalBloodPct = 100 e finalState = lumen-vazio. A bomba não para antes de o lúmen esvaziar: rejeitado.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 3
+        },
+        {
+          "field": "finalState",
+          "eq": "lumen-vazio"
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 100
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba funciona o curso todo"
+        }
+      ]
+    },
+    {
+      "id": "desafio-ativa-0",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 0
+      },
+      "accepted": false,
+      "basis": "Vizinho rejeitado. Nível 0 no cenário Bomba ativa (o nível escolhido no controle substitui o do cenário): a bomba já está parada no começo (tStop = 0) e o gradiente é 0 desde t = 0: a entrada acumulada é 0, então finalBloodPct = 0; o lúmen não esvazia, finalState = parada. Nada entrou: rejeitado.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 0
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 0
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba parada desde o início"
+        }
+      ]
+    },
+    {
+      "id": "desafio-ativa-1",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 1
+      },
+      "accepted": true,
+      "basis": "Nível 1 no cenário Bomba ativa (o nível escolhido no controle substitui o do cenário): tStop = 60/3 = 20 s; entrada final = (100/60)·(20 + 10) = 1,6667·30 = 50%, que toda chega ao sangue: finalBloodPct = 50; 50 < 100, o lúmen não esvazia, finalState = parada. Aceito.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 1
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "finalBloodPct",
+          "min": 49.999,
+          "max": 50.001
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba para a 1/3 do curso"
+        }
+      ]
+    },
+    {
+      "id": "desafio-ativa-2",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 2
+      },
+      "accepted": true,
+      "basis": "Nível 2 no cenário Bomba ativa (o nível escolhido no controle substitui o do cenário): tStop = 2·60/3 = 40 s; entrada final = (100/60)·(40 + 10) = 1,6667·50 = 83,333%: finalBloodPct = 83,333; menor que 100, o lúmen fica com 16,667% e finalState = parada. Aceito.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 2
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        },
+        {
+          "field": "finalBloodPct",
+          "min": 83.333,
+          "max": 83.334
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba para a 2/3 do curso"
+        }
+      ]
+    },
+    {
+      "id": "desafio-ativa-3",
+      "claim": "desafio",
+      "step": 5,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 3
+      },
+      "accepted": false,
+      "basis": "Vizinho rejeitado. Nível 3 no cenário Bomba ativa (o nível escolhido no controle substitui o do cenário): a bomba nunca para (tStop = ∞) e o lúmen esvazia em t = 60 s: finalBloodPct = 100 e finalState = lumen-vazio. A bomba não para antes de o lúmen esvaziar: rejeitado.",
+      "checks": [
+        {
+          "field": "pumpLevel",
+          "eq": 3
+        },
+        {
+          "field": "finalState",
+          "eq": "lumen-vazio"
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 100
+        },
+        {
+          "field": "pumpLabel",
+          "eq": "Bomba funciona o curso todo"
+        }
+      ]
+    },
+    {
+      "id": "preset-ativa",
+      "claim": "preset-bomba-ativa",
+      "step": 2,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 3
+      },
+      "basis": "Preset Bomba ativa (pumpLevel 3), t = 0: gradiente = 1, naInMEq = 142 − 92·1 = 50; a bomba nunca para, finalBloodPct = 100, finalState = lumen-vazio.",
+      "checks": [
+        {
+          "field": "naInMEq",
+          "eq": 50
+        },
+        {
+          "field": "gradient",
+          "eq": 1
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 100
+        },
+        {
+          "field": "finalState",
+          "eq": "lumen-vazio"
+        }
+      ]
+    },
+    {
+      "id": "preset-parada",
+      "claim": "preset-bomba-parada",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 0
+      },
+      "accepted": false,
+      "basis": "Preset Bomba parada (pumpLevel 0), t = 0: gradiente = 0, naInMEq = 142 − 92·0 = 142, igual ao do quimo; nada entra, finalBloodPct = 0, finalState = parada. O desafio rejeita (nenhuma glicose entrou).",
+      "checks": [
+        {
+          "field": "naInMEq",
+          "eq": 142
+        },
+        {
+          "field": "gradient",
+          "eq": 0
+        },
+        {
+          "field": "finalBloodPct",
+          "eq": 0
+        },
+        {
+          "field": "finalState",
+          "eq": "parada"
+        }
+      ]
+    },
+    {
+      "id": "sodio-modelo",
+      "claim": "modelo-sodio",
+      "step": 2,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 3
+      },
+      "basis": "naOutMEq = LIMITS.naOutMEq = 142 em qualquer nível e tempo; com a bomba funcionando, naInMEq = 142 − 92 = 50.",
+      "checks": [
+        {
+          "field": "naOutMEq",
+          "eq": 142
+        },
+        {
+          "field": "naInMEq",
+          "eq": 50
+        }
+      ]
+    },
+    {
+      "id": "parada-1-t40",
+      "claim": "parada-modelo",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 1
+      },
+      "time": 40,
+      "accepted": true,
+      "basis": "Nível 1, t = 40 s (20 s depois da parada em tStop = 20 s): gradiente = e^(−20/10) = e^(−2) = 0,135335; naInMEq = 142 − 92·0,135335 = 142 − 12,4508 = 129,549; entrada acumulada = (100/60)·(20 + 10·(1 − 0,135335)) = 1,66667·28,6466 = 47,744, lúmen = 52,256%; a bomba está parada (pumpOn = false, state = parada).",
+      "checks": [
+        {
+          "field": "gradient",
+          "min": 0.134335,
+          "max": 0.136335
+        },
+        {
+          "field": "naInMEq",
+          "min": 129.539,
+          "max": 129.559
+        },
+        {
+          "field": "lumenPct",
+          "min": 52.2456,
+          "max": 52.2656
+        },
+        {
+          "field": "pumpOn",
+          "eq": false
+        },
+        {
+          "field": "state",
+          "eq": "parada"
+        }
+      ]
+    },
+    {
+      "id": "parada-1-t80",
+      "claim": "parada-modelo",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 1
+      },
+      "time": 80,
+      "accepted": true,
+      "basis": "Nível 1, t = 80 s (60 s depois da parada): gradiente = e^(−6) = 0,002479; naInMEq = 142 − 92·0,002479 = 141,772, quase o do quimo; entrada acumulada = (100/60)·(20 + 10·(1 − 0,002479)) = 49,959, lúmen = 50,041%: a glicose que sobrou no lúmen não entra mais (no fim, 50%).",
+      "checks": [
+        {
+          "field": "gradient",
+          "min": 0.002469,
+          "max": 0.002489
+        },
+        {
+          "field": "naInMEq",
+          "min": 141.762,
+          "max": 141.782
+        },
+        {
+          "field": "lumenPct",
+          "min": 50.0313,
+          "max": 50.0513
+        },
+        {
+          "field": "state",
+          "eq": "parada"
+        }
+      ]
+    },
+    {
+      "id": "parada-2-t100",
+      "claim": "parada-modelo",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 2
+      },
+      "time": 100,
+      "accepted": true,
+      "basis": "Nível 2, t = 100 s (60 s depois da parada em tStop = 40 s): gradiente = e^(−6) = 0,002479; naInMEq = 141,772; entrada acumulada = (100/60)·(40 + 10·(1 − 0,002479)) = 1,66667·49,9752 = 83,292, lúmen = 16,708% (no fim, 16,667%).",
+      "checks": [
+        {
+          "field": "gradient",
+          "min": 0.002469,
+          "max": 0.002489
+        },
+        {
+          "field": "naInMEq",
+          "min": 141.762,
+          "max": 141.782
+        },
+        {
+          "field": "lumenPct",
+          "min": 16.698,
+          "max": 16.718
+        },
+        {
+          "field": "state",
+          "eq": "parada"
+        }
+      ]
+    },
+    {
+      "id": "glut2-1-t20",
+      "claim": "glut2-continua",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 1
+      },
+      "time": 20,
+      "accepted": true,
+      "basis": "Nível 1, t = 20 s, quando a bomba para: célula = (100/60)/0,5·(1 − e^(−0,5·20)) = 3,33333·(1 − 0,0000454) = 3,3332%; lúmen = 100 − (100/60)·20 = 66,667%; sangue = 100 − 66,667 − 3,333 = 30,000%.",
+      "checks": [
+        {
+          "field": "cellPct",
+          "min": 3.3322,
+          "max": 3.3342
+        },
+        {
+          "field": "lumenPct",
+          "min": 66.6657,
+          "max": 66.6677
+        },
+        {
+          "field": "bloodPct",
+          "min": 29.9992,
+          "max": 30.0012
+        }
+      ]
+    },
+    {
+      "id": "glut2-1-t30",
+      "claim": "glut2-continua",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 1
+      },
+      "time": 30,
+      "accepted": true,
+      "basis": "Nível 1, t = 30 s (10 s depois da parada): a célula cai de 3,333% para 3,3332·e^(−5) + (100/60)·(e^(−1) − e^(−5))/(0,5 − 0,1) = 0,0225 + 4,1667·0,3611 = 1,527%, e o sangue sobe de 30,00% para 100 − 56,131 − 1,527 = 42,341% (lúmen = 100 − (100/60)·(20 + 10·(1 − e^(−1))) = 56,131%). Depois da parada a glicose continua saindo da célula para o sangue.",
+      "checks": [
+        {
+          "field": "cellPct",
+          "min": 1.5262,
+          "max": 1.5282
+        },
+        {
+          "field": "bloodPct",
+          "min": 42.3405,
+          "max": 42.3425
+        },
+        {
+          "field": "lumenPct",
+          "min": 56.1303,
+          "max": 56.1323
+        }
+      ]
+    },
+    {
+      "id": "glut2-1-t80",
+      "claim": "glut2-continua",
+      "step": 5,
+      "variant": "bomba-parada",
+      "params": {
+        "pumpLevel": 1
+      },
+      "time": 80,
+      "accepted": true,
+      "basis": "Nível 1, t = 80 s: célula = 0,0103% (quase vazia), sangue = 100 − 50,0413 − 0,0103 = 49,948%, perto dos 50% finais: toda a glicose que entrou chega ao sangue.",
+      "checks": [
+        {
+          "field": "cellPct",
+          "min": 0.0098,
+          "max": 0.0108
+        },
+        {
+          "field": "bloodPct",
+          "min": 49.9474,
+          "max": 49.9494
+        }
+      ]
+    },
+    {
+      "id": "curso-meio",
+      "claim": "ritmo",
+      "step": 4,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 3
+      },
+      "time": 30,
+      "basis": "Bomba funcionando o curso todo, t = 30 s: lúmen = 100 − 100·30/60 = 50%; naInMEq = 50; célula = (100/60)/0,5·(1 − e^(−15)) = 3,333%; sangue = 100 − 50 − 3,333 = 46,667%; state = absorvendo.",
+      "checks": [
+        {
+          "field": "lumenPct",
+          "eq": 50
+        },
+        {
+          "field": "naInMEq",
+          "eq": 50
+        },
+        {
+          "field": "bloodPct",
+          "min": 46.6657,
+          "max": 46.6677
+        },
+        {
+          "field": "state",
+          "eq": "absorvendo"
+        }
+      ]
+    },
+    {
+      "id": "curso-fim",
+      "claim": "ritmo",
+      "step": 4,
+      "variant": "bomba-ativa",
+      "params": {
+        "pumpLevel": 3
+      },
+      "time": 80,
+      "basis": "Bomba funcionando o curso todo, t = 80 s: o lúmen esvaziou em t = 60 s (lumenPct = 0, state = lumen-vazio); o sódio de dentro segue em 50; o sangue tem 100 − 0 − 0,0002 = 99,9998%.",
+      "checks": [
+        {
+          "field": "lumenPct",
+          "eq": 0
+        },
+        {
+          "field": "state",
+          "eq": "lumen-vazio"
+        },
+        {
+          "field": "naInMEq",
+          "eq": 50
+        },
+        {
+          "field": "bloodPct",
+          "min": 99.9988,
+          "max": 100.0008
+        }
+      ]
+    }
+  ]
+}

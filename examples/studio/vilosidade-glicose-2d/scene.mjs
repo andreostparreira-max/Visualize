@@ -81,7 +81,7 @@ export function mount(canvas, ctx = {}) {
         stage.stageNode(id, { ...spec, ...(g ? { group: g } : {}), state: active && on(id, g) ? "active" : "idle" });
 
       // SGLT1: Na⁺ e glicose entram juntos enquanto há gradiente e glicose no lúmen; a velocidade segue o gradiente.
-      // Um tubo só para os dois, sem proporção (ruling R2). Abaixo de 0,1 de gradiente (≈ 4,6 s depois de a bomba
+      // Um tubo só para os dois, sem proporção (ruling R2). Abaixo de 0,1 de gradiente (≈ 10·ln 10 ≈ 23 s depois de a bomba
       // parar) a entrada já é pequena e o SGLT1 deixa de aparecer ativo.
       const sgltOn = gradient > 0.1 && lumenPct > 0;
       // GLUT2: solta glicose enquanto há glicose na célula, com ou sem a bomba, com velocidade que segue a célula.

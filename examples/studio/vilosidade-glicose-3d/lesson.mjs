@@ -44,19 +44,20 @@ export const CHALLENGE = {
     "Verificado: neste modelo, com a bomba funcionando 1/3 ou 2/3 do curso, ela para depois de alguma glicose entrar na célula e antes de o lúmen esvaziar.",
 };
 
-// Linhas de `limits` do evidence.json (Task 5) e do "Sobre" das duas lições.
+// Linhas comuns de `limits` dos dois evidence.json (cada um acrescenta as linhas do seu motor antes da última).
+// Não entra no HTML: é a referência do texto; mudar aqui pede mudar os dois evidence.json.
 export const LIMITS_TEXT = [
-  "Ritmo ilustrativo: o curso inteiro dura 60 s, e o sódio de dentro sobe com constante de tempo de 10 s depois que a bomba para; não são medidas.",
-  "Os valores de sódio (cerca de 50 mEq/L na célula e cerca de 142 mEq/L no quimo) vêm do Guyton; o modelo usa esses números como exatos.",
+  "Ritmo ilustrativo: com a bomba funcionando, o curso inteiro dura 60 s, e depois que a bomba para o sódio de dentro sobe com constante de tempo de 10 s; não são medidas.",
+  "As porcentagens de glicose (no lúmen, na célula e no sangue) são quantidades do modelo, em % da glicose que estava no lúmen no começo do curso, e não medidas.",
+  "Os valores de sódio (cerca de 50 mEq/L na célula e normalmente cerca de 142 mEq/L no quimo) vêm do Guyton; o modelo usa esses números como exatos.",
   "Com a bomba funcionando 0/3 do curso, ela já está parada no começo, com o sódio de dentro igual ao do quimo: o gradiente já está desfeito e nenhuma glicose entra.",
-  "A bomba parando no meio do curso é extrapolação do modelo a partir de «sem transporte de sódio, praticamente nenhuma glicose é absorvida»; o modelo não diz por que a bomba para.",
-  "Depois que a bomba para, a glicose que já está na célula continua saindo pelo GLUT2, que não usa o sódio.",
-  "O Guyton e o Lehninger divergem sobre quantos íons sódio o SGLT1 leva por glicose; as partículas do desenho não mostram essa proporção.",
-  "Proporções exageradas no 3D: o enterócito aparece ampliado ao lado da vilosidade, fora de escala; os transportadores são muito maiores que proteínas reais; há bem menos microvilosidades que as até 1.000 por célula; número, tamanho e velocidade das partículas são ilustrativos.",
-  "O modelo ignora frutose e GLUT5, galactose, aminoácidos, água e cloreto, o potencial de membrana, as junções entre as células e a regulação hormonal.",
-  "Não representa o tempo real de absorção nem quanto de glicose se absorve numa refeição.",
+  "A bomba parando no meio do curso é extrapolação do modelo a partir de «sem transporte de sódio, praticamente nenhuma glicose é absorvida»; o modelo não diz por que a bomba para. Depois da parada, a entrada de glicose decai com o gradiente e fica abaixo de 1% do ritmo inicial cerca de 46 s depois.",
+  "O modelo supõe que, depois que a bomba para, a glicose que já está na célula continua saindo pelo GLUT2 como antes, porque a difusão facilitada não usa o sódio; as fontes não descrevem esse cenário.",
+  "O Guyton e o Lehninger divergem sobre quantos íons sódio o SGLT1 leva por glicose (no Guyton, um sítio para o sódio e outro para a glicose; no Lehninger, dois Na⁺ por glicose); o desenho não mostra essa proporção.",
+  "O modelo ignora frutose e GLUT5, galactose em detalhe, aminoácidos, água e cloreto, as junções entre as células e a regulação hormonal; ignora também o potencial de membrana, que no Lehninger é a segunda fonte de energia do simporte, ao lado da diferença de concentração de Na⁺.",
+  "Não representa o tempo real de absorção, quanto de glicose se absorve numa refeição nem a variação entre pessoas.",
   "Trocar o cenário ou o controle recalcula o curso desde o início do passo.",
-  "Material educativo sobre o mecanismo; não é recomendação de dieta, de dose ou de conduta.",
+  "Material educativo sobre o mecanismo; não é recomendação de suplementação, dose ou conduta.",
 ];
 
 // callouts: rótulos na ordem de prioridade; cada build escolhe os alvos (o Engine C usa só 1).
