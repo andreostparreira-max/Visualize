@@ -6,14 +6,20 @@ import { LIMITS, simModel } from "../vilosidade-glicose-3d/model.mjs";
 // Os tubos ficam por baixo dos nós no Engine C, por isso a célula é só o contorno de membranas e o miolo fica livre.
 const CAMERA_PRESETS = {
   hero: { x: 478, y: 262, zoom: 1.0 },
+  // Passos com a chamada acima da célula (borda em escova, membrana basolateral): cena menor e mais baixa, para a
+  // chamada caber entre a barra do topo (88 px CSS, limite do diretor) e a célula sem ser empurrada para cima dela.
+  alto: { x: 478, y: 236, zoom: 0.9 },
   // Passo do desafio: cena menor e deslocada para a direita, para o cartão do desafio (canto superior esquerdo,
   // até ~356 px CSS) não cobrir o lúmen nem o SGLT1 em 1440×900 nem em 1280×800 (armadilha 35).
   desafio: { x: 290, y: 262, zoom: 0.75 },
 };
 
-const MV = [54, 72, 152, 170, 188, 206, 224].map((y, i) => ({ id: `mv_${i}`, y })); // microvilosidades (bem menos que as reais)
+// Microvilosidades (bem menos que as reais): 2 acima e 5 abaixo do SGLT1, com folga de ≥ 11 unidades até as barras e o
+// SGLT1, para a folga passar de 4 px também no celular (≈ 0,38–0,44 px por unidade).
+const MV = [58, 76, 159, 176, 193, 210, 227].map((y, i) => ({ id: `mv_${i}`, y }));
 const NODES = [
-  "lumen", "membrana_apical", "membrana_basal", "lateral_sup", "lateral_inf", ...MV.map((m) => m.id),
+  "lumen", "membrana_apical", "membrana_apical_2", "membrana_basal", "membrana_basal_2", "lateral_sup", "lateral_inf",
+  "lateral_inf_2", ...MV.map((m) => m.id),
   "celula", "sglt1", "glut2", "bomba", "atp", "na_dentro", "na_fora", "k_fora", "sangue", "lacteo",
 ];
 const PIPES = ["p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_atp", "p_na", "p_k"];
@@ -23,6 +29,14 @@ const PIPES = ["p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_atp", "p_na", "p_k
 const CURVES = [0, 1, 2, 3].map((pumpLevel) =>
   Array.from({ length: 161 }, (_, i) => [i / 2, simModel({ pumpLevel }, null, i / 2).bloodPct]),
 );
+
+// Celular em retrato: a cena fica pequena e a legenda logo abaixo dela. As chamadas secundárias (lácteo no passo 0, bomba
+// no passo 2) não têm lugar livre e somem; a narração mantém a informação. No desafio, o cartão cobre a cena de qualquer
+// jeito (armadilha 30), então a câmera fica na de visão geral (zoom 0,95: a chamada do passo não encosta no rótulo
+// «Enterócito»), com folgas maiores que a câmera reduzida do desafio.
+// ponytail: avaliado na entrada do passo; girar o aparelho no meio do passo só vale a partir do passo seguinte.
+const portraitPhone = () => typeof window !== "undefined" && window.innerWidth <= 600 && window.innerHeight > window.innerWidth;
+const HIDDEN_ON_PORTRAIT = new Set(["lacteo_bottom", "k_fora_bottom"]);
 
 const num = (v, d) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : d);
 
@@ -51,7 +65,8 @@ export function mount(canvas, ctx = {}) {
       stage.setReveal(ids ?? null);
     },
     setCamera(preset, zoom) {
-      stage.goToCamera(preset || "hero", zoom);
+      if (preset === "desafio" && portraitPhone()) stage.goToCamera("hero", 0.95);
+      else stage.goToCamera(preset || "hero", zoom);
     },
     resetCamera() {
       stage.resetCamera();
@@ -63,6 +78,7 @@ export function mount(canvas, ctx = {}) {
       stage.resize();
     },
     getCalloutPos(targetId) {
+      if (HIDDEN_ON_PORTRAIT.has(targetId) && portraitPhone()) return { x: 0, y: 0, visible: false };
       return stage.projectAnchor(targetId);
     },
     update(dt, sim = {}, params = {}, step = null) {
@@ -93,17 +109,23 @@ export function mount(canvas, ctx = {}) {
 
       // Contorno da célula: as barras primeiro (ordem de criação = ordem de desenho), os transportadores por cima.
       // Microvilosidades antes da membrana apical e entrando nela: a barra cobre a raiz, e elas saem da membrana sem vão.
-      for (const m of MV) node(m.id, { x: 196, y: m.y, w: 50, h: 9, value: "", accent: "teal" }, true, "microvilosidades");
-      node("membrana_apical", { x: 236, y: 40, w: 12, h: 210, value: "", accent: "gold" }, true);
-      node("membrana_basal", { x: 652, y: 40, w: 12, h: 210, value: "", accent: "gold" }, true, "basolateral");
-      node("lateral_sup", { x: 236, y: 40, w: 428, h: 10, value: "", accent: "gold" }, true, "basolateral");
-      node("lateral_inf", { x: 236, y: 240, w: 428, h: 10, value: "", accent: "gold" }, true, "basolateral");
+      for (const m of MV) node(m.id, { x: 196, y: m.y, w: 50, h: 6, value: "", accent: "teal" }, true, "microvilosidades");
+      // As barras param na borda de cada transportador (SGLT1 y 94–148, GLUT2 y 94–148, bomba x 488–632): nenhuma barra
+      // passa por baixo de um bloco, porque os blocos fora do foco são translúcidos e a barra apareceria riscando o texto.
+      const bar = { value: "", accent: "gold" };
+      node("membrana_apical", { x: 236, y: 40, w: 12, h: 54, ...bar }, true, "apical");
+      node("membrana_apical_2", { x: 236, y: 148, w: 12, h: 102, ...bar }, true, "apical");
+      node("membrana_basal", { x: 652, y: 40, w: 12, h: 54, ...bar }, true, "basolateral");
+      node("membrana_basal_2", { x: 652, y: 148, w: 12, h: 102, ...bar }, true, "basolateral");
+      node("lateral_sup", { x: 236, y: 40, w: 428, h: 6, ...bar }, true, "basolateral");
+      node("lateral_inf", { x: 236, y: 244, w: 252, h: 6, ...bar }, true, "basolateral");
+      node("lateral_inf_2", { x: 632, y: 244, w: 32, h: 6, ...bar }, true, "basolateral");
 
       node("lumen", { x: 20, y: 40, w: 120, h: 210, value: "Lúmen", sublabel: "quimo" }, lumenPct > 0);
       // Rótulo acima do contorno, como título da célula: o miolo fica livre para as chamadas dos passos 3 e 5.
-      node("celula", { x: 380, y: 4, w: 140, h: 30, value: "Enterócito" }, true);
-      node("sglt1", { x: 196, y: 88, w: 100, h: 54, value: "SGLT1", sublabel: "Na⁺ + glicose", accent: "cobalt" }, sgltOn);
-      node("glut2", { x: 610, y: 88, w: 96, h: 54, value: "GLUT2", sublabel: "glicose", accent: "teal" }, glutOn);
+      node("celula", { x: 380, y: 0, w: 140, h: 28, value: "Enterócito" }, true);
+      node("sglt1", { x: 196, y: 94, w: 100, h: 54, value: "SGLT1", sublabel: "Na⁺ + glicose", accent: "cobalt" }, sgltOn);
+      node("glut2", { x: 610, y: 94, w: 96, h: 54, value: "GLUT2", sublabel: "glicose", accent: "teal" }, glutOn);
       node("na_dentro", { x: 462, y: 140, w: 116, h: 46, value: `${Math.round(naIn)} mEq/L`, sublabel: "Na⁺ na célula", accent: "orange" }, true);
       node("atp", { x: 340, y: 180, w: 104, h: 50, value: "ATP", sublabel: "→ ADP + Pi", accent: "gold" }, pumpOn);
       node("bomba", { x: 488, y: 216, w: 144, h: 58, value: "Bomba", sublabel: "Na⁺/K⁺-ATPase", accent: "orange" }, pumpOn);
@@ -114,10 +136,12 @@ export function mount(canvas, ctx = {}) {
 
       const pipe = (id, from, to, active, accent, extra = {}) =>
         stage.flowPipe(id, { from, to, active: active && on(id), accent, ...extra });
-      pipe("p_lumen", [140, 115], [196, 115], sgltOn, "cobalt", { rate: gradient });
-      pipe("p_sglt_na", [296, 130], [462, 163], sgltOn, "orange", { rate: gradient });
-      pipe("p_glc", [296, 115], [610, 115], glutOn, "teal", { rate: glutRate, label: "glicose" });
-      pipe("p_glut2", [706, 115], [770, 115], glutOn, "teal", { rate: glutRate });
+      pipe("p_lumen", [140, 121], [196, 121], sgltOn, "cobalt", { rate: gradient });
+      pipe("p_sglt_na", [296, 136], [462, 163], sgltOn, "orange", { rate: gradient });
+      // O rótulo "glicose" fica no tubo curto do GLUT2 ao sangue: no meio do tubo longo, a linha da chamada do passo 3
+      // (âncora no meio de p_glc) e a do passo 5 cortariam o texto.
+      pipe("p_glc", [296, 121], [610, 121], glutOn, "teal", { rate: glutRate });
+      pipe("p_glut2", [706, 121], [770, 121], glutOn, "teal", { rate: glutRate, label: "glicose" });
       pipe("p_atp", [444, 212], [488, 240], pumpOn, "gold", { rate: 0.8 }); // o ATP vira ADP + Pi na bomba
       // Bomba: Na⁺ sai (desce) e K⁺ entra (sobe), os dois passando pelo nó. Nenhum tubo de glicose passa por ela.
       pipe("p_na", [520, 186], [520, 300], pumpOn, "orange", { rate: 0.8 });

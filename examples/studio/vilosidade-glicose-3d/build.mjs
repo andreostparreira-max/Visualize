@@ -71,13 +71,15 @@ const ENGINE_A = [
     accents: { bomba: "orange" },
     camera: { preset: "basal" },
     targets: ["bomba", "na"],
+    place: [undefined, "left"], // Na⁺ à esquerda, longe do K⁺ que entra pela bomba
   },
   {
     focus: ["sglt1", "na", "glicose"],
     accents: { sglt1: "cobalt" },
-    camera: { preset: "apical" },
+    camera: { preset: "sglt1" },
     targets: ["sglt1", "glicose"],
-    place: ["top", undefined],
+    place: ["left", "right"], // os dois rótulos fora do lúmen
+
   },
   {
     focus: ["glut2", "glicose", "membrana_basal", "capilar"],

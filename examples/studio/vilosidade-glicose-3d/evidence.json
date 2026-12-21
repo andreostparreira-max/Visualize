@@ -64,7 +64,7 @@
     "Trocar o cenário ou o controle recalcula o curso desde o início do passo.",
     "Proporções exageradas no 3D: o enterócito aparece ampliado ao lado da vilosidade, fora de escala com ela; a vilosidade aparece lisa, sem as células epiteliais desenhadas; os transportadores são muito maiores que proteínas reais; há 36 microvilosidades no corte, em vez de até 1.000 por célula; o SGLT1 aparece na membrana apical, entre as microvilosidades; a espessura das membranas é exagerada; o número, o tamanho e a velocidade das partículas são ilustrativos.",
     "No 3D, o número de partículas de Na⁺ dentro da célula acompanha o valor de sódio do modelo, e cada glicose que passa pelo SGLT1 leva 1 ou 2 Na⁺ sorteados, sem proporção fixa.",
-    "No 3D, os capilares fazem uma alça em volta do lácteo central e um vaso aparece sob a célula, encostado nela; o texto do Guyton não localiza os capilares, e essas posições são do desenho.",
+    "No 3D, os capilares fazem uma alça em volta do lácteo central e um vaso aparece logo abaixo da célula, separado dela por um pequeno vão que representa o espaço intersticial; o texto do Guyton não localiza os capilares, e essas posições são do desenho.",
     "No passo GLUT2 do 3D, enquanto a glicose entra, o desenho mostra a célula já no patamar de glicose que o modelo alcança em poucos segundos (cerca de 3,3% da glicose inicial); a telemetria segue o valor do instante.",
     "No celular (360×640), no passo «Quando a bomba para», o cartão do desafio e a legenda cobrem quase toda a cena.",
     "Material educativo sobre o mecanismo; não é recomendação de suplementação, dose ou conduta."
@@ -617,7 +617,7 @@
       "steps": [
         0
       ],
-      "text": "No 3D, a posição dos capilares sanguíneos é do desenho: na vilosidade eles fazem uma alça em volta do lácteo central, e sob o enterócito ampliado aparece um vaso encostado na célula. O texto do Guyton fala só de um sistema vascular para o sangue portal e não diz onde ficam os capilares.",
+      "text": "No 3D, a posição dos capilares sanguíneos é do desenho: na vilosidade eles fazem uma alça em volta do lácteo central, e sob o enterócito ampliado aparece um vaso logo abaixo da célula, separado dela por um pequeno vão que representa o espaço intersticial. O texto do Guyton fala só de um sistema vascular para o sangue portal e não diz onde ficam os capilares.",
       "basis": "scene.mjs: partes «vilosidade» (lácteo no eixo) e «capilar» (alça em volta do lácteo e vaso sob a célula). A alça segue o desenho da Fig. 66.6 do Guyton, mas o texto citado (claim vasos) só localiza o lácteo («central»); por isso nenhuma frase da lição diz onde ficam os capilares."
     },
     {

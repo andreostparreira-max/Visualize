@@ -40,41 +40,42 @@ const engineBundle = bundleRes.outputFiles[0].text;
 
 const MV = Array.from({ length: 7 }, (_, i) => `mv_${i}`);
 const ALL_PARTS = [
-  "lumen", "membrana_apical", "membrana_basal", "lateral_sup", "lateral_inf", ...MV,
+  "lumen", "membrana_apical", "membrana_apical_2", "membrana_basal", "membrana_basal_2", "lateral_sup", "lateral_inf", "lateral_inf_2", ...MV,
   "celula", "sglt1", "glut2", "bomba", "atp", "na_dentro", "na_fora", "k_fora", "sangue", "lacteo",
   "p_lumen", "p_sglt_na", "p_glc", "p_glut2", "p_atp", "p_na", "p_k", "curva",
 ];
 const PUMP = ["bomba", "atp", "p_atp", "na_dentro", "p_na", "p_k", "na_fora", "k_fora"];
 const CAM = { preset: "hero", zoom: 1.0 };
 const CAM_DESAFIO = { preset: "desafio", zoom: 0.75 };
+const CAM_ALTO = { preset: "alto", zoom: 0.9 };
 
 // Por passo, o que é do Engine C: foco (todo nó desenhado ativo está no foco), câmera e a chamada (só 1:
 // `label` escolhe qual das chamadas do lesson.mjs, `target` a âncora).
 const ENGINE_C = [
   {
-    focus: ["lumen", "celula", "membrana_apical", "basolateral", "sangue", "lacteo"],
+    focus: ["lumen", "celula", "apical", "basolateral", "sangue", "lacteo"],
     accents: { sangue: "ember", lacteo: "cobalt" },
     label: 0, target: "lacteo_bottom", place: "bottom",
   },
   {
-    focus: ["microvilosidades", "membrana_apical", "lumen"],
-    accents: { microvilosidades: "teal", membrana_apical: "gold" },
-    label: 0, target: "mv_0_top", place: "top",
+    focus: ["microvilosidades", "apical", "lumen"],
+    accents: { microvilosidades: "teal", membrana_apical: "gold", membrana_apical_2: "gold" },
+    label: 0, target: "mv_0_top", place: "top", camera: CAM_ALTO,
   },
   {
     focus: [...PUMP, "basolateral"],
     accents: { bomba: "orange", atp: "gold", na_dentro: "orange" },
-    label: 0, target: "na_fora_bottom", place: "bottom",
+    label: 0, target: "k_fora_bottom", place: "right", // à direita, sob o K⁺: embaixo, cairia no gráfico e na legenda
   },
   {
-    focus: ["lumen", "sglt1", "p_lumen", "p_sglt_na", "p_glc", "na_dentro", "membrana_apical"],
+    focus: ["lumen", "sglt1", "p_lumen", "p_sglt_na", "p_glc", "na_dentro", "apical"],
     accents: { sglt1: "cobalt", na_dentro: "orange" },
-    label: 0, target: "sglt1_top", place: "right", // à direita do SGLT1, no miolo da célula: nem sobre o lúmen nem sobre a membrana
+    label: 0, target: "p_glc", place: "top", // no tubo da glicose que sai do SGLT1: a chamada fica no miolo da célula, longe do SGLT1 e do lúmen
   },
   {
     focus: ["glut2", "p_glc", "p_glut2", "sangue", "basolateral", "curva"],
     accents: { glut2: "teal", sangue: "ember" },
-    label: 1, target: "membrana_basal_top", place: "top",
+    label: 1, target: "membrana_basal_top", place: "top", camera: CAM_ALTO,
   },
   {
     focus: ["lumen", "sglt1", "p_lumen", "p_sglt_na", "glut2", "p_glc", "p_glut2", "sangue", ...PUMP, "curva"],

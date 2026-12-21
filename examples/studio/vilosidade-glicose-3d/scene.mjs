@@ -37,7 +37,7 @@ const PLATEAU = 100 / LIMITS.courseSeconds / 0.5;
  * Exageros declarados (ilustrativos, não medidos): o enterócito aparece ampliado ao lado da vilosidade, fora
  * de escala com ela (as duas escalas não cabem numa cena); transportadores muito maiores que proteínas reais;
  * 36 microvilosidades no corte em vez de até 1.000 por célula; SGLT1 desenhado na membrana apical entre as
- * microvilosidades; número, tamanho e velocidade das partículas; capilar sob a célula encostado nela.
+ * microvilosidades; número, tamanho e velocidade das partículas; vaso logo abaixo da célula, com um pequeno vão (espaço intersticial).
  * Ritmo no tempo: ilustrativo (model.mjs, LIMITS.courseSeconds e naRiseSeconds).
  */
 
@@ -62,22 +62,41 @@ const X_SGLT = 0.9;
 const X_GLUT = 0.9;
 const X_PUMP = 2.22;
 const CAP_R = 0.18;
-const CAP_Y = -1.04 - 0.16 - CAP_R; // capilar logo abaixo da membrana basolateral, encostado no GLUT2
+// capilar logo abaixo da membrana basolateral; o vão (espaço intersticial) leva a glicose do GLUT2 ao vaso e dá lugar
+// ao rótulo do GLUT2 sem cobrir a célula nem o vaso.
+const CAP_Y = -1.04 - 0.45 - CAP_R;
 const CAP_Z = 0.15;
 const LUMEN_Y0 = 1.62;
 const LUMEN_Y1 = 2.2;
 
 const CAMERA_PRESETS = {
-  geral: { position: [1.9, 2.0, 15.5], target: [0.1, -0.35, 0], zoom: 1.0 },
+  geral: { position: [1.9, 1.7, 15.5], target: [0.1, -0.65, 0], zoom: 1.0 },
   // celula: a célula fica à direita do centro, longe do cartão do desafio (armadilha 35).
   celula: { position: [2.2, 1.75, 13.5], target: [0.55, -0.15, 0], zoom: 1.0 },
   // desafio: o cenário inteiro à direita do cartão do desafio, que cobre o canto superior esquerdo (armadilha 35).
-  desafio: { position: [0.6, 1.9, 16.5], target: [-0.9, -0.2, 0], zoom: 1.0 },
+  desafio: { position: [0.6, 1.8, 16.5], target: [-0.9, -0.3, 0], zoom: 1.0 },
   // apical: lúmen e célula inteiros acima da legenda e do dock.
-  apical: { position: [2.1, 1.75, 12.0], target: [1.5, 0.3, 0], zoom: 1.0 },
+  apical: { position: [2.22, 1.24, 14.38], target: [1.5, -0.5, 0], zoom: 1.0 },
+  // sglt1: o mesmo quadro do apical (passo SGLT1); só a versão retrato muda (legenda mais alta nesse passo).
+  sglt1: { position: [2.22, 1.24, 14.38], target: [1.5, -0.5, 0], zoom: 1.0 },
   // basal: célula, GLUT2, bomba e o vaso inteiros acima da legenda.
-  basal: { position: [2.2, 1.1, 13.0], target: [1.3, -0.1, 0], zoom: 1.0 },
+  basal: { position: [2.32, 0.85, 14.70], target: [1.3, -0.51, 0], zoom: 1.0 },
 };
+// Tela em retrato (celular): a legenda ocupa a metade de baixo; o mesmo enquadramento, transladado para cima
+// (alvo e câmera descem juntos), deixa o conjunto entre a telemetria e a legenda. Medido com seal/overlap-3d.mjs.
+// O passo do desafio não tem versão retrato: no celular o cartão e a legenda cobrem a tela (armadilha 30).
+// [dx, dy]: alvo e câmera vão dx para a esquerda (a cena anda para a direita) e dy para baixo (a cena sobe).
+// sglt1: a cena vai para a direita para o rótulo do SGLT1 ("left") caber ao lado da célula; o rótulo do lúmen
+// some no retrato (getCalloutPos).
+const RETRATO_DESCE = { geral: [0, 1.62], apical: [0, 0.3], sglt1: [2.1, 0.8], basal: [0, 1.45] };
+for (const [name, [dx, dy]] of Object.entries(RETRATO_DESCE)) {
+  const c = CAMERA_PRESETS[name];
+  CAMERA_PRESETS[`${name}_retrato`] = {
+    position: [c.position[0] - dx, c.position[1] - dy, c.position[2]],
+    target: [c.target[0] - dx, c.target[1] - dy, c.target[2]],
+    zoom: c.zoom,
+  };
+}
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -246,7 +265,7 @@ export function mount(canvas, ctx = {}) {
   villus.add(mark);
   const wedge = strutBatch({
       segments: [
-        { from: [MARK[0] + 0.04, MARK[1] + 0.13, MARK[2]], to: [CX0 - 0.05, CY_TOP + MV_LEN, 0.5] },
+        { from: [MARK[0] + 0.04, MARK[1] + 0.13, MARK[2]], to: [CX0 - 0.05, CY_TOP + MEM, 0.5] }, // canto superior da célula
         { from: [MARK[0] + 0.04, MARK[1] - 0.13, MARK[2]], to: [CX0 - 0.05, CY_BOT - MEM, 0.5] },
       ],
       r: 0.008,
@@ -299,8 +318,7 @@ export function mount(canvas, ctx = {}) {
   }
   // Vaso sob o enterócito: tubo redondo em U, logo abaixo do lado basolateral (a glicose do GLUT2 entra nele);
   // as duas pontas descem para a base, longe da bomba (X_PUMP) e do Na⁺/K⁺ que ela troca.
-  cap.add(
-    retint(
+  const vaso = retint(
       pipe({
         points: [
           [CX0 - 0.75, -2.2, -0.55],
@@ -314,8 +332,9 @@ export function mount(canvas, ctx = {}) {
         flanges: false,
       }),
       capMat,
-    ),
   );
+  vaso.name = "capilar_vaso"; // nome lido pelo teste de sobreposição (seal/overlap-3d.mjs)
+  cap.add(vaso);
   stage.registerPart("capilar", cap, { anchor: [VX - CL, 0.1, -0.06], accent: "ember" });
 
   // 3. MEMBRANAS — apical (topo) e basolateral (base, laterais e fundo do corte).
@@ -371,18 +390,21 @@ export function mount(canvas, ctx = {}) {
   const sgBody = boxPlate({ w: 0.42, h: 0.34, d: 0.3, tone: "clayLight", tintHex: 0x8fb0ef, bevel: 0.07 });
   sgBody.position.set(X_SGLT, CY_TOP, LANE_Z);
   sglt.add(sgBody);
-  stage.registerPart("sglt1", sglt, { anchor: [X_SGLT + 0.18, CY_TOP + 0.17, LANE_Z + 0.15], accent: "cobalt" });
+  // âncora na borda esquerda: o rótulo do passo SGLT1 ("left") fica fora do lúmen, ao lado do canto da célula.
+  stage.registerPart("sglt1", sglt, { anchor: [X_SGLT - 0.21, CY_TOP + 0.05, LANE_Z + 0.15], accent: "cobalt" });
 
   const glut = new THREE.Group();
   glut.name = "part_glut2";
   const gl = retint(
-    cutawayCylinder({ x0: -0.17, length: 0.34, rOuter: 0.17, rInner: 0.08, openDeg: 0, segments: 32 }),
+    // anel mais longo para baixo: atravessa a membrana e desce até o meio do vão, onde fica o ponto do rótulo
+    cutawayCylinder({ x0: -0.3, length: 0.47, rOuter: 0.17, rInner: 0.08, openDeg: 0, segments: 32 }),
     createSurfaceMaterial("clayLight", { tintHex: 0x7cc8bd, roughness: 0.6 }),
   );
   gl.rotation.z = Math.PI / 2; // eixo do poro na vertical
   gl.position.set(X_GLUT, CY_BOT, LANE_Z);
   glut.add(gl);
-  stage.registerPart("glut2", glut, { anchor: [X_GLUT - 0.17, CY_BOT - 0.05, LANE_Z + 0.1], accent: "teal" });
+  // âncora logo abaixo do anel de baixo: o rótulo ("left") fica no vão entre a célula e o vaso.
+  stage.registerPart("glut2", glut, { anchor: [X_GLUT - 0.17, CY_BOT - 0.255, LANE_Z + 0.1], accent: "teal" });
 
   const pump = new THREE.Group();
   pump.name = "part_bomba";
@@ -406,7 +428,7 @@ export function mount(canvas, ctx = {}) {
 
   // Lúmen: uma glicose fixa marca o lugar do callout "Glicose no lúmen" (fica enquanto houver glicose no lúmen);
   // as outras partículas guardam uma distância mínima entre si para não se atravessarem.
-  const GLC_MARK = [1.75, LUMEN_Y1 - 0.15, 0.3];
+  const GLC_MARK = [CX1 - 0.25, LUMEN_Y1 - 0.25, 0.3]; // ponta direita do lúmen: o rótulo ("right") fica fora dele
   const lumenTaken = [GLC_MARK];
   const inLumen = () => {
     let p;
@@ -484,6 +506,18 @@ export function mount(canvas, ctx = {}) {
   const ease = (cur, target, k, dt) => cur + (target - cur) * (1 - Math.exp(-k * dt));
   const shown = { naCell: 6, glcLumen: 18, glcCell: 0 };
 
+  const ANCORA_RETRATO = {
+    glut2: [X_GLUT - 0.17, CY_BOT + 0.05, LANE_Z + 0.1],
+    vilosidade: [VX + 0.1, -0.2, 0.12],
+    capilar: [VX - CL, -0.6, -0.06],
+    // microvilosidades da esquerda, a meia altura: o rótulo vai para a esquerda, longe do rótulo da membrana
+    microvilosidades: [CX0 + 0.14 + 3 * ((CW - 0.28) / 12), CY_TOP + MEM / 2 + 0.2, 0.3],
+  };
+  const isPortrait = () => (canvas.clientHeight || 0) > (canvas.clientWidth || 1) * 1.2;
+  const pickPreset = (name) => (isPortrait() && RETRATO_DESCE[name] ? `${name}_retrato` : name);
+  let camAsked = null;
+  let camPortrait = false;
+
   return {
     engineKind: "A",
     getRegisteredIds() {
@@ -499,7 +533,9 @@ export function mount(canvas, ctx = {}) {
       stage.setReveal(ids ?? null);
     },
     setCamera(preset, zoom) {
-      stage.goToCamera(preset || "geral", zoom);
+      camAsked = [preset || "geral", zoom];
+      camPortrait = isPortrait();
+      stage.goToCamera(pickPreset(camAsked[0]), zoom);
     },
     resetCamera() {
       stage.resetCamera();
@@ -509,8 +545,24 @@ export function mount(canvas, ctx = {}) {
     },
     resize() {
       stage.resize();
+      // girou o celular: refaz o enquadramento do passo na orientação nova
+      if (camAsked && isPortrait() !== camPortrait) {
+        camPortrait = isPortrait();
+        stage.goToCamera(pickPreset(camAsked[0]), camAsked[1]);
+      }
     },
     getCalloutPos(targetId) {
+      // Retrato: o vão entre a célula e o vaso tem menos px que a altura do rótulo; o ponto do GLUT2 sobe para o anel
+      // de cima e o rótulo ("left") fica ao lado da célula, acima do vaso.
+      // Outros pontos descem um pouco no retrato para os rótulos ficarem abaixo da faixa dos passos.
+      // Retrato, passo SGLT1: o rótulo secundário "Glicose no lúmen" não cabe ao lado do lúmen e é ocultado.
+      if (targetId === "glicose" && isPortrait()) return { x: 0, y: 0, visible: false };
+      const alt = isPortrait() ? ANCORA_RETRATO[targetId] : null;
+      if (alt) {
+        const r = canvas.getBoundingClientRect();
+        tmpP.set(alt[0], alt[1], alt[2]).project(stage.camera);
+        return { x: ((tmpP.x + 1) / 2) * r.width, y: ((1 - tmpP.y) / 2) * r.height, visible: tmpP.z >= -1 && tmpP.z <= 1 };
+      }
       return stage.projectAnchor(targetId);
     },
     update(dt, sim = {}, params = {}, step = null) {

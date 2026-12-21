@@ -65,7 +65,7 @@
     "O 2D é um esquema de compartimentos, não um desenho da vilosidade: lúmen, enterócito e vasos são caixas em sequência, da esquerda para a direita, sem escala, e «Sangue» em cima de «Linfa» não representa a anatomia; há 7 microvilosidades desenhadas, em vez de até 1.000 por célula.",
     "No 2D, a bomba fica na borda basolateral de baixo, e as setas de Na⁺ e K⁺ passam por ela sem apontar para um compartimento; um tubo só leva Na⁺ e glicose pelo SGLT1, sem proporção, e a velocidade das contas e o número de tubos são ilustrativos.",
     "No 2D, o SGLT1 continua aceso até o gradiente cair a 0,1 do inicial, cerca de 23 s depois de a bomba parar, embora a entrada já seja pequena; a curva é o curso do modelo, não uma medida.",
-    "No celular (360×640), as chamadas dos passos 0 e 2 ficam sob a legenda, e no passo «Quando a bomba para» o cartão do desafio e a legenda cobrem quase toda a cena.",
+    "No celular em retrato, as chamadas dos passos 0 e 2 ficam ocultas (a narração mantém a informação), e no último passo o cartão do desafio e a legenda cobrem boa parte da cena; é um limite do layout do motor.",
     "Material educativo sobre o mecanismo; não é recomendação de suplementação, dose ou conduta."
   ],
   "claims": [
