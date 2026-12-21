@@ -1,0 +1,533 @@
+{
+  "reviewer": "independent",
+  "round": 3,
+  "htmlSha256": "5539ed0024a358f2ec6078c96d11459fda7c04f87a9d4595a627fb2df4445ab4",
+  "modelSha256": "88389235b093fa8e06ccfa6a140dd460499c82ef82f1cd2cf414738061ed820a",
+  "shotSha256s": {
+    "step0-light.png": "ef4dba3d8cb95c76f5ad72dac7d9dfa32e97949ac59c977a280641191354464c",
+    "step0-dark.png": "8fbfc5de41c6b72fb46db196a51f1e11a75ede2728f524e7a522ff30fdb185c9",
+    "mid-focus.png": "3a32856b48b4fa97e3c1a038be9867538bf6f60b51455c7aae06a6e2f7b06a9c",
+    "final-step.png": "c9f22e09c19746f53e29448b83a55390477f6b33834c8283e6a0f583e454e5b9"
+  },
+  "sceneId": "vilosidade-glicose-2d",
+  "conceptual": {
+    "meaning": {
+      "vilosidade-1mm/guyton-cap66-area-vilosidades": {
+        "relation": "supports",
+        "scope": "Small-intestine villi up to the ileocecal valve; projection height given as approximately 1 mm from the mucosal surface.",
+        "context": "Paragraph on Kerckring folds, villi and brush border (PDF p. 3640); it adds that villi are dense proximally and sparser distally.",
+        "challenge": "The figure is a rounded typical value, not a fixed length; the lesson keeps 'cerca de' so no learner reads 1 mm as exact."
+      },
+      "vilosidade-area/guyton-cap66-area-vilosidades": {
+        "relation": "supports",
+        "scope": "Area gain attributed to villi alone, stated as 'more than 10 times' the total absorptive area.",
+        "context": "Same paragraph gives Kerckring folds about 3x, brush border at least 20x more, and the combined total perhaps 1,000x.",
+        "challenge": "Confusing the villus factor with the combined 1,000x would inflate the claim; narration attributes only the >10x to villi."
+      },
+      "vasos/guyton-cap66-area-vilosidades": {
+        "relation": "supports",
+        "scope": "Describes Fig. 66.6 A: a vascular arrangement for absorption into portal blood and a central lacteal for lymph.",
+        "context": "Sentence on PDF p. 3641 right after the 250 m2 total-area remark; 'central' qualifies only the lacteal, capillary position unstated.",
+        "challenge": "One could read the 2D stacked Sangue/Linfa boxes as anatomy; claim capilar-desenho explicitly disclaims that placement."
+      },
+      "enterocitos/guyton-cap66-area-vilosidades": {
+        "relation": "limited",
+        "scope": "Mentions pinocytic portions of the 'membrana de enterócitos' in the Fig. 66.7 micrograph of villus epithelium.",
+        "context": "The preceding page calls the same cells 'cada célula epitelial intestinal em cada vilosidade'; equivalence is inferred, not stated.",
+        "challenge": "Villus epithelium also contains goblet and enteroendocrine cells, so 'coberta de enterócitos' is a simplification."
+      },
+      "microvilosidades/guyton-cap66-area-vilosidades": {
+        "relation": "supports",
+        "scope": "Per intestinal epithelial cell: up to 1,000 microvilli, 1 micrometre long and 0.1 micrometre in diameter, projecting into chyme.",
+        "context": "Brush-border sentence on PDF p. 3640; elsewhere (p. 3630) Guyton says 'centenas', so 1,000 is a ceiling, as the lesson says 'até'.",
+        "challenge": "Reading 'até 1.000' as an average count would overstate it; the lesson keeps the ceiling wording intact."
+      },
+      "microvilosidades/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "Apical surface of the intestinal epithelial cell covered with microvilli, thin long projections of plasma membrane.",
+        "context": "Lehninger p. 417 introduces the Na+-glucose symport section with this anatomical sentence; no counts or sizes given.",
+        "challenge": "Lehninger gives no dimensions, so the 1 µm x 0.1 µm numbers rest on Guyton only; it backs 'apical' wording."
+      },
+      "borda-area/guyton-cap66-area-vilosidades": {
+        "relation": "supports",
+        "scope": "Brush border increases surface exposed to intestinal materials by 'at least 20 times more', on top of villi.",
+        "context": "Third factor in Guyton's area cascade (folds, villi, microvilli) on PDF p. 3640, before the combined ~1,000x.",
+        "challenge": "'Pelo menos mais' is a floor, not a point estimate; narration preserves both 'pelo menos' and 'mais'."
+      },
+      "borda-area/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "Qualitative statement that microvilli greatly increase surface area exposed to intestinal contents; no factor.",
+        "context": "Same Lehninger sentence that defines microvilli, inside the intestinal glucose symport discussion (p. 417).",
+        "challenge": "Being unquantified it cannot corroborate the 20x figure; it only backs the direction of the effect."
+      },
+      "bomba-basolateral/guyton-cap66-sodio-gradiente": {
+        "relation": "supports",
+        "scope": "Brush-border Na+ transporters provide secondary active absorption of glucose and amino acids, powered by basolateral Na+/K+ ATPase.",
+        "context": "'Eles' refers to SGLT1, Na+-amino-acid cotransporters and Na+/H+ exchanger listed on PDF p. 3646-3647.",
+        "challenge": "A reader might think the pump sits apically; the passage places it on the basolateral membrane, matching the drawing."
+      },
+      "bomba-na-k/guyton-cap4-bomba-na-k": {
+        "relation": "supports",
+        "scope": "Na+/K+ pump of all cells: pumps sodium out and simultaneously potassium in, across the cell membrane.",
+        "context": "Primary active transport section of Ch. 4 (PDF p. 285-286), introducing the most studied active transporter.",
+        "challenge": "It is generic to all cells, not enterocyte-specific; intestinal localisation comes from the Ch. 66 claim."
+      },
+      "bomba-atp/guyton-cap4-bomba-na-k": {
+        "relation": "supports",
+        "scope": "ATPase activation upon binding 2 K+ outside and 3 Na+ inside cleaves one ATP to ADP, releasing high-energy phosphate energy.",
+        "context": "Text after the Fig. 4.12 caption 'mecanismo postulado' (PDF p. 287); the next sentence on ion movement is hedged 'acredita-se'.",
+        "challenge": "The hedged conformational step is not used as support for direction or count; Lehninger supplies that unhedged."
+      },
+      "bomba-lehninger/lehninger-cap11-na-k-atpase": {
+        "relation": "supports",
+        "scope": "Animal cells: Na+K+-ATPase keeps Na+ low and K+ high inside; per ATP to ADP+Pi it moves 2 K+ in and 3 Na+ out.",
+        "context": "P. 411-412, sentence split across the page break; PDF font renders Na+ as 'Na1', which decodes to the snapshot text.",
+        "challenge": "The stoichiometry is a general animal-cell statement; applying it to enterocytes relies on Fig. 11-43 placing the pump basally."
+      },
+      "sodio-50-142/guyton-cap66-sodio-gradiente": {
+        "relation": "supports",
+        "scope": "Intracellular Na+ about 50 mEq/L after basolateral active transport; chyme Na+ normally about 142 mEq/L, near plasma.",
+        "context": "Sodium absorption paragraph spanning PDF p. 3645-3646, followed by Na+ moving down that gradient through the brush border.",
+        "challenge": "Both values are approximate and the chyme value is conditional on 'normalmente'; narration keeps both hedges."
+      },
+      "modelo-sodio/guyton-cap66-sodio-gradiente": {
+        "relation": "limited",
+        "scope": "Source gives approximate values; the model hard-codes naOutMEq = 142 and naInPumpMEq = 50 as exact constants.",
+        "context": "Guyton frames the numbers as typical; the lesson labels telemetry '(modelo)' and limits state the exactness is a model choice.",
+        "challenge": "Real chyme Na+ varies with meal and segment; a learner could read 142 as fixed, which the '(modelo)' tag guards against."
+      },
+      "forca-da-bomba/guyton-cap66-cotransporte-glicose": {
+        "relation": "supports",
+        "scope": "Summary sentence: initial active Na+ transport across basolateral membranes provides the eventual force moving glucose.",
+        "context": "Closes the two-step SGLT1/GLUT2 account on PDF p. 3655, before galactose and fructose paragraphs.",
+        "challenge": "'Força eventual' means indirect driving force, not that the pump carries glucose; lesson phrases it as gradient energy."
+      },
+      "forca-da-bomba/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "Fig. 11-43 caption: Na+K+-ATPase keeps pumping Na+ out to maintain the Na+ gradient that drives glucose uptake.",
+        "context": "Caption follows glucose moving to the basal surface and leaving via GLUT2; it ties pump to uptake via the gradient.",
+        "challenge": "Lehninger also credits membrane potential as an energy source; the lesson's 'gradiente de sódio' omits that, noted in limits."
+      },
+      "bomba-sem-glicose/guyton-cap66-cotransporte-glicose": {
+        "relation": "limited",
+        "scope": "States the pump supplies force; it does not literally deny that the pump moves glucose.",
+        "context": "Combined with p. 3654-3655 showing glucose entering by SGLT1 and leaving by GLUT2, the negative follows by inference.",
+        "challenge": "Absence of a statement is not proof; the inference is sound because Guyton names the glucose carriers explicitly."
+      },
+      "bomba-sem-glicose/lehninger-cap11-simporte-intestino": {
+        "relation": "limited",
+        "scope": "Pump moves Na+ to maintain the gradient; glucose exits via GLUT2, a passive glucose uniporter.",
+        "context": "Lehninger's caption assigns glucose transport to symporter and GLUT2 only, the pump to Na+ only.",
+        "challenge": "Still an inference from division of labour; the lesson flags it as derived rather than quoting it."
+      },
+      "cotransporte/guyton-cap66-cotransporte-glicose": {
+        "relation": "supports",
+        "scope": "Glucose is transported by a cotransport mechanism with sodium, in the intestinal carbohydrate absorption section.",
+        "context": "Opening sentence of the glucose subsection (PDF p. 3654), immediately followed by the no-sodium, no-glucose statement.",
+        "challenge": "Applies to glucose and galactose but not fructose (GLUT5, p. 3655); the lesson limits exclude fructose."
+      },
+      "cotransporte/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "Apical Na+-glucose symporters take up glucose driven by the downhill Na+ flux; excerpt stops before the stoichiometry.",
+        "context": "Lehninger p. 417 continues with the 2Na+ equation and the two energy sources (chemical and electrical).",
+        "challenge": "Truncating before the equation avoids importing the 2:1 ratio here; that ratio is handled in the disputed claim."
+      },
+      "sglt1-juntos/guyton-cap66-cotransporte-glicose": {
+        "relation": "supports",
+        "scope": "SGLT1 binds Na+ but will not carry it in until glucose also binds; both are then carried in together.",
+        "context": "Second step of Guyton's two-step account (PDF p. 3654), framed as secondary active transport after Na+ depletion.",
+        "challenge": "'Um íon sódio' could be read as fixing the ratio; the lesson routes stoichiometry to the disputed claim instead."
+      },
+      "a-favor/guyton-cap66-sodio-gradiente": {
+        "relation": "supports",
+        "scope": "With chyme Na+ near 142 and cell near 50 mEq/L, Na+ descends a steep electrochemical gradient through the brush border.",
+        "context": "Same paragraph as the 50/142 values (PDF p. 3646), before listing SGLT1 among brush-border carriers.",
+        "challenge": "Glucose itself moves against its gradient; 'a favor' applies to sodium, and narration says 'gradiente de sódio'."
+      },
+      "a-favor/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "In intestinal epithelial cells glucose is accumulated by Na+ symport, down the Na+ gradient set by the Na+K+-ATPase.",
+        "context": "First sentence of the intestinal example on p. 417, referencing Fig. 11-43.",
+        "challenge": "'Acumulada' means glucose rises above extracellular levels; the model does not show concentrations, only percentages."
+      },
+      "secundario/guyton-cap66-cotransporte-glicose": {
+        "relation": "supports",
+        "scope": "Lower intracellular Na+ makes luminal Na+ cross the brush border by secondary active transport.",
+        "context": "Second of the two steps on PDF p. 3654; first step is the basolateral active Na+ extrusion.",
+        "challenge": "Strictly, the secondary active process concerns glucose uphill; Guyton uses the term for the coupled step, as the lesson does."
+      },
+      "secundario/guyton-cap4-cotransporte": {
+        "relation": "supports",
+        "scope": "Under appropriate conditions, Na+ diffusion energy can pull other substances along; this cotransport is secondary active transport.",
+        "context": "Ch. 4 definition (PDF p. 293), after describing the Na+ gradient as an energy store created by primary active transport.",
+        "challenge": "The 'sob condições apropriadas' caveat means coupling requires a carrier; SGLT1 is that carrier in the lesson."
+      },
+      "sodio-por-glicose/guyton-cap4-cotransporte": {
+        "relation": "disagrees",
+        "scope": "Na+-glucose carrier with two external binding sites, one for sodium and one for glucose; no ratio number written.",
+        "context": "Fig. 4.13 text spans PDF p. 294-295; p. 295 says these carriers matter in renal and intestinal epithelia.",
+        "challenge": "One site per species implies 1:1 only by reading; Guyton never states the ratio, so the dispute is interpretive."
+      },
+      "sodio-por-glicose/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "Intestinal Na+-glucose symport written as 2 Na+ out + glucose out to 2 Na+ in + glucose in.",
+        "context": "Expository equation on p. 417 (PDF renders + as '1' and arrow as a glyph); solved problem 11-3 reuses two Na+ per glucose.",
+        "challenge": "SGLT1's 2:1 is the textbook value for the intestine; the lesson shows no number, so neither reading is drawn as fact."
+      },
+      "glut2/guyton-cap66-cotransporte-glicose": {
+        "relation": "supports",
+        "scope": "Inside the epithelial cell, GLUT2 facilitates glucose diffusion across the basolateral membrane to the paracellular space, then blood.",
+        "context": "Sentence spans PDF p. 3654-3655; galactose uses the same SGLT1/GLUT2 path, fructose exits via GLUT2 too.",
+        "challenge": "The 2D draws GLUT2 straight to 'Sangue' without the paracellular space; narration names it, the drawing simplifies."
+      },
+      "glut2/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "As glucose enters apically it is simultaneously passed to blood by passive transport via basal GLUT2.",
+        "context": "Lehninger p. 418 (PDF p. 448), continuing the Fig. 11-43 discussion.",
+        "challenge": "'Simultaneamente' describes steady state; after the model pump stops the two fluxes decouple, which is a model assumption."
+      },
+      "glut2-uniporte/lehninger-cap11-simporte-intestino": {
+        "relation": "supports",
+        "scope": "Fig. 11-43 caption calls GLUT2 a passive glucose uniporter at the basal surface.",
+        "context": "Caption pairs GLUT2's passive role with the pump's continuing Na+ extrusion, separating the two functions.",
+        "challenge": "'Uniportador' implies one solute per cycle, read as no Na+; GLUT2 also carries fructose and galactose, not mentioned."
+      },
+      "glut2-uniporte/guyton-cap4-bomba-na-k": {
+        "relation": "limited",
+        "scope": "Active-transport carriers differ from facilitated-diffusion carriers by imparting energy to move solute uphill.",
+        "context": "Ch. 4 introduction to active transport (PDF p. 285), contrasting it with facilitated diffusion.",
+        "challenge": "It never mentions GLUT2 or ATP use directly; 'não gasta ATP' is an inference from facilitated diffusion being passive."
+      },
+      "sem-sodio/guyton-cap66-cotransporte-glicose": {
+        "relation": "supports",
+        "scope": "Without sodium transport across the intestinal membrane, practically no glucose can be absorbed, due to Na+ cotransport.",
+        "context": "Second sentence of the glucose subsection (PDF p. 3654), pointing to Fig. 66.9.",
+        "challenge": "'Praticamente' leaves a residual; narration and title keep 'praticamente' and 'quase nenhuma', not 'nenhuma'."
+      },
+      "parada-modelo/guyton-cap66-cotransporte-glicose": {
+        "relation": "limited",
+        "scope": "Static statement about absence of Na+ transport; says nothing about time course after a pump stop.",
+        "context": "Used as the anchor for the model's extrapolation that uptake decays as the gradient dissipates.",
+        "challenge": "The 10 s time constant and exponential form are invented; the lesson marks timing as illustrative."
+      },
+      "parada-modelo/lehninger-cap11-simporte-intestino": {
+        "relation": "limited",
+        "scope": "Pump must keep extruding Na+ to maintain the gradient that drives glucose uptake; implies dependence, not dynamics.",
+        "context": "Fig. 11-43 caption; read together with Guyton it justifies that uptake falls when the gradient falls.",
+        "challenge": "Neither source models a pump halt or proportional uptake; proportionality to gradient is a model simplification."
+      },
+      "glut2-continua/guyton-cap66-cotransporte-glicose": {
+        "relation": "limited",
+        "scope": "GLUT2 facilitated diffusion described in normal operation; no scenario where the pump stops.",
+        "context": "Facilitated diffusion is Na+-independent per the Ch. 66 account, which grounds the continuation assumption.",
+        "challenge": "With a stopped pump, cell swelling or membrane depolarisation could alter GLUT2 flux; the model ignores this."
+      },
+      "glut2-continua/lehninger-cap11-simporte-intestino": {
+        "relation": "limited",
+        "scope": "Passive GLUT2 transfer to blood at the basal surface during ongoing apical uptake.",
+        "context": "Passive transport implies dependence only on the glucose gradient, so exit can continue after Na+ coupling ends.",
+        "challenge": "The 0.5 per second exit rate is illustrative; the source gives no kinetics for the post-stop phase."
+      }
+    },
+    "claimChecks": {
+      "vilosidade-1mm": {
+        "verdict": "supported",
+        "reason": "Passage verified verbatim on Guyton PDF p. 3640; narration keeps 'cerca de' and the intestinal scope.",
+        "citations": {
+          "guyton-cap66-area-vilosidades": "PDF p. 3640: villi project about 1 mm from the mucosal surface up to the ileocecal valve."
+        }
+      },
+      "vilosidade-area": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 3640; '>10x' attributed only to villi, combined 1,000x not used.",
+        "citations": {
+          "guyton-cap66-area-vilosidades": "PDF p. 3640: villi increase total absorptive area by more than 10 times."
+        }
+      },
+      "vasos": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 3641; narration mirrors portal blood vascular system plus central lacteal for lymph.",
+        "citations": {
+          "guyton-cap66-area-vilosidades": "PDF p. 3641, Fig. 66.6 A description: vascular system to portal blood and central lacteal to lymph."
+        }
+      },
+      "enterocitos": {
+        "verdict": "supported",
+        "reason": "Derived equivalence is sound: Guyton uses 'enterócitos' for the villus epithelial cells shown in Fig. 66.7 (p. 3641) after p. 3640.",
+        "citations": {
+          "guyton-cap66-area-vilosidades": "PDF p. 3641: 'membrana de enterócitos' in the Fig. 66.7 micrograph of villus epithelial cells."
+        }
+      },
+      "microvilosidades": {
+        "verdict": "supported",
+        "reason": "Up to 1,000 microvilli, 1 µm by 0.1 µm, verified p. 3640; Lehninger p. 447 confirms apical microvilli.",
+        "citations": {
+          "guyton-cap66-area-vilosidades": "PDF p. 3640: brush border of up to 1,000 microvilli, 1 µm long and 0.1 µm wide, projecting into chyme.",
+          "lehninger-cap11-simporte-intestino": "P. 417 (PDF p. 447): apical surface of intestinal epithelial cell covered with microvilli."
+        }
+      },
+      "borda-area": {
+        "verdict": "supported",
+        "reason": "'Pelo menos mais 20 vezes' verified on p. 3640; Lehninger adds qualitative agreement without a number.",
+        "citations": {
+          "guyton-cap66-area-vilosidades": "PDF p. 3640: brush border raises exposed area at least 20 times more.",
+          "lehninger-cap11-simporte-intestino": "P. 417: microvilli greatly increase surface area exposed to intestinal contents."
+        }
+      },
+      "bomba-basolateral": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 3647; antecedent of 'eles' checked on p. 3646 (SGLT1 among listed carriers).",
+        "citations": {
+          "guyton-cap66-sodio-gradiente": "PDF p. 3647: secondary active glucose absorption powered by basolateral Na+/K+ ATPase."
+        }
+      },
+      "bomba-na-k": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 286; generic pump direction matches 'tira sódio da célula e põe potássio'.",
+        "citations": {
+          "guyton-cap4-bomba-na-k": "PDF p. 286: Na+/K+ pump moves Na+ out and K+ in across the membrane of all cells."
+        }
+      },
+      "bomba-atp": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 287, outside the hedged sentence; supports only ATP cleavage to ADP, as claimed.",
+        "citations": {
+          "guyton-cap4-bomba-na-k": "PDF p. 287: ATPase activation cleaves one ATP to ADP, releasing high-energy phosphate energy."
+        }
+      },
+      "bomba-lehninger": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 441-442 after decoding the font ('Na1' = Na+); 3 Na+ out, 2 K+ in per ATP matches callout.",
+        "citations": {
+          "lehninger-cap11-na-k-atpase": "P. 411-412 (PDF p. 441-442): keeps Na+ low/K+ high; per ATP moves 2 K+ in and 3 Na+ out."
+        }
+      },
+      "sodio-50-142": {
+        "verdict": "supported",
+        "reason": "Verified across PDF p. 3645-3646 with both hedges ('cerca de', 'normalmente') kept in narration.",
+        "citations": {
+          "guyton-cap66-sodio-gradiente": "PDF p. 3645-3646: intracellular Na+ about 50 mEq/L; chyme normally about 142 mEq/L."
+        }
+      },
+      "modelo-sodio": {
+        "verdict": "supported",
+        "reason": "model.mjs confirmed: naOutMEq 142 constant, naIn = 142 - 92 x gradient gives 50 with pump and 142 at level 0.",
+        "citations": {
+          "guyton-cap66-sodio-gradiente": "PDF p. 3645-3646: the approximate 50 and 142 mEq/L values the model fixes as constants."
+        }
+      },
+      "forca-da-bomba": {
+        "verdict": "supported",
+        "reason": "Guyton summary sentence (p. 3655) and Lehninger Fig. 11-43 caption both verified; claim matches their scope.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3655: basolateral active Na+ transport provides the eventual force to move glucose.",
+          "lehninger-cap11-simporte-intestino": "Fig. 11-43 caption, p. 417: pump maintains Na+ gradient that drives glucose uptake."
+        }
+      },
+      "bomba-sem-glicose": {
+        "verdict": "supported",
+        "reason": "Valid inference: both sources assign glucose to SGLT1/GLUT2 and the pump to Na+/K+; scene has no glucose path through pump.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654-3655: glucose enters via SGLT1, exits via GLUT2; pump provides only the force.",
+          "lehninger-cap11-simporte-intestino": "Fig. 11-43 caption, p. 417: glucose leaves via GLUT2; ATPase pumps Na+ for the gradient."
+        }
+      },
+      "cotransporte": {
+        "verdict": "supported",
+        "reason": "Both passages verified (Guyton p. 3654, Lehninger p. 447); scope limited to glucose, fructose excluded in limits.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654: glucose is transported by a cotransport mechanism with sodium.",
+          "lehninger-cap11-simporte-intestino": "P. 417: apical Na+-glucose symporters take up glucose driven by downhill Na+ flux."
+        }
+      },
+      "sglt1-juntos": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 3654; narration paraphrase keeps the conditional binding and joint entry exactly.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654: SGLT1 will not carry Na+ in until glucose binds; both enter together."
+        }
+      },
+      "a-favor": {
+        "verdict": "supported",
+        "reason": "Guyton p. 3646 and Lehninger p. 447 both verified; 'a favor' applied to the sodium gradient only.",
+        "citations": {
+          "guyton-cap66-sodio-gradiente": "PDF p. 3646: Na+ descends the steep electrochemical gradient from chyme into the cytoplasm.",
+          "lehninger-cap11-simporte-intestino": "P. 417: glucose accumulated by Na+ symport, down the Na+ gradient set by the ATPase."
+        }
+      },
+      "secundario": {
+        "verdict": "supported",
+        "reason": "Ch. 66 p. 3654 and Ch. 4 p. 293 verified; the 'condições apropriadas' caveat is preserved in the claim.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654: luminal Na+ enters across the brush border by secondary active transport.",
+          "guyton-cap4-cotransporte": "PDF p. 293: cotransport driven by Na+ diffusion energy is a form of secondary active transport."
+        }
+      },
+      "sodio-por-glicose": {
+        "verdict": "qualified",
+        "reason": "Genuine textbook divergence verified (one site each in Guyton p. 294-295 vs 2Na+ equation in Lehninger p. 447); narration gives no number.",
+        "citations": {
+          "guyton-cap4-cotransporte": "PDF p. 294-295: carrier with two external sites, one for sodium and one for glucose.",
+          "lehninger-cap11-simporte-intestino": "P. 417: 2Na+ out + glucose out to 2Na+ in + glucose in."
+        }
+      },
+      "glut2": {
+        "verdict": "supported",
+        "reason": "Guyton p. 3654-3655 and Lehninger p. 448 verified; narration's paracellular-then-blood path is Guyton's wording.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654-3655: GLUT2 facilitates glucose diffusion basolaterally to paracellular space, then blood.",
+          "lehninger-cap11-simporte-intestino": "P. 418 (PDF p. 448): glucose passes to blood by passive transport via basal GLUT2."
+        }
+      },
+      "glut2-uniporte": {
+        "verdict": "supported",
+        "reason": "'Uniportador passivo' is literal in Lehninger; 'no Na+, no ATP' is a correct reading of passive uniport.",
+        "citations": {
+          "lehninger-cap11-simporte-intestino": "Fig. 11-43 caption, p. 417: GLUT2 is a passive glucose uniporter.",
+          "guyton-cap4-bomba-na-k": "PDF p. 285: active carriers impart energy, unlike facilitated-diffusion carriers."
+        }
+      },
+      "sem-sodio": {
+        "verdict": "supported",
+        "reason": "Verified on PDF p. 3654; 'praticamente' retained in narration and 'quase nenhuma' in the title.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654: without Na+ transport practically no glucose can be absorbed."
+        }
+      },
+      "parada-modelo": {
+        "verdict": "supported",
+        "reason": "Recomputed independently: level 1 at 40 s gives g 0.1353, Na 129.55, lumen 52.26%; final 50% and 83.33%; level 0 Na 142.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654: no Na+ transport, practically no glucose absorbed (anchor of the extrapolation).",
+          "lehninger-cap11-simporte-intestino": "Fig. 11-43 caption: pump must keep pumping Na+ to sustain the uptake gradient."
+        }
+      },
+      "glut2-continua": {
+        "verdict": "supported",
+        "reason": "Recomputed cell/blood with my own closed form: t20 3.333/30.00, t30 1.527/42.34, t80 0.010/49.95; matches claim.",
+        "citations": {
+          "guyton-cap66-cotransporte-glicose": "PDF p. 3654-3655: GLUT2 facilitated diffusion, a Na+-independent exit route.",
+          "lehninger-cap11-simporte-intestino": "P. 418: passive glucose transfer to blood via basal GLUT2."
+        }
+      },
+      "preset-bomba-ativa": {
+        "verdict": "supported",
+        "reason": "simModel pumpLevel 3: Na 50, lumen empties at 60 s, finalBloodPct 100, lumen-vazio, label verified.",
+        "citations": {}
+      },
+      "preset-bomba-parada": {
+        "verdict": "supported",
+        "reason": "simModel pumpLevel 0: gradient 0, Na 142, finalBloodPct 0, state parada; matches step5-light.png telemetry.",
+        "citations": {}
+      },
+      "desafio": {
+        "verdict": "supported",
+        "reason": "checkSrc accepts exactly levels 1 and 2 (50% and 83.33%); levels 0 and 3 rejected; prompt and success text agree.",
+        "citations": {}
+      },
+      "niveis": {
+        "verdict": "qualified",
+        "reason": "Four evenly spaced levels with tStop 0/20/40/never are a model design choice; control 0-3 step 1 confirmed.",
+        "citations": {}
+      },
+      "percentuais": {
+        "verdict": "qualified",
+        "reason": "Percentages are model quantities; conservation lumen + cell + blood = 100 verified over a 0-10,000 s sweep.",
+        "citations": {}
+      },
+      "ritmo": {
+        "verdict": "qualified",
+        "reason": "60 s course and 10 s time constant are invented constants in LIMITS; correctly flagged as illustrative.",
+        "citations": {}
+      },
+      "escala": {
+        "verdict": "qualified",
+        "reason": "scene.mjs and shots confirm compartment boxes, 7 microvilli (2 above, 5 below SGLT1), pump on bottom border.",
+        "citations": {}
+      },
+      "capilar-desenho": {
+        "verdict": "qualified",
+        "reason": "Sangue above Linfa on the right of the cell, as in step0-light.png; placement is disclaimed as non-anatomical.",
+        "citations": {}
+      },
+      "sglt1-desenho": {
+        "verdict": "qualified",
+        "reason": "p_lumen and p_sglt_na use rate = gradient with no Na+/glucose count, consistent with the unresolved ratio.",
+        "citations": {}
+      },
+      "desenho-parada": {
+        "verdict": "qualified",
+        "reason": "sgltOn = gradient > 0.1, i.e. 10 ln 10 = 23.0 s after stop; curve from simModel 0-80 s at 0.5 s steps confirmed.",
+        "citations": {}
+      }
+    },
+    "stepChecks": [
+      "Step 0: title, narration and callout 'Lácteo central (linfa)' match Guyton p. 3640-3641; 'fora de escala' matches the compartment drawing; telemetry runs bomba-ativa (Na 50, sums to 100%). No omissions.",
+      "Step 1: microvilli 1 µm x 0.1 µm callout and 'pelo menos mais 20 vezes' match p. 3640; 7 drawn microvilli disclosed by 'bem menos microvilosidades'. Units µm correct.",
+      "Step 2: bomba-ativa preset; 3 Na+ out / 2 K+ in per ATP matches Lehninger p. 441-442; node shows 50 mEq/L consistent with narration; pump on basolateral border; 'não move glicose' consistent with no glucose pipe through pump.",
+      "Step 3: SGLT1 conditional binding, 'a favor do gradiente de sódio' and secondary active wording verified; ratio deferred to Evidências; mid-focus.png shows a single lumen pipe and Na+ to the 50 mEq/L node.",
+      "Step 4: GLUT2 facilitated diffusion to paracellular space then blood (Guyton) and passive uniporter (Lehninger) verified; callout 'Membrana basolateral' anchored on the right membrane; paracellular space not drawn (nit).",
+      "Step 5: bomba-parada opens at level 0 (Na 142, lumen 100%, blood 0%, 'bomba parada') matching the callout; narration's rise of Na+ and continued GLUT2 exit appear only at levels 1-2; challenge predicate, prompt and success text agree on {1/3, 2/3}."
+    ],
+    "caseChecks": {
+      "desafio-parada-0": "Level 0: g = 0 from t = 0, entered = 0, finalBloodPct 0, finalState parada, label 'Bomba parada desde o início'; predicate false. Rejected, as stated.",
+      "desafio-parada-1": "Level 1 in bomba-parada: tStop 20 s, final = (100/60)(20 + 10) = 50.000%, finalState parada, label '1/3'; predicate true. Accepted.",
+      "desafio-parada-2": "Level 2 in bomba-parada: tStop 40 s, final = (100/60)(50) = 83.333%, lumen keeps 16.667%, parada; predicate true. Accepted.",
+      "desafio-parada-3": "Level 3 in bomba-parada: tStop infinite, lumen empty at 60 s, finalBloodPct 100, lumen-vazio; predicate false. Rejected.",
+      "desafio-ativa-0": "Control overrides variant (num(params.pumpLevel) wins): level 0 gives finalBloodPct 0, parada; predicate false. Rejected.",
+      "desafio-ativa-1": "Level 1 under bomba-ativa: same as level 1 elsewhere, finalBloodPct 50.000, parada; predicate true. Accepted.",
+      "desafio-ativa-2": "Level 2 under bomba-ativa: finalBloodPct 83.333, parada, label '2/3'; predicate true. Accepted.",
+      "desafio-ativa-3": "Level 3 under bomba-ativa: finalBloodPct 100, lumen-vazio, label 'funciona o curso todo'; predicate false. Rejected.",
+      "preset-ativa": "Variant default pumpLevel 3 at t = 0: g 1, Na = 142 - 92 = 50, finalBloodPct 100, lumen-vazio. Matches.",
+      "preset-parada": "Variant default pumpLevel 0 at t = 0: g 0, Na 142, finalBloodPct 0, parada; challenge rejects. Matches.",
+      "sodio-modelo": "naOutMEq is the constant 142 at all levels and times; level 3 gives naIn 50. Matches.",
+      "parada-1-t40": "dt 20: g = e^-2 = 0.135335; Na = 142 - 12.451 = 129.549; entered = 1.6667 x 28.6466 = 47.744, lumen 52.256%; pumpOn false, state parada. Within ranges.",
+      "parada-1-t80": "dt 60: g = e^-6 = 0.002479; Na 141.772; entered 49.959, lumen 50.041%; parada. Within ranges.",
+      "parada-2-t100": "tStop 40, dt 60: g 0.002479; Na 141.772; entered = 1.6667 x 49.9752 = 83.292, lumen 16.708%; parada. Within ranges.",
+      "glut2-1-t20": "cell = (A/k)(1 - e^-10) = 3.3332%; lumen 66.6667%; blood = 33.3333 - 3.3332 = 30.0002%. Within ranges.",
+      "glut2-1-t30": "cell = 3.3332 e^-5 + A(e^-1 - e^-5)/(0.4) = 0.0225 + 1.5047 = 1.5272%; lumen 56.1313%; blood 42.3415%. Within ranges.",
+      "glut2-1-t80": "cell = 0.0103%, lumen 50.0413%, blood 49.9484%, approaching the 50% final. Within ranges.",
+      "curso-meio": "Level 3, t 30: lumen 50%, Na 50, cell = 3.3333(1 - e^-15) = 3.3333%, blood 46.6667%, absorvendo. Matches.",
+      "curso-fim": "Level 3, t 80: lumen 0 since 60 s, lumen-vazio, Na 50, cell = 3.3333 e^-10 = 0.0002%, blood 99.9998%. Matches."
+    },
+    "status": "pass",
+    "summary": "Every sourced passage was rechecked against the Guyton and Lehninger PDFs and the model was recomputed in closed form: all 19 cases, the challenge predicate and the telemetry agree. The 2D schematic's illustrative claims and limits match scene.mjs and the shots, and no factual, math or contract error was found.",
+    "blockers": [],
+    "nits": [
+      "Step 5 opens at level 0, so narration about Na+ rising and glucose still leaving by GLUT2 is visible only after choosing 1/3 or 2/3; a clause saying the scenario starts with the pump already stopped would align view and text.",
+      "At level 0, scene.mjs draws the solid 'absorvida' series across the full 0-80 s axis at t = 0 (step5-light.png) because findIndex finds no point above ~0; desenho-parada says the trace grows to the current value.",
+      "Claim desenho-parada says GLUT2 stays lit while cellPct > 0.1, but glutOn is also true while state is 'absorvendo' (scene.mjs); add the second condition for exactness.",
+      "Claim desenho-parada lists step 4, but SGLT1 and p_lumen are not in step 4's focus and render idle even while glucose enters; the SGLT1 sentence applies to step 5 only.",
+      "'Cada vilosidade é coberta de enterócitos' omits goblet and other epithelial cells; 'coberta sobretudo de enterócitos' would be more exact.",
+      "Step 4 narration names the paracellular space, but the 2D pipe goes from GLUT2 straight to 'Sangue'; the escala claim or limits could mention that the space isn't drawn.",
+      "sodio-por-glicose basis cites PDF p. 294, but the quoted sentence ends on p. 295 ('lado externo, um para o sódio e outro para a glicose'); cite p. 294-295."
+    ],
+    "verifiedFacts": [
+      "Source snapshots match evidence sha256 under the repo's normalizeSource (NFC, whitespace collapsed); model.mjs and the 2D HTML hashes match the brief.",
+      "All 36 claim passages were found in the original PDFs: Guyton PDF p. 3640-3641, 3645-3647, 3654-3655, 285-287, 293-295; Lehninger PDF p. 441-442, 447-448. Lehninger's font encodes Na+ as 'Na1', + as '1' and the arrow as a glyph, and the decoded text matches.",
+      "Guyton PDF p. 3645-3646: intracellular Na+ about 50 mEq/L; chyme normally about 142 mEq/L, nearly equal to plasma.",
+      "Lehninger p. 411-412: per ATP the Na+K+-ATPase moves 2 K+ in and 3 Na+ out; the step 2 callout '3 Na+ saem, 2 K+ entram' agrees.",
+      "Guyton p. 294-295 gives one Na+ site and one glucose site; Lehninger p. 417 gives 2 Na+ per glucose. The lesson states no number.",
+      "Guyton PDF p. 3654: without Na+ transport, practically no glucose is absorbed. Guyton p. 3655: GLUT2 then carries glucose to the paracellular space and the blood.",
+      "Lehninger p. 417 names a second energy source, the membrane potential, which the model omits; the limits disclose this.",
+      "Independent closed-form recomputation: final blood glucose = (100/60)(tStop + 10), which gives 50% at level 1 and 83.333% at level 2; level 0 gives 0 and level 3 gives 100.",
+      "Model sweep over levels 0-3 and t from 0 to 10,000 s: no NaN or Infinity, lumen never rises, blood never falls, and the three compartments always sum to 100%. pumpLevel is clamped and rounded: -1 becomes 0, 4 becomes 3, and NaN or a string falls back to the variant preset.",
+      "SGLT1 turns off 10·ln 10 = 23.03 s after the pump stops; uptake drops below 1% of the initial rate after 10·ln 100 = 46.05 s. Both match the limits text.",
+      "scene.mjs hides the lacteo_bottom and k_fora_bottom callouts only on portrait phones (width at most 600 and taller than wide), matching the revised round-3 limit line, the only evidence change since round 2.",
+      "The built HTML embeds the same narration, callouts, challenge predicate and success text as lesson.mjs and has no voice track (voice: null)."
+    ]
+  },
+  "visual": {
+    "status": "pass",
+    "summary": "Correct medium (Engine C, Braun/Rams tactile tiles). The schematic reads clearly: the lumen with its brush border sits on the left; SGLT1 sits in the apical membrane, GLUT2 in the basolateral membrane, and the Na+/K+-ATPase in the bottom membrane; blood and lymph sit on the right. Transporters sit in gaps of the gold membrane outline with rounded caps, so no part floats loose. Each step has at most 1 callout and no labels overlap. Nothing is clipped behind the subtitle card, the bottom dock or the challenge card. In final-step the diagram reflows to the right and clears the card. The chart curves match the status readout (34%, 48%, 29%, and 0% against the dashed reference). Light and dark both stay legible for the focused elements. The remaining issues are polish only.",
+    "blockers": [],
+    "nits": [
+      "Top-right status readout wraps to a second line that starts with an orphan '·' ('· GLICOSE NO SANGUE 34% · ESTADO absorvendo'), while the left half of the pill stays empty (step0, mid-focus, final-step). Widen the text box or put the line break at a separator.",
+      "Dimmed context is close to invisible. In light step0 and mid-focus the chart axis ticks and titles and the ghosted tile sub-labels ('Na+ + glicose', '→ ADP + Pi') barely show against the paper. In step0-dark the ghosted tiles have dark-gray text on mid-gray tiles. Raise the dim level slightly so the context stays readable.",
+      "In step0-dark the chart curve is a dark maroon on obsidian with low contrast. In step0-light the pink curve stands out against axes too faint to read, so the curve has no readable scale.",
+      "The background dot grid shows through the chart captions ('Glicose no· sangue ·(%)'), where the dots read as stray punctuation next to the real '·' separators.",
+      "In final-step the leader from 'Sem a bomba, o Na+ dentro fica alto' crosses the SGLT1→GLUT2 flow line before reaching the 142 mEq/L tile. This is a small ambiguity at the crossing point.",
+      "In mid-focus the 'Evidências · incerteza' button has a black outer ring plus an orange inner ring, which looks like a focus ring that stayed on."
+    ]
+  }
+}
