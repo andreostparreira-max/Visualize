@@ -78,7 +78,7 @@ const ENGINE_A = [
     accents: { sglt1: "cobalt" },
     camera: { preset: "sglt1" },
     targets: ["sglt1", "glicose"],
-    place: ["left", "right"], // os dois rótulos fora do lúmen
+    place: ["right", "right"], // os dois rótulos à direita, fora da célula e do lúmen
 
   },
   {

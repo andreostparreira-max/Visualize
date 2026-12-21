@@ -58,7 +58,7 @@ const MEM = 0.08; // espessura das membranas (exagerada)
 const MV_LEN = 0.56;
 const MV_R = 0.028; // razão 10:1 (G13)
 const LANE_Z = 0.3; // plano dos transportadores, perto do corte
-const X_SGLT = 0.9;
+const X_SGLT = 2.35; // perto da ponta direita da borda em escova: o rótulo ("right") fica fora da célula
 const X_GLUT = 0.9;
 const X_PUMP = 2.22;
 const CAP_R = 0.18;
@@ -86,14 +86,16 @@ const CAMERA_PRESETS = {
 // (alvo e câmera descem juntos), deixa o conjunto entre a telemetria e a legenda. Medido com seal/overlap-3d.mjs.
 // O passo do desafio não tem versão retrato: no celular o cartão e a legenda cobrem a tela (armadilha 30).
 // [dx, dy]: alvo e câmera vão dx para a esquerda (a cena anda para a direita) e dy para baixo (a cena sobe).
-// sglt1: a cena vai para a direita para o rótulo do SGLT1 ("left") caber ao lado da célula; o rótulo do lúmen
-// some no retrato (getCalloutPos).
-const RETRATO_DESCE = { geral: [0, 1.62], apical: [0, 0.3], sglt1: [2.1, 0.8], basal: [0, 1.45] };
-for (const [name, [dx, dy]] of Object.entries(RETRATO_DESCE)) {
+// sglt1: a cena vai para a esquerda e a câmera recua (k) para o rótulo do SGLT1 ("right") caber à direita da
+// célula; o rótulo do lúmen some no retrato (getCalloutPos).
+// [dx, dy, k]: k afasta a câmera (k > 1) na mesma direção.
+const RETRATO_DESCE = { geral: [2.3, 1.5, 1.4], apical: [0, 0.3, 1], sglt1: [-1.8, 0.8, 1.2], basal: [0, 1.45, 1] };
+for (const [name, [dx, dy, k]] of Object.entries(RETRATO_DESCE)) {
   const c = CAMERA_PRESETS[name];
+  const t = [c.target[0] - dx, c.target[1] - dy, c.target[2]];
   CAMERA_PRESETS[`${name}_retrato`] = {
-    position: [c.position[0] - dx, c.position[1] - dy, c.position[2]],
-    target: [c.target[0] - dx, c.target[1] - dy, c.target[2]],
+    position: [0, 1, 2].map((i) => t[i] + (c.position[i] - c.target[i]) * k),
+    target: t,
     zoom: c.zoom,
   };
 }
@@ -271,6 +273,11 @@ export function mount(canvas, ctx = {}) {
       r: 0.008,
       tone: "clayDark",
   });
+  wedge.userData.segments = [
+    [[MARK[0] + 0.04, MARK[1] + 0.13, MARK[2]], [CX0 - 0.05, CY_TOP + MEM, 0.5]],
+    [[MARK[0] + 0.04, MARK[1] - 0.13, MARK[2]], [CX0 - 0.05, CY_BOT - MEM, 0.5]],
+  ]; // lido pelo teste de sobreposição (seal/overlap-3d.mjs)
+  wedge.name = "cunha_zoom";
   villus.add(wedge);
   // Lácteo central (vaso linfático de fundo cego), no eixo da vilosidade, à frente dos capilares.
   const LACT_TOP = 0.95;
@@ -382,7 +389,7 @@ export function mount(canvas, ctx = {}) {
   mvInst.castShadow = true;
   mvInst.receiveShadow = true;
   mvPart.add(mvInst);
-  stage.registerPart("microvilosidades", mvPart, { anchor: [CX0 + 0.14 + 10 * ((CW - 0.28) / 12), CY_TOP + MEM / 2 + MV_LEN, 0.3], accent: "teal" });
+  stage.registerPart("microvilosidades", mvPart, { anchor: [CX0 + 0.14 + 8 * ((CW - 0.28) / 12), CY_TOP + MEM / 2 + MV_LEN, 0.3], accent: "teal" });
 
   // 5. TRANSPORTADORES — formas simples, ampliadas.
   const sglt = new THREE.Group();
@@ -390,8 +397,9 @@ export function mount(canvas, ctx = {}) {
   const sgBody = boxPlate({ w: 0.42, h: 0.34, d: 0.3, tone: "clayLight", tintHex: 0x8fb0ef, bevel: 0.07 });
   sgBody.position.set(X_SGLT, CY_TOP, LANE_Z);
   sglt.add(sgBody);
-  // âncora na borda esquerda: o rótulo do passo SGLT1 ("left") fica fora do lúmen, ao lado do canto da célula.
-  stage.registerPart("sglt1", sglt, { anchor: [X_SGLT - 0.21, CY_TOP + 0.05, LANE_Z + 0.15], accent: "cobalt" });
+  // âncora na face direita, abaixo da membrana apical: o rótulo ("right") fica à direita da célula, e a linha dele
+  // não corre junto da borda da membrana.
+  stage.registerPart("sglt1", sglt, { anchor: [X_SGLT + 0.21, CY_TOP - 0.12, LANE_Z + 0.1], accent: "cobalt" });
 
   const glut = new THREE.Group();
   glut.name = "part_glut2";
@@ -468,13 +476,13 @@ export function mount(canvas, ctx = {}) {
     [X_SGLT - 0.09, LUMEN_Y0 + 0.25, LANE_Z],
     [X_SGLT - 0.09, CY_TOP + 0.2, LANE_Z],
     [X_SGLT - 0.09, CY_TOP - 0.25, LANE_Z],
-    [X_SGLT + 0.45, CY_TOP - 0.65, LANE_Z - 0.1],
+    [X_SGLT - 0.45, CY_TOP - 0.65, LANE_Z - 0.1],
   ];
   const GLC_IN = [
     [X_SGLT + 0.09, LUMEN_Y0 + 0.25, LANE_Z],
     [X_SGLT + 0.09, CY_TOP + 0.2, LANE_Z],
     [X_SGLT + 0.09, CY_TOP - 0.25, LANE_Z],
-    [X_SGLT - 0.1, CY_TOP - 0.7, LANE_Z - 0.1],
+    [X_SGLT - 0.6, CY_TOP - 0.7, LANE_Z - 0.1],
   ];
   const GLC_OUT = [
     [X_GLUT + 0.05, CY_BOT + 0.45, LANE_Z - 0.05],
@@ -507,11 +515,16 @@ export function mount(canvas, ctx = {}) {
   const shown = { naCell: 6, glcLumen: 18, glcCell: 0 };
 
   const ANCORA_RETRATO = {
-    glut2: [X_GLUT - 0.17, CY_BOT + 0.05, LANE_Z + 0.1],
-    vilosidade: [VX + 0.1, -0.2, 0.12],
-    capilar: [VX - CL, -0.6, -0.06],
+    glut2: [X_GLUT - 0.17, CY_BOT + 0.16, LANE_Z + 0.1], // acima da membrana: a linha não corre na borda dela
+    // passo 0: rótulo dos capilares em cima (âncora no topo da alça), o do lácteo embaixo (âncora no meio do lácteo);
+    // a cena anda para a direita (geral, dx) e os dois rótulos ficam à esquerda da marca da cunha
+    vilosidade: [VX, -0.45, 0.12],
+    capilar: [VX, 1.18, -0.12],
     // microvilosidades da esquerda, a meia altura: o rótulo vai para a esquerda, longe do rótulo da membrana
     microvilosidades: [CX0 + 0.14 + 3 * ((CW - 0.28) / 12), CY_TOP + MEM / 2 + 0.2, 0.3],
+    // membrana à esquerda do SGLT1: a linha até o rótulo (preso à margem direita) sai em diagonal, e não colada
+    // na borda do SGLT1 nem entre as microvilosidades
+    membrana_apical: [1.95, CY_TOP + MEM / 2, CD / 2],
   };
   const isPortrait = () => (canvas.clientHeight || 0) > (canvas.clientWidth || 1) * 1.2;
   const pickPreset = (name) => (isPortrait() && RETRATO_DESCE[name] ? `${name}_retrato` : name);
@@ -581,7 +594,9 @@ export function mount(canvas, ctx = {}) {
       // Linhas de zoom só com a marca da vilosidade dentro do quadro; fora dele ficariam soltas, vindo da borda.
       const mk = stage.projectAnchor("vilosidade");
       const cw = canvas.clientWidth || 1;
-      wedge.visible = Boolean(mk?.visible) && mk.x > cw * 0.04 && mk.x < cw * 0.96;
+      // No celular (retrato), os passos de close-up (1–4) ficam sem as linhas: não há lugar para elas e os rótulos.
+      const closeUp = isPortrait() && step?.step >= 1 && step?.step <= 4;
+      wedge.visible = !closeUp && Boolean(mk?.visible) && mk.x > cw * 0.04 && mk.x < cw * 0.96;
       const cellShown = step?.step === 4 && sim.state === "absorvendo" ? Math.max(cellPct, PLATEAU) : cellPct;
 
       // Densidades: lúmen de glicose segue lumenPct; Na⁺ de dentro segue naInMEq (16 = Na⁺ do quimo);
